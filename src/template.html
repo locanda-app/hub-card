@@ -22,10 +22,10 @@
 <link rel="icon" href="/assets/hub-logo.svg" type="image/svg+xml">
 {{FONTS}}
 <style>
-:root{--bg:#f6f3ee;--bg2:#efe9df;--card:#fbf8f3;--ink:#1f2a37;--mut:#6b6257;--mut2:#56606b;--acc:#a8875a;--acc-t:#7a5f3b;--line:#e3dccf;--blu:#1d2b4a;--notte:#1f2a37;--crema-t:#e7d3ae;--err:#a3362a;--font:'Cormorant Garamond',Georgia,serif}
+:root{--bg:#f6f3ee;--bg2:#efe9df;--card:#fbf8f3;--ink:#1f2a37;--mut:#6b6257;--mut2:#56606b;--acc:#a8875a;--acc-t:#7a5f3b;--line:#e3dccf;--blu:#1d2b4a;--notte:#1f2a37;--crema-t:#e7d3ae;--err:#a3362a;--font:'Cormorant Garamond',Georgia,serif;--testo:Manrope,system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:16px}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--testo);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%;font-variant-numeric:lining-nums}
 a{color:inherit}
 a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 button{font:inherit;color:inherit}
@@ -142,6 +142,54 @@ section{padding:76px 0}
 .passo h3{margin:0 0 6px;font-size:18px}
 .passo p{margin:0;color:var(--mut);font-size:15px}
 @media(min-width:820px){.passi{grid-template-columns:repeat(3,1fr)}}
+
+/* racconto */
+.storia{position:relative;overflow:hidden}
+.scene{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:18px;position:relative}
+.scena{position:relative;padding:28px 24px 26px;border-radius:24px;background:var(--card);border:1.5px solid var(--line)}
+.scena .quando{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--acc-t);padding-left:20px;position:relative}
+.scena .quando::before{content:'';position:absolute;left:0;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 5px rgba(168,135,90,.18)}
+.scena h3{margin:12px 0 8px;font-family:var(--font);font-weight:600;font-size:30px;line-height:1.08}
+.scena p{margin:0;color:var(--mut);font-size:15.5px}
+.chip-r{margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px;border-radius:14px;font-weight:700;font-size:15px}
+.chip.oro{background:#a8875a;color:#1f2a37}
+.chip.blu{background:#1f2a37;color:#f6f3ee}
+.nota-s{margin:22px 0 0;font-size:14px;color:var(--mut)}
+@media(min-width:900px){.scene{grid-template-columns:repeat(3,1fr)}.scene::before{content:'';position:absolute;left:24px;right:24px;top:41px;height:1.5px;background:linear-gradient(90deg,var(--acc),rgba(168,135,90,.15));z-index:0}.scena{z-index:1}}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.scene .rv:nth-child(2){transition-delay:.12s}.scene .rv:nth-child(3){transition-delay:.24s}
+
+/* bagliore nel titolo e luce sulle tessere */
+.hero::after{content:'';position:absolute;right:-10%;top:-20%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(168,135,90,.22),rgba(168,135,90,0) 65%);animation:respiro 9s ease-in-out infinite;pointer-events:none}
+@keyframes respiro{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.12);opacity:1}}
+.mini::before{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 45%,transparent 60%);transform:translateX(-120%);transition:transform .9s ease}
+.liv:hover .mini::before{transform:translateX(120%)}
+.liv{transition:transform .25s ease,box-shadow .25s ease}
+.liv:hover{transform:translateY(-4px);box-shadow:0 24px 44px rgba(31,42,55,.14)}
+
+/* condividi */
+.condividi{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:none;border:0;padding:6px 0;font-weight:700;font-size:14px;color:var(--acc-t);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* modulo d’ordine che si apre e si chiude */
+.apri-ord{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;margin-top:26px;padding:20px 22px;border-radius:20px;border:1.5px solid var(--acc);background:var(--notte);color:#f6f3ee;cursor:pointer;text-align:left}
+.apri-ord b{display:block;font-family:var(--font);font-weight:600;font-size:26px;line-height:1.1;color:#fff}
+.apri-ord span{font-size:14px;color:#c9c3b8}
+.apri-ord i{flex:none;width:46px;height:46px;border-radius:50%;background:var(--acc);color:#17202b;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px;font-weight:700;transition:transform .25s}
+.apri-ord[aria-expanded="true"] i{transform:rotate(45deg)}
+.chiudi-ord{display:flex;margin:6px auto 0;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--notte);background:transparent;color:var(--notte);font-weight:700;font-size:15px;cursor:pointer}
+
+/* mappa della pagina */
+.mappa-b{position:fixed;right:16px;bottom:20px;z-index:31;width:52px;height:52px;border-radius:50%;border:0;background:var(--acc);color:#17202b;box-shadow:0 12px 26px rgba(17,22,29,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.mappa-b.vis{opacity:1;pointer-events:auto;transform:none}
+.mappa{position:fixed;right:16px;bottom:84px;z-index:32;width:min(300px,calc(100vw - 32px));padding:14px;border-radius:20px;background:var(--notte);color:#f6f3ee;box-shadow:0 20px 44px rgba(17,22,29,.4)}
+.mappa h4{margin:4px 8px 8px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#d9bf93}
+.mappa a,.mappa button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:46px;padding:0 12px;border-radius:12px;border:0;background:none;color:#f6f3ee;font:inherit;font-size:15px;font-weight:600;text-decoration:none;cursor:pointer;text-align:left}
+.mappa a:hover,.mappa button:hover{background:rgba(255,255,255,.07)}
+.mappa .sep-m{height:1px;background:rgba(231,211,174,.18);margin:6px 8px}
+@media(max-width:760px){.mappa-b{bottom:84px;right:14px;width:48px;height:48px}.mappa{bottom:142px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero::after{animation:none}.mini::before{display:none}.liv,.liv:hover{transition:none;transform:none}}
 
 /* livelli */
 #livelli{background:var(--bg2)}
@@ -313,10 +361,10 @@ textarea.in{min-height:90px;resize:vertical}
 {{JSONLD}}
 </head>
 <body>
-<header class="top">
+<header class="top" id="top">
   <div class="c">
     <a class="logo" href="/" aria-label="HUB-card · HUB by Fan Fidelity">{{LOGO}}</a>
-    <nav aria-label="Sezioni"><a href="#perche">Perché</a><a href="#come">Come funziona</a><a href="#livelli">Prezzi</a><a href="#domande">Domande</a><a class="cta" href="#ordine">Ordina</a></nav>
+    <nav aria-label="Sezioni"><a href="#perche">Perché</a><a href="#come">Come funziona</a><a href="#livelli">Prezzi</a><a href="#domande">Domande</a><a class="cta" href="#ordine" data-apri-ordine>Ordina</a></nav>
   </div>
 </header>
 
@@ -329,6 +377,7 @@ textarea.in{min-height:90px;resize:vertical}
       <p class="lead">Avvicini la HUB-card al telefono del tuo cliente e si apre la tua pagina. Con un tocco ti salva in rubrica, con il listino e i dati sempre aggiornati. E se vuole, ti lascia i suoi contatti.</p>
       <div class="cta-r"><a class="b pri" href="#livelli">Scegli la tua HUB-card</a><a class="b sec" href="{{HUB}}/c/DEMO01">Provala dal vivo</a></div>
       <p class="da">Da <b>49 € IVA esclusa</b>, una volta sola. Spedizione in Italia inclusa.</p>
+      <button type="button" class="condividi" data-condividi>{{SHARE}}Condividi questa pagina</button>
       <ul class="pregi">
         <li>{{OK}}Senza app</li>
         <li>{{OK}}iPhone e Android</li>
@@ -383,15 +432,31 @@ textarea.in{min-height:90px;resize:vertical}
   </div>
 </section>
 
-<section id="come">
+<section id="come" class="storia">
   <div class="c">
     <span class="kick">Come funziona</span>
-    <h2 class="tit">Tre passi, <em>un tocco.</em></h2>
-    <div class="passi">
-      <div class="passo"><span class="n">1</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Avvicini la tessera</h3><p>Al telefono sbloccato di chi incontri: con iPhone e Android basta un attimo. Senza NFC, la pagina si apre dal link.</p></div>
-      <div class="passo"><span class="n">2</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Si apre la tua pagina</h3><p>Chiama, WhatsApp ed email, poi sito, social, mappa e il tuo PDF. Tutto aggiornato, senza ristampare nulla.</p></div>
-      <div class="passo"><span class="n">3</span><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5c0-3.7 2.9-6.5 6.5-6.5s6.5 2.8 6.5 6.5"/><path d="M19 8v6M16 11h6"/></svg></div><h3>Restiamo in contatto</h3><p>Con «Salva in rubrica» ti aggiunge ai contatti. Con «Restiamo in contatto» ti lascia i suoi recapiti.</p></div>
-    </div>
+    <h2 class="tit">Dalla stretta di mano <em>alla rubrica.</em></h2>
+    <p class="intro">Un incontro dura pochi minuti. Con la HUB-card ne resta traccia nel telefono di chi hai davanti.</p>
+    <ol class="scene">
+      <li class="scena rv">
+        <span class="quando">L’incontro</span>
+        <h3>Due parole, una stretta di mano.</h3>
+        <p>È il momento in cui di solito spunta un biglietto di carta. Stavolta prendi la HUB-card.</p>
+      </li>
+      <li class="scena rv">
+        <span class="quando">Un tocco</span>
+        <h3>La avvicini al suo telefono.</h3>
+        <p>Si apre la tua pagina. Con «Salva in rubrica» memorizza il tuo contatto: nome, ruolo, azienda e foto.</p>
+        <div class="chip-r"><span class="chip oro">{{RUBRICA}}Salva in rubrica</span></div>
+      </li>
+      <li class="scena rv">
+        <span class="quando">Settimane dopo</span>
+        <h3>Il giorno che gli servi, ti trova.</h3>
+        <p>Ti cerca in rubrica e trova numero e listino aggiornati. Con «Condividi» ti passa a un collega su WhatsApp.</p>
+        <div class="chip-r"><span class="chip blu">{{SHARE}}Condividi</span></div>
+      </li>
+    </ol>
+    <p class="nota-s">Senza NFC? La pagina si apre anche dal link, che puoi mandare su WhatsApp o per email.</p>
   </div>
 </section>
 
@@ -519,6 +584,18 @@ textarea.in{min-height:90px;resize:vertical}
 {{ORDINE}}
 </main>
 
+<button type="button" class="mappa-b" id="mappa-b" aria-expanded="false" aria-controls="mappa" aria-label="Mappa della pagina">{{MAPPA}}</button>
+<nav class="mappa nascosto" id="mappa" aria-label="Mappa della pagina">
+  <h4>Vai a</h4>
+  <a href="#top">Inizio{{SU}}</a>
+  <a href="#perche">Perché la HUB-card</a>
+  <a href="#come">Come funziona</a>
+  <a href="#livelli">Prezzi</a>
+  <a href="#domande">Domande</a>
+  <a href="#ordine" data-apri-ordine>Ordina la Standard</a>
+  <div class="sep-m"></div>
+  <button type="button" data-condividi>Condividi questa pagina{{SHARE}}</button>
+</nav>
 <div class="barra" id="barra" aria-hidden="true"><span>HUB-card da <b>49 €</b> IVA esclusa</span><a class="b oro" href="#livelli" tabindex="-1">Scegli</a></div>
 
 <footer class="piede">
@@ -529,6 +606,41 @@ textarea.in{min-height:90px;resize:vertical}
 </footer>
 
 {{SCRIPT}}
+<script>
+{
+  /* modulo d’ordine: si apre e si chiude */
+  const box=document.getElementById('ord-box'), btn=document.getElementById('apri-ord');
+  const apri=()=>{ if(!box) return; box.classList.remove('nascosto'); btn.setAttribute('aria-expanded','true'); btn.querySelector('b').textContent='Modulo d’ordine aperto'; };
+  const chiudi=()=>{ box.classList.add('nascosto'); btn.setAttribute('aria-expanded','false'); btn.querySelector('b').textContent='Apri il modulo d’ordine'; document.getElementById('ordine').scrollIntoView({behavior:'smooth',block:'start'}); };
+  if(btn){ btn.addEventListener('click',()=> box.classList.contains('nascosto') ? apri() : chiudi()); }
+  document.querySelectorAll('[data-chiudi-ordine]').forEach(b=>b.addEventListener('click',chiudi));
+  document.querySelectorAll('[data-apri-ordine],[data-livello]').forEach(a=>a.addEventListener('click',apri));
+  if(/[?&]livello=standard/.test(location.search)||location.hash==='#ordine') apri();
+
+  /* condividi la pagina */
+  const URL_P='https://hub-card.it/', TESTO='Ecco la HUB-card, il biglietto da visita digitale: ';
+  document.querySelectorAll('[data-condividi]').forEach(b=>b.addEventListener('click',async()=>{
+    try{ if(navigator.share){ await navigator.share({title:'HUB-card',text:TESTO,url:URL_P}); return; } }catch(e){ if(e&&e.name==='AbortError') return; }
+    window.open('https://wa.me/?text='+encodeURIComponent(TESTO+URL_P),'_blank','noopener');
+  }));
+
+  /* mappa della pagina */
+  const mb=document.getElementById('mappa-b'), mp=document.getElementById('mappa');
+  const chiudiM=()=>{ mp.classList.add('nascosto'); mb.setAttribute('aria-expanded','false'); };
+  mb.addEventListener('click',e=>{ e.stopPropagation(); const ap=mp.classList.toggle('nascosto'); mb.setAttribute('aria-expanded',String(!ap)); });
+  mp.addEventListener('click',e=>{ if(e.target.closest('a,button')) chiudiM(); });
+  document.addEventListener('click',e=>{ if(!e.target.closest('#mappa')) chiudiM(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') chiudiM(); });
+  const vedi=()=>mb.classList.toggle('vis',scrollY>500);
+  addEventListener('scroll',vedi,{passive:true}); vedi();
+
+  /* comparsa delle sezioni */
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(v=>v.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.2});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+  } else document.querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
+}
+</script>
 <script>
 /* barra in basso: compare dopo il primo schermo, sparisce sopra prezzi e ordine */
 (function(){

@@ -18,6 +18,10 @@ NO = svg('M7 7l10 10M17 7 7 17', cls='')
 PIU = svg('M12 5v14M5 12h14')
 PIU2 = svg('M12 5v14M5 12h14', w=20, sw=2)
 GIU = svg('m6 9 6 6 6-6', w=20, sw=2, cls='')
+SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>'
+RUBRICA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5c0-3.7 2.9-6.5 6.5-6.5s6.5 2.8 6.5 6.5"/><path d="M19 8v6M16 11h6"/></svg>'
+MAPPA = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>'
+SU = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>'
 NFC = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8.5 8.5a5 5 0 0 1 0 7"/><path d="M11.5 6a8.5 8.5 0 0 1 0 12"/><path d="M14.5 3.5a12 12 0 0 1 0 17"/><circle cx="5.5" cy="12" r="1.2" fill="currentColor"/></svg>'
 
 faq = [
@@ -58,7 +62,7 @@ def render(fonts, hub):
     s = t
     for k, v in {'{{ORDINE}}': ordine, '{{SCRIPT}}': script, '{{JSONLD}}': jsonld, '{{LOGO}}': logo,
                  '{{FONTS}}': fonts, '{{OK}}': OK, '{{NO}}': NO, '{{PIU}}': PIU, '{{PIU2}}': PIU2,
-                 '{{GIU}}': GIU, '{{NFC}}': NFC}.items():
+                 '{{GIU}}': GIU, '{{SHARE}}': SHARE, '{{RUBRICA}}': RUBRICA, '{{MAPPA}}': MAPPA, '{{SU}}': SU, '{{NFC}}': NFC}.items():
         s = s.replace(k, v)
     s = s.replace('{{HUB}}', hub)
     left = re.findall(r'\{\{[A-Z0-9]+\}\}', s)

@@ -2,7 +2,9 @@
   <div class="c">
     <span class="kick">Ordine</span>
     <h2 class="tit">Ordina la tua <em>HUB-card</em></h2>
-    <p class="intro">Qui ordini la Standard: il totale si aggiorna mentre scegli. Paghi online subito dopo l’invio, con carta, Apple Pay o Satispay. Servizio riservato a professionisti e imprese con partita IVA. Personalizzata e Pro le prepari nel <a href="{{HUB}}/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
+    <p class="intro">Qui ordini la Standard e paghi online subito dopo l’invio. Personalizzata e Pro le prepari nel <a href="{{HUB}}/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
+    <button type="button" class="apri-ord" id="apri-ord" aria-expanded="false" aria-controls="ord-box"><span><b>Apri il modulo d’ordine</b><span>HUB-card Standard · da 49 € IVA esclusa · servizio riservato a chi ha la partita IVA</span></span><i aria-hidden="true">+</i></button>
+    <div id="ord-box" class="nascosto">
 
     <form id="f-ordine" class="ord" novalidate>
       <div>
@@ -104,6 +106,8 @@
         <p class="paga">Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento.</p>
       </aside>
     </form>
+    <button type="button" class="chiudi-ord" data-chiudi-ordine>✕ Chiudi</button>
+    </div>
 
     <div class="conferma nascosto" id="conferma" tabindex="-1">
       <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
