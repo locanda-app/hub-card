@@ -2,5 +2,8 @@
 # La vecchia pagina /card/ porta alla home
 /card      /    301!
 /card/*    /    301!
+# I sorgenti della pagina non si pubblicano
+/src/*    /    404!
+/README.md    /    404!
 # Tutto il resto (configuratore /crea, tessere /c/, condizioni, privacy…) arriva da hubff.cloud senza cambiare indirizzo
 /*    https://hubff.cloud/:splat    200
