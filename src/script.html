@@ -166,10 +166,6 @@
       if (!val('fatt_citta')) no('fatt_citta', 'Scrivi la città della sede legale.');
       if (!/^[A-Za-z]{2}$/.test(val('fatt_prov'))) no('fatt_prov', 'La provincia della sede legale è la sigla di due lettere.');
     }
-    var sdi = val('fatt_sdi').toUpperCase(), pec = val('fatt_pec');
-    if (!sdi && !pec) no('fatt_sdi', 'Scrivi il codice destinatario SDI oppure la PEC: ci servono per la fattura elettronica.');
-    else if (sdi && !/^[A-Z0-9]{7}$/.test(sdi)) no('fatt_sdi', 'Il codice destinatario SDI è di sette caratteri tra lettere e numeri.');
-    else if (!sdi && !emailOk(pec)) no('fatt_pec', 'La PEC non sembra un indirizzo valido.');
     [['#o-cond', 'Per inviare l’ordine accetta le condizioni del servizio.'],
      ['#o-vess', 'Per inviare l’ordine approva in modo specifico le clausole indicate (seconda casella).'],
      ['#o-cons', 'Conferma di aver letto l’informativa privacy.']].forEach(function (x) {
@@ -190,7 +186,7 @@
       nome: val('nome'), azienda: val('azienda'), email: val('email'), telefono: val('telefono'), citta: val('citta'),
       indirizzo_spedizione: indirizzoSped(),
       fatt_ragione: val('fatt_ragione'), fatt_piva: val('fatt_piva'), fatt_cf: val('fatt_cf').toUpperCase(), fatt_sede: sedeFatt(),
-      fatt_sdi: val('fatt_sdi').toUpperCase(), fatt_pec: val('fatt_pec'),
+      fatt_sdi: '', fatt_pec: '',
       note: val('note'), logo: '', provenienza: val('provenienza'),
       totale: c.tot / 100, dichiara_b2b: true, accetta_condizioni: $('#o-cond').checked, accetta_vessatorie: $('#o-vess').checked,
       letto_privacy: $('#o-cons').checked, consenso_marketing: $('#o-mkt').checked, sito_web: val('sito_web')
