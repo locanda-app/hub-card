@@ -1,0 +1,12 @@
+# hub-card.it · HUB-card by HUB Fan Fidelity
+User-agent: *
+Allow: /
+Disallow: /c/
+Disallow: /area/
+Disallow: /cassa/
+Disallow: /ordina/
+Disallow: /preventivo/
+Disallow: /dati-azienda/
+Disallow: /pdf/
+
+Sitemap: https://hub-card.it/sitemap.xml
