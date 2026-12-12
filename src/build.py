@@ -27,7 +27,6 @@ faq = [
  ("Cosa succede se perdo la tessera?", "Ce lo segnali dal modulo di contatto: disattiviamo la tessera persa, che smette subito di funzionare, e spostiamo la tua pagina su una nuova tessera a 19 €."),
  ("Come pago?", "Il pagamento è anticipato e si fa online con carta, Apple Pay, Satispay o Klarna. Per la Standard, appena invii l’ordine trovi il tasto per pagare: la spediamo entro 5 giorni lavorativi dal pagamento. Per Personalizzata e Pro ti scriviamo entro due giorni lavorativi con la bozza; quando la approvi ti mandiamo il link per pagare. Stampiamo e spediamo entro 10 giorni lavorativi dall’approvazione."),
  ("Posso disdire la Pro?", "Sì. Il canone è valido 12 mesi e poi si rinnova tacitamente: puoi disdire quando vuoi, con due mesi di preavviso. Alla fine le tessere e la pagina restano tue e continuano a funzionare con i dati di quel momento, ma non puoi più cambiarli."),
- ("Posso ordinarla come privato?", "No. Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA, che lo acquistano per la loro attività."),
 ]
 def offerta(nome, prezzo, url):
     return {"@type": "Offer", "name": nome, "price": prezzo, "priceCurrency": "EUR", "url": url,
