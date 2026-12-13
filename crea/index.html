@@ -118,6 +118,20 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 .hint.lq.warn{background:#fbe9e5;border-color:#efc2b8;color:#7a2e14}
 .hint.lq button{margin-top:6px;border:0;border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .hint.lq button i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);display:inline-block}
+.chiudi-guida{display:flex;margin:0 auto 14px;align-items:center;gap:6px;min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #1f2a37;background:transparent;color:#1f2a37;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.prev-tg{display:none}
+@media(min-width:860px){.prev{max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:859px){
+  .prev{position:sticky;top:0;z-index:30;background:var(--bg,#f6f3ee);margin:0 -16px;padding:10px 16px 12px;box-shadow:0 10px 18px rgba(31,42,55,.12)}
+  .prev h2{display:none}
+  .prev .tess{max-width:250px;border-radius:12px;box-shadow:0 8px 18px rgba(31,42,55,.22)}
+  .prev .cap{display:none}
+  .prev .tess h3{font-size:clamp(18px,7vw,26px);white-space:normal;line-height:1}
+  .prev .tess .tag{font-size:7px}
+  .prev .phone{display:none;max-height:60vh;overflow:auto}
+  .prev.apri .phone{display:block;margin-top:12px}
+  .prev-tg{display:flex;margin:8px auto 0;align-items:center;justify-content:center;min-height:36px;padding:0 16px;border-radius:999px;border:1.5px solid #1f2a37;background:#fff;color:#1f2a37;font:inherit;font-weight:700;font-size:13px;cursor:pointer}
+}
 .tess .mono.l-libero.forma{aspect-ratio:auto;height:auto}
 .tess .mono.l-libero.forma img{width:100%;height:auto;max-height:none}
 .phone .pm.l-libero.forma{height:auto!important}
@@ -242,6 +256,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
         <li><b>Prima della stampa</b> ti mandiamo la bozza da approvare, con due revisioni.</li>
         <li><b>Carica solo un logo che hai il diritto di usare</b>, come previsto dalle <a href="/condizioni/" target="_blank" rel="noopener">condizioni del servizio</a>.</li>
       </ul>
+      <button type="button" class="chiudi-guida" onclick="var d=this.closest('details');d.open=false;d.scrollIntoView({block:'nearest',behavior:'smooth'})">✕ Chiudi</button>
     </details>
     <label for="colori_marchio">Codici dei colori del tuo marchio <small style="font-weight:500;color:var(--mut)">(facoltativo)</small></label>
     <input type="text" id="colori_marchio" name="colori_marchio" maxlength="80" placeholder="Per esempio: Pantone 476 C, #483628">
@@ -412,6 +427,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     </div>
   </div>
   <p class="cap">Fronte della tessera · sul retro «Restiamo in contatto»</p>
+  <button type="button" class="prev-tg" id="prev-tg" aria-expanded="false" onclick="var a=this.parentNode.classList.toggle('apri');this.setAttribute('aria-expanded',a);this.textContent=a?'Nascondi la pagina':'Vedi anche la pagina'">Vedi anche la pagina</button>
 
   <div class="phone">
     <div class="pm" id="p-mono"><span id="p-ini">MR</span></div>
