@@ -159,6 +159,11 @@ rep("  $('lsize').addEventListener('input',applyLogo);",
 rep('  <p class="cap">Fronte della tessera · sul retro «Restiamo in contatto»</p>\n',
     '  <p class="cap">Fronte della tessera · sul retro «Restiamo in contatto»</p>\n  <button type="button" class="prev-tg" id="prev-tg" aria-expanded="false" onclick="var a=this.parentNode.classList.toggle(\'apri\');this.setAttribute(\'aria-expanded\',a);this.textContent=a?\'Nascondi la pagina\':\'Vedi anche la pagina\'">Vedi anche la pagina</button>\n')
 
+# testi più naturali (stesso metodo della pagina di vendita)
+rep('Compila i campi: tessera e pagina prendono forma mentre scrivi. Alla stampa, al chip e alla configurazione pensa HUB by Fan Fidelity.',
+    'Compila i campi e guarda la tua tessera e la tua pagina cambiare mentre scrivi. Alla stampa e al chip pensiamo noi.')
+rep('Due tessere identiche', '2 tessere identiche', 2)
+
 out = R / 'crea' / 'index.html'
 out.parent.mkdir(exist_ok=True)
 out.write_text(s, encoding='utf-8')
