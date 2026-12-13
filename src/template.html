@@ -242,6 +242,23 @@ section{padding:76px 0}
 @media(max-width:600px){.mini{max-width:250px;margin-inline:auto}}
 @media(min-width:920px){.livelli{grid-template-columns:repeat(3,1fr)}.opzioni{grid-template-columns:repeat(2,1fr);gap:16px 28px}}
 
+/* tessera di esempio Enoteca Cavour 55: colori esatti del logo (#483628, #f3efe4) */
+.mini.cav{margin:0 0 6px;background:#483628;color:#f3efe4}
+.mini.cav .r{align-items:center}
+.mini.cav img{width:62%;height:auto;display:block;margin-left:-4%}
+.mini.cav svg{color:#f3efe4}
+.mini.cav small{font-size:10.5px;letter-spacing:.08em;text-transform:none;opacity:.95}
+.mini{margin-bottom:6px}
+.es{margin:0 0 18px;font-size:12px;color:var(--mut);font-weight:600}
+/* riquadri dei prezzi: cambiano colore al passaggio o mentre scorri */
+.liv{transition:background-color .35s ease,color .35s ease,border-color .35s ease,transform .25s ease,box-shadow .25s ease}
+.liv.on{background:var(--notte);border-color:var(--notte);color:#f6f3ee;box-shadow:0 24px 50px rgba(31,42,55,.22)}
+.liv.on h3,.liv.on summary{color:#d9bf93}
+.liv.on .prezzo i,.liv.on .ivato,.liv.on details ul,.liv.on .es{color:#c9c3b8}
+.liv.on ul{border-top-color:rgba(231,211,174,.22)}
+.liv.on .b.pri{background:var(--acc);color:#17202b;box-shadow:none}
+@media(hover:hover){.liv:hover{background:var(--notte);border-color:var(--notte);color:#f6f3ee}.liv:hover h3,.liv:hover summary{color:#d9bf93}.liv:hover .prezzo i,.liv:hover .ivato,.liv:hover details ul,.liv:hover .es{color:#c9c3b8}.liv:hover ul{border-top-color:rgba(231,211,174,.22)}.liv:hover .b.pri{background:var(--acc);color:#17202b;box-shadow:none}}
+
 /* dal campo */
 .campo-s .c{display:grid;gap:36px;align-items:center}
 .citaz{position:relative;margin:0;padding:34px 30px;border-radius:26px;background:var(--card);border:1.5px solid var(--line)}
@@ -468,6 +485,7 @@ textarea.in{min-height:90px;resize:vertical}
     <div class="livelli">
       <article class="liv">
         <div class="mini std" aria-hidden="true"><div class="r"><span class="lab">HUB-card</span>{{NFC}}</div><div><strong>HUB-card</strong><small>Restiamo in contatto</small></div></div>
+        <p class="es">Grafica HUB, uguale per tutti</p>
         <h3>Standard</h3>
         <p class="slo">«La compili tu.»</p>
         <div class="prezzo"><b>49 €</b><i>IVA esclusa</i></div>
@@ -489,7 +507,8 @@ textarea.in{min-height:90px;resize:vertical}
         <a class="b pri" href="?livello=standard#ordine" data-livello="standard">Scegli Standard</a>
       </article>
       <article class="liv">
-        <div class="mini pers" aria-hidden="true"><div class="r"><span class="logo-f">A</span>{{NFC}}</div><div><strong>Il tuo nome</strong><small>Il tuo ruolo · la tua azienda</small></div></div>
+        <figure class="mini cav" aria-label="Esempio di HUB-card Personalizzata: Enoteca Cavour 55"><div class="r"><img src="/assets/esempio-cavour55.jpg" alt="Logo Enoteca Cavour 55" width="900" height="515">{{NFC}}</div><div><small>Enoteca e degustazioni a Cesena</small></div></figure>
+        <p class="es">Esempio reale: Enoteca Cavour 55</p>
         <h3>Personalizzata</h3>
         <p class="slo">«La prepariamo noi.»</p>
         <div class="prezzo"><b>99 €</b><i>IVA esclusa</i></div>
@@ -512,7 +531,8 @@ textarea.in{min-height:90px;resize:vertical}
         <a class="b pri" href="{{HUB}}/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata</a>
       </article>
       <article class="liv">
-        <div class="mini pro" aria-hidden="true"><div class="r"><span class="logo-f">A</span>{{NFC}}</div><div><strong>Il tuo nome</strong><small>Il tuo ruolo · la tua azienda</small></div></div>
+        <div class="mini pro" aria-hidden="true"><div class="r"><span class="logo-f">A</span>{{NFC}}</div><div><strong>Il tuo nome</strong><small>Vini e distillati per la ristorazione</small></div></div>
+        <p class="es">Esempio con nome e descrizione</p>
         <h3>Pro</h3>
         <p class="slo">«La aggiorniamo noi.»</p>
         <div class="prezzo"><b>149 €</b><span>+ 9,90 €/mese</span><i>IVA esclusa</i></div>
@@ -636,6 +656,13 @@ textarea.in{min-height:90px;resize:vertical}
   const vedi=()=>mb.classList.toggle('vis',scrollY>500);
   addEventListener('scroll',vedi,{passive:true}); vedi();
 
+
+  /* sul telefono: si colora il riquadro dei prezzi al centro dello schermo */
+  if(window.matchMedia&&matchMedia('(hover: none)').matches&&'IntersectionObserver' in window){
+    const livs=document.querySelectorAll('.liv');
+    const io2=new IntersectionObserver(v=>v.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-42% 0px -42% 0px'});
+    livs.forEach(l=>io2.observe(l));
+  }
   /* comparsa delle sezioni */
   if('IntersectionObserver' in window){
     const io=new IntersectionObserver(v=>v.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.2});
