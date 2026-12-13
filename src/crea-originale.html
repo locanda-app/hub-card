@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://hubff.cloud/crea/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HUB by Fan Fidelity">
+<meta property="og:locale" content="it_IT">
+<meta property="og:url" content="https://hubff.cloud/crea/">
+<meta property="og:title" content="Crea la tua HUB-card · Biglietto NFC con logo e colori tuoi">
+<meta property="og:description" content="Scegli colore, carattere e logo e guarda subito l’anteprima della tua tessera NFC. Personalizzata da 99 € IVA esclusa, Pro da 149 € più canone.">
+<meta property="og:image" content="https://hubff.cloud/assets/og-hub-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1f2a37">
+<title>Crea la tua HUB-card · Biglietto NFC con logo e colori tuoi</title>
+<meta name="description" content="Scegli colore, carattere e logo e guarda subito l’anteprima della tua tessera NFC. Personalizzata da 99 € IVA esclusa, Pro da 149 € più canone.">
+<link href="/assets/fonts.css" rel="stylesheet"><link href="/assets/fonts-400.css" rel="stylesheet"><link href="/assets/fonts-crea.css" rel="stylesheet">
+<style>
+:root{--ink:#1f2a37;--acc:#a8875a;--acc-t:#7a5f36;--bg:#f4f2ee;--card:#ffffff;--mut:#5d6470;--line:#e2ddd4}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;font-size:16px;line-height:1.5}
+a{color:var(--acc-t)}
+.top{background:var(--ink);color:#fff;padding:18px max(16px,env(safe-area-inset-left)) 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.top svg{height:34px;width:auto;color:#fff}
+.top a{color:#c9cfd6;font-size:13px;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:24px max(16px,env(safe-area-inset-left)) 56px;display:grid;gap:28px;grid-template-columns:1fr}
+.prev{order:-1}@media(min-width:860px){.wrap{grid-template-columns:1fr 1fr;align-items:start}.prev{order:0;position:sticky;top:16px}}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:38px;line-height:1.05;margin:0 0 6px}
+.lead{margin:0 0 20px;color:var(--mut)}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc-t);margin:22px 0 10px}
+label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
+input[type=text],input[type=tel],input[type=email],input[type=url],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:12px;font:inherit;background:#fff}
+input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent}
+.hint{font-size:12px;color:var(--mut);margin-top:4px}
+.stili{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stile{border:2px solid var(--line);border-radius:12px;padding:10px;cursor:pointer;text-align:center;font-size:12px;font-weight:600;background:#fff}
+.stile input{display:none}
+.stile .sw{height:44px;border-radius:8px;margin-bottom:8px;border:1px solid rgba(0,0,0,.08)}
+.stile.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(168,135,90,.2)}
+.logo-box{display:flex;align-items:center;gap:12px}
+.logo-box .pv{width:64px;height:64px;border-radius:12px;border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff;font-size:11px;color:var(--mut);flex:none}
+.logo-box img{max-width:100%;max-height:100%}
+.file{font-size:13px}
+.riga2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.riga3{display:grid;grid-template-columns:105px 1fr 92px;gap:10px}
+.priv{font-size:12px;color:var(--mut);margin-top:16px}
+.caselle{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;font-weight:500;margin:0;line-height:1.45;cursor:pointer}
+.ck input{width:20px;height:20px;margin:0;flex:none;accent-color:#a8875a}
+.ck a{color:inherit;text-decoration:underline}
+.ck.fac{color:var(--mut)}
+.err-b2b{background:#fff4ef;border:1px solid #d9a08a;color:#7a2e14;border-radius:10px;padding:10px 12px;font-size:13px;margin:12px 0 0}
+.leg{text-align:center;font-size:12px;color:var(--mut);padding:0 16px 34px;line-height:1.6}
+.leg a{color:inherit}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:54px;border:0;border-radius:12px;background:var(--acc);color:#17202b;font:700 16px Manrope,sans-serif;cursor:pointer;margin-top:18px}
+.prezzo{display:flex;justify-content:space-between;align-items:baseline;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.prezzo b{font-size:26px;font-family:"Cormorant Garamond",serif;font-weight:600}
+.prezzo small{color:var(--mut);font-size:12px}
+.ok{display:none;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:20px}
+/* ANTEPRIMA */
+.prev h2{margin-top:0}
+.tess{width:100%;max-width:428px;aspect-ratio:856/540;border-radius:16px;padding:7% 7.5%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 40px rgba(31,42,55,.25);margin:0 auto;font-family:Manrope,sans-serif;position:relative;overflow:hidden}
+.tess .r1{display:flex;justify-content:space-between;align-items:flex-start}
+.tess .mono{width:14.5%;aspect-ratio:1;border-radius:50%;border:2px solid var(--t-acc);display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.tess .mono span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(14px,5.2vw,23px);letter-spacing:.12em;color:var(--t-ink);margin-left:.1em}
+.tess .mono img{width:100%;height:100%;object-fit:cover}
+.tess .tag{font-size:clamp(7px,1.8vw,8.5px);letter-spacing:.28em;text-transform:uppercase;color:var(--t-mut);font-weight:500;line-height:1.4;border-left:1px solid var(--t-line);padding-left:3.5%;margin-left:3.5%;align-self:center;max-width:52%}
+.tess .nfc{width:7%;flex:none}
+.tess h3{margin:0;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:clamp(22px,10.5vw,46px);line-height:.92;color:var(--t-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tess .ct{font-size:clamp(8px,2.4vw,10.5px);color:var(--t-mut);margin-top:2.5%;line-height:1.35}
+.tess.s-notte{--t-bg:#1f2a37;--t-ink:#fff;--t-mut:#f3f3f1;--t-acc:#a8875a;--t-line:rgba(255,255,255,.55);background:var(--t-bg)}
+.tess.s-bianco{--t-bg:#fff;--t-ink:#1f2a37;--t-mut:#4a5460;--t-acc:#a8875a;--t-line:rgba(31,42,55,.35);background:var(--t-bg)}
+.tess.nero-oro{background:#1f1b17!important;--t-ink:#d8b87f!important;--t-mut:#d8b87f!important;--t-acc:#d8b87f!important;--t-line:rgba(216,184,127,.5)!important}
+.tess.s-grigio{--t-bg:#7c7c79;--t-ink:#fff;--t-mut:#f3f3f1;--t-acc:#fff;--t-line:rgba(255,255,255,.55);background:var(--t-bg)}
+.phone{width:100%;max-width:300px;margin:22px auto 0;border-radius:28px;background:#1f2a37;padding:22px 16px 18px;color:#fff;box-shadow:0 18px 40px rgba(31,42,55,.25)}
+.phone .pm{width:64px;height:64px;border-radius:50%;border:2px solid #a8875a;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.phone .pm span{font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;letter-spacing:.1em}
+.phone .pm img{width:100%;height:100%;object-fit:cover}
+.phone h4{margin:0;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:26px;line-height:1}
+.phone .pt{text-align:center;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:#a8875a;font-weight:600;margin:6px 0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone .bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.phone .bt span{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:52px;border-radius:11px;background:var(--t-tasto,#2c3a4b);color:var(--t-tasto-ink,#f6f3ee);border:1px solid var(--t-tasto-bordo,transparent);font-size:11px;font-weight:700;line-height:1.4;text-align:center}
+.phone .bt span svg{color:var(--t-icona,#d9bf93);flex:none}
+.phone .sv.sr2{display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border:0;border-radius:11px;background:var(--t-salva,#a8875a);color:var(--t-salva-ink,#17202b);font-size:12px;font-weight:700;padding:0;margin-top:8px}
+.phone .sv.sr2 svg{flex:none}
+.phone .sv{border:1px solid rgba(255,255,255,.35);border-radius:8px;font-size:10px;font-weight:600;text-align:center;padding:8px 0;margin-top:5px}
+.phone .ti{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.phone .ti div{background:#fff;border-radius:10px;height:54px;display:flex;align-items:center;justify-content:center;overflow:hidden;color:#1f2a37;font-size:10px;font-weight:700;padding:6px}
+.phone .ti img{max-width:100%;max-height:100%}
+.phone .pw{text-align:center;font-size:8px;color:#c9cfd6;margin-top:12px}
+
+.sw-row{display:flex;flex-wrap:wrap;gap:10px}
+.swb{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0;position:relative}
+.swb.on{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--acc)}
+.swb.custom{display:flex;align-items:center;justify-content:center;background:conic-gradient(#f44,#fc0,#4c4,#0cf,#a4f,#f44);font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.swb.custom input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.fonts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.fo{border:2px solid var(--line);border-radius:12px;padding:12px 4px;text-align:center;cursor:pointer;font-size:17px;background:#fff}
+.fo input{display:none}.fo.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(168,135,90,.2)}
+.lsw{display:flex;align-items:center;justify-content:center;background:#1f2a37!important}
+.lsw-c{width:26px;height:26px;border-radius:50%;border:2px solid #a8875a}
+.lsw-q{width:26px;height:26px;border-radius:6px;border:2px solid #a8875a}
+.lsw-l{width:30px;height:18px;border-radius:2px;background:rgba(255,255,255,.85)}
+.tess .mono.l-quadrato{border-radius:14%}
+.tess .mono.l-libero{border:0;border-radius:0}
+.tess .mono.l-libero img,.tess .mono.l-quadrato img,.tess .mono.l-cerchio img{object-fit:contain}
+.tess .mono.l-cerchio img,.tess .mono.l-quadrato img{width:78%;height:78%}
+.tess .mono.l-libero img{width:100%;height:100%}
+.tess .mono.c-bianco img,.phone .pm.c-bianco img{filter:brightness(0) invert(1)}
+.tess .mono.c-scuro img,.phone .pm.c-scuro img{filter:brightness(0)}
+.phone .pm.l-quadrato{border-radius:14px}
+.phone .pm.l-libero{border:0;border-radius:0;width:96px}
+.phone .pm.l-cerchio img,.phone .pm.l-quadrato img{object-fit:contain;width:78%;height:78%}
+.phone .pm.l-libero img{object-fit:contain}
+.tess{--t-font:'Cormorant Garamond',serif}.phone{--t-font:'Cormorant Garamond',serif}
+.tess .mono span,.tess h3,.phone .pm span,.phone h4{font-family:var(--t-font)}
+.cap{font-size:12px;color:var(--mut);text-align:center;margin:10px 0 0}
+.opz.extra{cursor:default;align-items:center;flex-wrap:wrap}
+.opz.extra .et{flex:1 1 180px;min-width:0}
+.num{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;flex:none}
+.num button{width:44px;height:44px;border:0;background:var(--bg);font-size:22px;font-weight:700;cursor:pointer;color:var(--ink);font-family:inherit}
+.num button:disabled{opacity:.4;cursor:default}
+.num output{width:44px;text-align:center;font-weight:700;font-size:18px}
+.err-logo{color:#7a2e14;font-weight:600}
+</style>
+<script src="/crea/pdf.min.js" defer></script>
+<link rel="apple-touch-icon" href="/icona-hub.png">
+<meta name="apple-mobile-web-app-title" content="Crea HUB">
+<style>
+.phone{background:var(--t-bg,#1f2a37);color:var(--t-ink,#fff)}
+.phone .pm{border-color:var(--t-acc,#a8875a)}
+.phone .pt{color:var(--t-mut,#c9cfd6)}
+.phone .sv{border-color:var(--t-line,rgba(255,255,255,.35))}
+.phone .pw{color:var(--t-mut,#c9cfd6)}
+.phone .ti div{border:1px solid var(--t-line,transparent)}
+.tess .mono.l-libero span,.phone .pm.l-libero span{letter-spacing:.06em}
+.tess h3{flex:none}
+.phone.nero-oro{--t-bg:#1f1b17!important;--t-ink:#d8b87f!important;--t-mut:#d8b87f!important;--t-acc:#d8b87f!important;--t-line:rgba(216,184,127,.5)!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <a href="/" aria-label="HUB by Fan Fidelity" style="display:flex"><svg viewBox="4 10 288 100" role="img" aria-label="HUB by Fan Fidelity"><use href="#hublogo"/></svg></a>
+  <a href="/card/">hub-card.it</a>
+</header>
+<svg width="0" height="0" style="position:absolute"><defs><g id="hublogo"><path d="M10.714 98.584Q14.725999999999999 98.584 16.083 96.932Q17.439999999999998 95.28 17.439999999999998 90.44200000000001V30.144000000000005Q17.439999999999998 26.01400000000001 16.613999999999997 24.18500000000001Q15.788 22.35600000000001 13.899999999999999 22.35600000000001Q12.129999999999999 22.35600000000001 9.062 23.772000000000006H8.943999999999999Q8.59 23.772000000000006 8.295 23.123000000000005Q8.0 22.474000000000004 8.354 22.35600000000001L24.756 14.567999999999998L25.346 14.450000000000003Q25.817999999999998 14.450000000000003 26.348999999999997 14.922000000000004Q26.88 15.394000000000005 26.88 15.748000000000005V90.44200000000001Q26.88 95.28 28.237 96.932Q29.593999999999998 98.584 33.605999999999995 98.584Q34.078 98.584 34.078 99.292Q34.078 100.0 33.605999999999995 100.0Q30.656 100.0 28.886 99.882L22.16 99.764L15.434 99.882Q13.664 100.0 10.714 100.0Q10.36 100.0 10.36 99.292Q10.36 98.584 10.714 98.584ZM42.455999999999996 98.584Q46.467999999999996 98.584 47.824999999999996 96.932Q49.181999999999995 95.28 49.181999999999995 90.44200000000001V72.86Q49.181999999999995 66.25200000000001 46.70399999999999 63.066Q44.226 59.88 39.034 59.88Q35.14 59.88 31.246000000000002 62.063Q27.352 64.24600000000001 24.756 67.786L24.166 66.37Q33.605999999999995 53.154 44.934 53.154Q51.306 53.154 54.964 57.048Q58.622 60.942 58.622 67.668V90.44200000000001Q58.622 95.28 59.979 96.932Q61.336 98.584 65.348 98.584Q65.82 98.584 65.82 99.292Q65.82 100.0 65.348 100.0Q62.397999999999996 100.0 60.628 99.882L53.902 99.764L47.175999999999995 99.882Q45.406 100.0 42.455999999999996 100.0Q42.102 100.0 42.102 99.292Q42.102 98.584 42.455999999999996 98.584Z" fill="currentColor"/><path d="M86 46 a22 22 0 0 1 0 34" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M98 36 a36 36 0 0 1 0 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M110 26 a50 50 0 0 1 0 74" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M161.9366 82.9896Q164.7994 82.9896 165.7677 81.8108Q166.736 80.632 166.736 77.1798V34.153600000000004Q166.736 31.2066 166.14659999999998 29.901500000000002Q165.5572 28.596400000000003 164.21 28.596400000000003Q162.947 28.596400000000003 160.7578 29.6068H160.6736Q160.421 29.6068 160.2105 29.143700000000003Q160.0 28.680600000000005 160.2526 28.596400000000003L171.9564 23.0392L172.3774 22.955000000000005Q172.7142 22.955000000000005 173.0931 23.291800000000002Q173.472 23.6286 173.472 23.8812V77.1798Q173.472 80.632 174.4403 81.8108Q175.4086 82.9896 178.2714 82.9896Q178.6082 82.9896 178.6082 83.4948Q178.6082 84.0 178.2714 84.0Q176.1664 84.0 174.9034 83.9158L170.10399999999998 83.8316L165.3046 83.9158Q164.0416 84.0 161.9366 84.0Q161.684 84.0 161.684 83.4948Q161.684 82.9896 161.9366 82.9896ZM184.5864 82.9896Q187.4492 82.9896 188.4175 81.8108Q189.3858 80.632 189.3858 77.1798V64.634Q189.3858 59.918800000000005 187.61759999999998 57.6454Q185.8494 55.372 182.1446 55.372Q179.36599999999999 55.372 176.5874 56.9297Q173.8088 58.4874 171.9564 61.013400000000004L171.5354 60.003Q178.2714 50.5726 186.3546 50.5726Q190.9014 50.5726 193.5116 53.351200000000006Q196.1218 56.1298 196.1218 60.9292V77.1798Q196.1218 80.632 197.0901 81.8108Q198.0584 82.9896 200.9212 82.9896Q201.25799999999998 82.9896 201.25799999999998 83.4948Q201.25799999999998 84.0 200.9212 84.0Q198.8162 84.0 197.5532 83.9158L192.7538 83.8316L187.9544 83.9158Q186.6914 84.0 184.5864 84.0Q184.3338 84.0 184.3338 83.4948Q184.3338 82.9896 184.5864 82.9896ZM208.836 74.4012V61.8554Q208.836 58.9084 208.2045 57.5191Q207.573 56.1298 206.22580000000002 56.1298Q205.1312 56.1298 203.8682 56.803399999999996H203.78400000000002Q203.4472 56.803399999999996 203.27880000000002 56.3824Q203.11040000000003 55.9614 203.36300000000003 55.793L213.97220000000002 50.8252L214.3932 50.741Q214.73000000000002 50.741 215.151 51.077799999999996Q215.572 51.4146 215.572 51.6672V70.78059999999999Q215.572 75.4958 217.2981 77.8113Q219.0242 80.1268 222.56060000000002 80.1268Q225.25500000000002 80.1268 227.99150000000003 78.56909999999999Q230.728 77.0114 232.49620000000002 74.4854L233.00140000000002 75.4958Q226.097 84.9262 218.43480000000002 84.9262Q213.888 84.9262 211.36200000000002 82.1055Q208.836 79.2848 208.836 74.4012ZM240.2426 79.79Q241.25300000000001 79.79 244.03160000000003 78.7796L244.20000000000002 78.6954Q244.45260000000002 78.6954 244.621 79.1164Q244.7894 79.5374 244.53680000000003 79.7058L233.50660000000002 85.0104L233.1698 85.0946Q232.24360000000001 85.0946 231.57000000000002 82.9896Q230.89640000000003 80.8846 230.89640000000003 77.3482V61.8554Q230.89640000000003 58.9084 230.2649 57.5191Q229.63340000000002 56.1298 228.2862 56.1298Q227.2758 56.1298 225.92860000000002 56.803399999999996H225.8444Q225.50760000000002 56.803399999999996 225.3392 56.3403Q225.1708 55.8772 225.50760000000002 55.793L236.1168 50.8252L236.45360000000002 50.741Q236.7904 50.741 237.21140000000003 51.077799999999996Q237.63240000000002 51.4146 237.63240000000002 51.6672V74.4854Q237.63240000000002 77.3482 238.22180000000003 78.5691Q238.8112 79.79 240.2426 79.79ZM253.79880000000003 80.1268 258.68240000000003 71.1174Q258.68240000000003 75.41159999999999 260.3243 78.1902Q261.9662 80.9688 264.3659 82.1897Q266.7656 83.4106 269.03900000000004 83.4106Q273.1648 83.4106 275.35400000000004 79.70580000000001Q277.5432 76.001 277.5432 69.1808Q277.5432 61.7712 274.933 58.0243Q272.32280000000003 54.2774 267.776 54.2774Q262.9766 54.2774 257.5878 59.161L256.83000000000004 58.4874Q260.4506 54.6984 263.69230000000005 52.5513Q266.934 50.4042 271.3124 50.4042Q275.0172 50.4042 278.17470000000003 52.1724Q281.3322 53.9406 283.22670000000005 57.477000000000004Q285.12120000000004 61.013400000000004 285.12120000000004 66.0654Q285.12120000000004 72.12780000000001 282.55310000000003 76.422Q279.985 80.7162 275.775 82.9054Q271.565 85.0946 266.8498 85.0946Q259.356 85.0946 253.79880000000003 80.1268ZM247.73640000000003 84.5052Q247.39960000000002 84.5052 247.3154 84.2105Q247.23120000000003 83.9158 247.48380000000003 83.7474Q249.7572 82.316 250.80970000000002 80.42150000000001Q251.86220000000003 78.527 251.86220000000003 75.3274V34.153600000000004Q251.86220000000003 31.2066 251.31490000000002 29.901500000000002Q250.76760000000002 28.596400000000003 249.33620000000002 28.596400000000003Q247.98900000000003 28.596400000000003 245.96820000000002 29.6068H245.88400000000001Q245.54720000000003 29.6068 245.3788 29.1858Q245.21040000000002 28.7648 245.3788 28.596400000000003L257.0826 23.0392L257.5036 22.955000000000005Q257.84040000000005 22.955000000000005 258.26140000000004 23.291800000000002Q258.68240000000003 23.6286 258.68240000000003 23.8812V79.5374L247.90480000000002 84.5052Z" fill="currentColor"/><path d="M160.91 106.0V96.64H166.4545V97.9985H162.2685V100.6375H165.6745V102.0025H162.2685V106.0Z M171.37449999999998 106.0 174.41649999999998 96.64H176.373L179.415 106.0H178.00449999999998L177.309 103.8875H173.4675L172.785 106.0ZM176.893 102.6135 175.3785 97.9985 173.8835 102.6135Z M184.98499999999999 106.0V96.64H186.363L190.9715 103.595V96.64H192.34949999999998V106.0H190.9715L186.363 99.0385V106.0Z M205.56949999999998 106.0V96.64H211.11399999999998V97.9985H206.92799999999997V100.6375H210.33399999999997V102.0025H206.92799999999997V106.0Z M216.81399999999996 106.0V96.64H218.17249999999999V106.0Z M224.52249999999998 106.0V96.64H227.45399999999998Q227.58399999999997 96.64 227.93824999999998 96.6465Q228.2925 96.653 228.61749999999998 96.6985Q229.71599999999998 96.83500000000001 230.46675 97.48500000000001Q231.21749999999997 98.135 231.60099999999997 99.13275Q231.98449999999997 100.1305 231.98449999999997 101.32Q231.98449999999997 102.516 231.60099999999997 103.51375Q231.21749999999997 104.5115 230.46675 105.15825000000001Q229.71599999999998 105.805 228.61749999999998 105.9415Q228.2925 105.987 227.93824999999998 105.9935Q227.58399999999997 106.0 227.45399999999998 106.0ZM225.91349999999997 104.7065H227.45399999999998Q227.67499999999998 104.7065 227.98049999999998 104.6935Q228.28599999999997 104.6805 228.51999999999998 104.6415Q229.23499999999999 104.505 229.68025 104.02074999999999Q230.1255 103.5365 230.3335 102.828Q230.54149999999998 102.1195 230.54149999999998 101.32Q230.54149999999998 100.4945 230.327 99.78925000000001Q230.11249999999998 99.084 229.66724999999997 98.60625Q229.22199999999998 98.1285 228.51999999999998 97.9985Q228.28599999999997 97.953 227.97724999999997 97.94325Q227.6685 97.9335 227.45399999999998 97.9335H225.91349999999997Z M237.89899999999997 106.0V96.64H243.87899999999996V97.9205H239.25749999999996V100.5465H243.099V101.827H239.25749999999996V104.7195H243.87899999999996V106.0Z M249.96899999999997 106.0V96.64H251.3275V104.7195H255.5655V106.0Z M261.2005 106.0V96.64H262.55899999999997V106.0Z M271.24249999999995 106.0V97.9205H268.12899999999996V96.64H275.7145V97.9205H272.60099999999994V106.0Z M283.40999999999997 106.0V102.1325L280.24449999999996 96.64H281.8305L284.09899999999993 100.5725L286.36749999999995 96.64H287.95349999999996L284.78799999999995 102.1325V106.0Z" fill="currentColor"/></g></defs></svg>
+
+<p style="max-width:1040px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left)) 0;font-size:13px;color:var(--mut)">Ti basta la Standard, con la grafica HUB e senza logo? Blu e bianca a 49 € + IVA, oro e nera a 59 € + IVA. <a href="/card/?livello=standard#ordine" style="font-weight:600">Ordina la Standard →</a></p>
+<div class="wrap">
+<section>
+  <div class="ok" id="ok"><b>Grazie, richiesta ricevuta.</b><span id="ok-num"></span><br><span id="ok-mail">Ti abbiamo mandato una mail con il riepilogo.</span> Entro due giorni lavorativi ti scriviamo all’email che hai indicato, con la bozza della tessera e della pagina. Quando la approvi ti mandiamo il link per pagare online: quella nostra email vale come conferma dell’ordine. Stampiamo e spediamo entro 10 giorni lavorativi dall’approvazione, a pagamento ricevuto. Se entro due giorni lavorativi non hai nostre notizie, scrivici dal <a href="/hub/#ric">modulo di contatto</a>.</div>
+  <h1>Crea la tua HUB-card</h1>
+  <p class="lead">Compila i campi: tessera e pagina prendono forma mentre scrivi. Alla stampa, al chip e alla configurazione pensa HUB by Fan Fidelity.</p>
+
+  <style>
+    .scala{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:0 0 8px}
+    .grad{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;font-size:12px;line-height:1.45;color:var(--mut)}
+    .grad b{display:block;font-size:14px;color:var(--ink);margin-bottom:2px}
+    .grad .pz{display:block;font-family:"Cormorant Garamond",serif;font-weight:600;font-size:22px;color:var(--ink);margin:4px 0 2px;line-height:1}
+    .grad.on{border-color:var(--acc);box-shadow:0 0 0 3px rgba(168,135,90,.18)}
+    .grad a{color:var(--acc-t);font-weight:600}
+    .opz{display:flex;gap:10px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff;margin-top:10px;cursor:pointer}
+    .opz input{margin-top:3px}
+    .opz b{display:block;font-size:14px}
+    .opz small{color:var(--mut);font-size:12px;line-height:1.4}
+  </style>
+  <h2>Cosa ricevi</h2>
+  <div class="scala">
+    <div class="grad on" id="g-pers"><b>HUB-card Personalizzata</b><span class="pz">99 € <small style="font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:var(--mut)">+ IVA</small></span>2 tessere NFC incluse, personalizzate con la tua grafica e il tuo logo. Tre link (sito, mappa con l’indirizzo, social), listino in PDF scaricabile e dati per la fatturazione. La pagina la compiliamo noi; poi aggiorni da solo i tuoi dati quando vuoi. Nessun canone.</div>
+    <div class="grad" id="g-seg"><b>HUB-card Pro</b><span class="pz">149 € <small style="font-family:Manrope,sans-serif;font-size:12px;font-weight:600;color:var(--mut)">+ 9,90 €/mese, + IVA</small></span>Due tessere identiche personalizzate con la tua grafica e il tuo logo, listini e cataloghi scaricabili sempre aggiornati, area riservata con codice, contatti raccolti e organizzati nella lista dei clienti aggiornata in tempo reale. Quattro modifiche al mese, entro due giorni lavorativi, non cumulabili. Canone valido 12 mesi, rinnovabile tacitamente; disdetta con due mesi di preavviso. Alla fine del canone tessere e pagina restano tue, con i dati di quel momento, ma non puoi più cambiarli.</div>
+  </div>
+  <p class="hint">Prezzi IVA esclusa. Servizio riservato a professionisti e imprese con partita IVA. <a href="/hub/">Guarda le proposte per i team</a>.</p>
+
+  <form name="ordine-biglietto" id="f" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" action="/crea/?inviato=1">
+    <input type="hidden" name="form-name" value="ordine-biglietto">
+    <input type="hidden" name="provenienza" value="">
+    <input type="hidden" name="richiesta" id="richiesta" value="HUB-card Personalizzata">
+    <input type="hidden" name="livello" id="livello" value="personalizzata">
+    <p style="display:none"><label>Non compilare <input name="bot-field"></label></p>
+
+    <h2>1 · Colore della tessera</h2>
+    <div class="sw-row" id="swr">
+      <button type="button" class="swb on" data-c="#1f2a37" style="background:#1f2a37" aria-label="Blu notte"></button>
+      <button type="button" class="swb" data-c="#ffffff" style="background:#ffffff" aria-label="Bianco"></button>
+      <button type="button" class="swb" data-c="#7c7c79" style="background:#7c7c79" aria-label="Grigio"></button>
+      <button type="button" class="swb" data-c="#2a1a20" style="background:#2a1a20" aria-label="Bordeaux scuro"></button>
+      <button type="button" class="swb" data-c="#23352f" style="background:#23352f" aria-label="Verde bottiglia"></button>
+      <button type="button" class="swb" data-c="#f4efe4" style="background:#f4efe4" aria-label="Avorio"></button>
+      <button type="button" class="swb" data-c="#111111" style="background:#111111" aria-label="Nero"></button>
+      <label class="swb custom" title="Altro colore"><input type="color" id="cpick" value="#1f2a37"><span>+</span></label>
+    </div>
+    <input type="hidden" name="colore_sfondo" id="colore" value="#1f2a37">
+    <input type="hidden" name="colore_riferimento" id="colore-rif-v" value="">
+    <input type="hidden" name="numero_ordine" id="numero-ordine" value="">
+    <div class="hint" id="colore-rif" style="display:flex;align-items:center;gap:8px;font-weight:600;color:var(--ink,#1f2a37)"></div>
+    <div class="hint">Le scritte diventano bianche o scure da sole, in base al colore scelto.</div>
+
+    <h2>2 · Carattere</h2>
+    <div class="fonts" id="fonts">
+      <label class="fo on" style="font-family:'Cormorant Garamond',serif"><input type="radio" name="carattere" value="Cormorant Garamond" checked>Elegante</label>
+      <label class="fo" style="font-family:'Playfair Display',serif"><input type="radio" name="carattere" value="Playfair Display">Classico</label>
+      <label class="fo" style="font-family:Manrope,sans-serif"><input type="radio" name="carattere" value="Manrope">Moderno</label>
+      <label class="fo" style="font-family:Montserrat,sans-serif;font-weight:600"><input type="radio" name="carattere" value="Montserrat">Deciso</label>
+    </div>
+
+    <h2>3 · Chi sei</h2>
+    <label for="nome">Nome e cognome</label>
+    <input type="text" id="nome" name="nome" required placeholder="Mario Rossi" autocomplete="name">
+    <label for="tag">La tua riga (che cosa fai, in 3–5 parole)</label>
+    <input type="text" id="tag" name="riga" placeholder="Vini · Cantine · Eventi · Locali" maxlength="48">
+    <div class="hint">Compare sotto il nome, sulla tessera e nella pagina. Separa le parole con un punto: nell’anteprima diventa un puntino centrale (·), come nell’esempio.</div>
+    <label for="logo">Logo o foto (facoltativo)</label>
+    <div class="logo-box">
+      <div class="pv" id="pv">Iniziali</div>
+      <div><input class="file" type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml,application/pdf,.pdf,.svg,.png,.jpg,.jpeg"><div class="hint err-logo" id="logo-err" role="alert" hidden></div><div class="hint">Meglio un PDF o un SVG vettoriale, che in stampa resta nitido; vanno bene anche PNG e JPG. Al massimo 5 MB. Senza logo usiamo le tue iniziali.</div></div>
+    </div>
+    <div id="logo-opz">
+      <label>Cornice del logo o delle iniziali</label>
+      <div class="stili" id="lstile">
+        <label class="stile on"><input type="radio" name="stile_logo" value="cerchio" checked><div class="sw lsw"><span class="lsw-c"></span></div>Nel cerchio</label>
+        <label class="stile"><input type="radio" name="stile_logo" value="quadrato"><div class="sw lsw"><span class="lsw-q"></span></div>Nel quadrato</label>
+        <label class="stile"><input type="radio" name="stile_logo" value="libero"><div class="sw lsw"><span class="lsw-l"></span></div>Senza cornice</label>
+      </div>
+      <div id="lcol-box" style="display:none"><label>Colore del logo</label>
+      <div class="stili" id="lcol">
+        <label class="stile on"><input type="radio" name="colore_logo" value="originale" checked>Originale</label>
+        <label class="stile"><input type="radio" name="colore_logo" value="bianco">Bianco</label>
+        <label class="stile"><input type="radio" name="colore_logo" value="scuro">Scuro</label>
+      </div>
+      <div class="hint">«Bianco» e «Scuro» vanno bene per i loghi a un solo colore; se il logo ha più colori, lascia «Originale».</div></div>
+      <label for="lsize">Grandezza</label>
+      <input type="range" id="lsize" name="grandezza_logo" min="10" max="34" value="15" style="width:100%">
+      <div class="hint">Trascina il cursore e guarda come cambia sulla tessera e nella pagina. Nome e cognome restano sempre visibili. Nell’anteprima definitiva rifiniamo noi i dettagli a mano.</div>
+    </div>
+
+    <h2>4 · Contatti sulla tessera</h2>
+    <div class="riga2">
+      <div><label for="tel">Cellulare</label><input type="tel" id="tel" name="telefono" required placeholder="333 123 4567" autocomplete="tel"></div>
+      <div><label for="wa">WhatsApp (se diverso)</label><input type="tel" id="wa" name="whatsapp" placeholder="uguale al cellulare"></div>
+    </div>
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required placeholder="nome@azienda.it" autocomplete="email">
+
+    <h2>5 · La tua attività (nella pagina)</h2>
+    <label for="att">Nome dell’attività</label>
+    <input type="text" id="att" name="attivita" placeholder="Enoteca Rossi">
+    <label for="sito">Sito web</label>
+    <input type="url" id="sito" name="sito" placeholder="https://www.enotecarossi.it">
+    <label for="ig">Instagram</label>
+    <input type="text" id="ig" name="instagram" placeholder="@enotecarossi">
+    <label for="mappa">Indirizzo per la mappa</label>
+    <input type="text" id="mappa" name="indirizzo_mappa" placeholder="Via Roma 1, 47521 Cesena (FC)">
+    <label for="altri">Uno spazio da personalizzare</label>
+    <input type="text" id="altri" name="spazio_personalizzato" placeholder="Un link o un tasto a tua scelta">
+    <label for="frase">Frase di presentazione <small style="font-weight:500;color:var(--mut)">(facoltativa, fino a 120 caratteri)</small></label>
+    <input type="text" id="frase" name="frase" maxlength="120" placeholder="Ti aiuto a scegliere il vino giusto per ogni occasione">
+    <label for="pdf_l">Listino o presentazione in PDF <small style="font-weight:500;color:var(--mut)">(facoltativo, al massimo 3 MB)</small></label>
+    <input class="file" type="file" id="pdf_l" name="pdf_listino" accept="application/pdf,.pdf">
+    <label for="pdf_n">Nome del tasto del PDF</label>
+    <input type="text" id="pdf_n" name="pdf_nome" maxlength="40" placeholder="Listino 2027">
+    <label for="em_tit">Email per aggiornare i tuoi dati <small style="font-weight:500;color:var(--mut)">(se vuota usiamo l’email della tessera)</small></label>
+    <input type="email" id="em_tit" name="email_titolare" maxlength="100" autocomplete="email">
+    <label for="pro_r">Solo per la Pro: listini e cataloghi, area riservata e chi riceve i contatti <small style="font-weight:500;color:var(--mut)">(facoltativo)</small></label>
+    <textarea id="pro_r" name="richieste_pro" rows="3" maxlength="1000" placeholder="Cosa mettere nell’area riservata, a chi dare il codice, a quale email mandare i contatti"></textarea>
+    <div class="hint">Il listino in PDF ce lo mandi quando ti scriviamo con la bozza.</div>
+
+    <label class="opz" style="margin-top:14px"><input type="checkbox" id="fatt_on" name="tasto_fattura" value="sì"><span><b>Aggiungi il tasto «Dati per la fattura»</b><small>Sulla tua pagina compare un tasto con ragione sociale, sede, partita IVA e codice SDI, più il pulsante «Copia i dati»: comodo al ristorante o in hotel, quando devi lasciare i dati per la fattura.</small></span></label>
+    <div id="fatt-box" style="display:none">
+      <label for="f_rag">Ragione sociale</label>
+      <input type="text" id="f_rag" name="fatt_ragione" placeholder="Enoteca Rossi S.r.l." autocomplete="organization">
+      <label for="f_ind">Sede (via, CAP, città)</label>
+      <input type="text" id="f_ind" name="fatt_sede" placeholder="Via Roma 1, 47521 Cesena (FC)">
+      <div class="riga2">
+        <div><label for="f_piva">P.IVA / C.F.</label><input type="text" id="f_piva" name="fatt_piva" inputmode="numeric" placeholder="01234567897"></div>
+        <div><label for="f_sdi">Codice SDI</label><input type="text" id="f_sdi" name="fatt_sdi" placeholder="ABCDEFG" style="text-transform:uppercase"></div>
+      </div>
+      <label for="f_pec">PEC (facoltativa)</label>
+      <input type="email" id="f_pec" name="fatt_pec" placeholder="azienda@pec.it">
+    </div>
+
+    <h2>6 · Spedizione e fattura</h2>
+    <div class="hint" style="margin:0 0 4px">Spedizione in Italia inclusa nel prezzo.</div>
+    <input type="hidden" name="indirizzo" id="ind">
+    <label for="s_via">Via e numero civico <span style="font-weight:500">(spedizione)</span></label>
+    <input type="text" id="s_via" name="sped_via" required maxlength="120" autocomplete="shipping street-address">
+    <div class="riga3">
+      <div><label for="s_cap">CAP spedizione</label><input type="text" id="s_cap" name="sped_cap" required inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Il CAP è di cinque cifre" autocomplete="shipping postal-code"></div>
+      <div><label for="s_citta">Città spedizione</label><input type="text" id="s_citta" name="sped_citta" required maxlength="80" autocomplete="shipping address-level2"></div>
+      <div><label for="s_prov">Prov. spedizione</label><input type="text" id="s_prov" name="sped_prov" required maxlength="2" pattern="[A-Za-z]{2}" title="La sigla di due lettere, per esempio FC" style="text-transform:uppercase"></div>
+    </div>
+    <p class="hint" style="margin-top:14px">Dati per la fattura di questo ordine. Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA.<span id="copia-fatt-box" style="display:none"> <a href="#" id="copia-fatt">Usa i dati del punto 5</a></span></p>
+    <label for="o_rag">Ragione sociale</label>
+    <input type="text" id="o_rag" name="ragione_sociale" required maxlength="100" autocomplete="organization">
+    <div class="riga2">
+      <div><label for="piva">Partita IVA</label><input type="text" id="piva" name="piva" required maxlength="20" autocomplete="off" autocapitalize="characters" style="text-transform:uppercase" aria-describedby="h-piva"></div>
+      <div><label for="o_cf">Codice fiscale <span style="font-weight:500">(se diverso)</span></label><input type="text" id="o_cf" name="codice_fiscale" maxlength="20" style="text-transform:uppercase"></div>
+    </div>
+    <div class="hint" id="h-piva">11 cifre. Impresa di un altro paese UE: codice del paese e numero, per esempio DE123456789.</div>
+    <input type="hidden" name="sede_fatturazione" id="o_sede">
+    <label class="ck" style="margin-top:14px"><input type="checkbox" id="sede_uguale" name="sede_uguale_spedizione" value="sì" checked><span>La sede legale è la stessa dell’indirizzo di spedizione.</span></label>
+    <div id="sede-box" style="display:none">
+      <label for="l_via">Via e numero civico della sede legale</label>
+      <input type="text" id="l_via" name="sede_via" maxlength="120" autocomplete="billing street-address">
+      <div class="riga3">
+        <div><label for="l_cap">CAP sede</label><input type="text" id="l_cap" name="sede_cap" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" title="Il CAP è di cinque cifre"></div>
+        <div><label for="l_citta">Città sede</label><input type="text" id="l_citta" name="sede_citta" maxlength="80"></div>
+        <div><label for="l_prov">Prov. sede</label><input type="text" id="l_prov" name="sede_prov" maxlength="2" pattern="[A-Za-z]{2}" title="La sigla di due lettere, per esempio FC" style="text-transform:uppercase"></div>
+      </div>
+    </div>
+    <div class="riga2" style="margin-top:4px">
+      <div><label for="o_sdi">Codice destinatario SDI</label><input type="text" id="o_sdi" name="codice_sdi" maxlength="7" autocomplete="off" style="text-transform:uppercase"></div>
+      <div><label for="o_pec">PEC</label><input type="email" id="o_pec" name="pec" maxlength="120" autocomplete="off"></div>
+    </div>
+    <div class="hint">Servono per la fattura elettronica: basta uno dei due. Il codice SDI è di sette caratteri; se non ce l’hai, scrivi la PEC.</div>
+
+    <h2>7 · Scegli la tua HUB-card</h2>
+    <label class="opz" style="margin-top:0"><input type="radio" name="piano" value="HUB-card Personalizzata · 99 €, 2 tessere" checked onchange="calc()"><span><b>HUB-card Personalizzata · 99 € + IVA, 2 tessere incluse</b><small>2 tessere incluse con la tua grafica e il tuo logo (bozza con due revisioni), la tua pagina già compilata da noi con tre link, listino in PDF e dati per la fatturazione. Poi aggiorni da solo i tuoi dati quando vuoi. Nessun canone.</small></span></label>
+    <label class="opz"><input type="radio" name="piano" value="HUB-card Pro · 149 € + 9,90 €/mese" onchange="calc()"><span><b>HUB-card Pro · 149 € + 9,90 €/mese, + IVA</b><small>Due tessere identiche, listini e cataloghi scaricabili sempre aggiornati, area riservata con codice, contatti raccolti e organizzati nella lista dei clienti aggiornata in tempo reale, quattro modifiche al mese fatte da noi entro due giorni lavorativi, non cumulabili. Canone valido 12 mesi, rinnovabile tacitamente; disdetta con due mesi di preavviso. Alla fine del canone tessere e pagina restano tue, con i dati di quel momento, ma non puoi più cambiarli.</small></span></label>
+    <div class="opz extra"><span class="et"><b id="lab-extra">Tessere in più · 29 € + IVA l’una</b><small></small></span><div class="num" role="group" aria-labelledby="lab-extra"><button type="button" id="ex-meno" aria-label="Una tessera in meno" disabled>−</button><output id="ex-n" aria-live="polite">0</output><button type="button" id="ex-piu" aria-label="Una tessera in più">+</button></div></div>
+    <input type="hidden" name="tessera_extra" id="ex-v" value="0">
+    <label class="opz"><input type="checkbox" name="finitura" value="nero-oro" id="nero-oro" onchange="calc()"><span><b>Finitura nero e oro</b><small>Tessere in nero opaco con stampa oro, al posto del colore scelto al punto 1. Senza sovrapprezzo.</small></span></label>
+
+    <div class="prezzo"><div style="flex:none;white-space:nowrap;margin-right:14px"><b id="tot">99 €</b> <small>+ IVA<span id="totiva" style="display:none"></span><span id="canone" style="display:block"></span></small></div><small id="totnote">2 tessere incluse, stampate e programmate, e la tua pagina online. Nessun canone.</small></div>
+    <input type="hidden" name="totale" id="totale" value="99 €">
+    <input type="hidden" name="configurazione" id="config" value="">
+    <script>
+      function calc(){
+        var f = document.getElementById('f');
+        var pro = f.querySelector('input[name="piano"]:checked').value.indexOf('HUB-card Pro') === 0;
+        var t = pro ? 149 : 99;
+        var note = pro ? '2 tessere incluse, pagina con listini sempre aggiornati e area riservata. Canone 9,90 €/mese: durata 12 mesi, poi disdetta con due mesi di preavviso.' : '2 tessere incluse, stampate e programmate, e la tua pagina online. Nessun canone.';
+        var n = Math.max(0, Math.min(10, parseInt(document.getElementById('ex-v').value, 10) || 0));
+        t += n * 29;
+        document.getElementById('ex-n').textContent = n;
+        document.getElementById('ex-meno').disabled = n <= 0; document.getElementById('ex-piu').disabled = n >= 10;
+        if (n) note = note.replace('2 tessere incluse', '2 tessere incluse e ' + (n === 1 ? '1 tessera in più' : n + ' tessere in più'));
+        document.getElementById('richiesta').value = pro ? 'HUB-card Pro' : 'HUB-card Personalizzata';
+        document.getElementById('livello').value = pro ? 'pro' : 'personalizzata';
+        var no = f.finitura.checked;
+        var gp = document.getElementById('g-pers'), gs = document.getElementById('g-seg');
+        if (gp && gs) { gp.classList.toggle('on', !pro); gs.classList.toggle('on', pro); }
+        var ts = document.getElementById('tess'); if (ts) ts.classList.toggle('nero-oro', no); var ph = document.querySelector('.phone'); if (ph) ph.classList.toggle('nero-oro', no); if (typeof window.riassuntoHub === 'function') window.riassuntoHub();
+        var s = t + ' €' + (pro ? ' + 9,90 €/mese' : '');
+        document.getElementById('tot').textContent = t + ' €';
+        document.getElementById('canone').textContent = pro ? 'e poi 9,90 €/mese + IVA' : '';
+        document.getElementById('totnote').textContent = note;
+        document.getElementById('totale').value = s;
+      }
+      function extraPiu(d){ var v = document.getElementById('ex-v'); var n = (parseInt(v.value, 10) || 0) + d; v.value = Math.max(0, Math.min(10, n)); calc(); }
+      document.getElementById('ex-meno').addEventListener('click', function(){ extraPiu(-1); });
+      document.getElementById('ex-piu').addEventListener('click', function(){ extraPiu(1); });
+    </script>
+    <div class="caselle">
+      <input type="hidden" name="dichiara_b2b" value="sì">
+      <label class="ck"><input type="checkbox" name="accetta_condizioni" value="sì" required><span>Ho letto e accetto le <a href="/condizioni/" target="_blank" rel="noopener">condizioni del servizio</a>.</span></label>
+      <label class="ck"><input type="checkbox" name="accetta_vessatorie" value="sì" required><span>Approvo in modo specifico, ai sensi degli artt. 1341 e 1342 del Codice civile, le clausole 6.5, 7.3, 7.4, 8.3, 9.2, 10.3, 10.4, 12, 13.2, 13.3, 14, 16.5, 18 e 20 delle <a href="/condizioni/#approvazione" target="_blank" rel="noopener">condizioni del servizio</a>: sospensione per mancato pagamento, errori della bozza approvata, garanzia sui diritti dei loghi, tempi indicativi, ordine definitivo dopo la conferma, sospensione dei contenuti illeciti, interruzioni del servizio, durata, rinnovo e disdetta dei canoni, limiti di garanzia e responsabilità, termine per opporsi a un nuovo fornitore, modifiche, foro di Milano.</span></label>
+      <label class="ck"><input type="checkbox" name="consenso" value="informativa letta" required><span>Ho letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+      <label class="ck fac"><input type="checkbox" name="consenso_marketing" value="sì"><span>Voglio ricevere per email novità e offerte di HUB by Fan Fidelity. Facoltativo: puoi dire di no quando vuoi.</span></label>
+    </div>
+    <p class="priv">Inviando la richiesta dichiari di acquistare nell’ambito della tua attività professionale o d’impresa, non come consumatore.</p>
+    <p class="priv">Titolare del trattamento: Locanda S.r.l. Usiamo questi dati per preparare la bozza, gestire l’ordine, la fattura e la consegna (contratto e obblighi fiscali) e li conserviamo per i tempi di legge. Dettagli e diritti nell’<a href="/privacy/#trattamenti" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">informativa</a>.</p>
+    <p class="err-b2b" id="err-b2b" role="alert" hidden></p>
+    <button class="btn" type="submit">Richiedi la HUB-card</button>
+    <p class="hint" style="text-align:center;margin-top:10px">Ricevi la bozza entro due giorni lavorativi, la approvi e ti scriviamo con il link per pagare online (pagamento anticipato): quella email vale come conferma dell’ordine. Stampiamo e spediamo entro 10 giorni lavorativi dall’approvazione, a pagamento ricevuto.</p>
+  </form>
+</section>
+
+<aside class="prev">
+  <h2>Anteprima dal vivo</h2>
+  <div class="tess" id="tess" style="--t-bg:#1f2a37;--t-ink:#fff;--t-mut:#f3f3f1;--t-acc:#a8875a;--t-line:rgba(255,255,255,.55);background:var(--t-bg)">
+    <div class="r1">
+      <div style="display:flex;align-items:center;min-width:0">
+        <div class="mono" id="t-mono"><span id="t-ini">MR</span></div>
+        <div class="tag" id="t-tag">Vini · Cantine · Eventi · Locali</div>
+      </div>
+      <svg class="nfc" viewBox="0 0 24 24" fill="none" stroke="var(--t-acc)" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M8.5 7.5a6 6 0 0 1 0 9"/><path d="M11.5 5a9.5 9.5 0 0 1 0 14"/><path d="M14.5 2.5a13 13 0 0 1 0 19"/><circle cx="5.5" cy="12" r="1.2" fill="var(--t-acc)"/></svg>
+    </div>
+    <div>
+      <h3 id="t-nome">Mario Rossi</h3>
+      <div class="ct"><div id="t-tel">333 123 4567</div><div id="t-mail">nome@azienda.it</div></div>
+    </div>
+  </div>
+  <p class="cap">Fronte della tessera · sul retro «Restiamo in contatto»</p>
+
+  <div class="phone">
+    <div class="pm" id="p-mono"><span id="p-ini">MR</span></div>
+    <h4 id="p-nome">Mario Rossi</h4>
+    <div class="pt" id="p-tag">Vini · Cantine · Eventi · Locali</div>
+    <div class="bt"><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Chiama</span><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.6c.2 2.6 3.6 6 6.4 6.4l1-1.4-2-1-1 .8a5 5 0 0 1-2.8-2.8l.8-1-1-2z"/></svg>WhatsApp</span><span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>Email</span></div>
+    <div class="sv sr2"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 20.5c0-3.7 2.9-6.5 6.5-6.5s6.5 2.8 6.5 6.5"/><path d="M19 8v6M16 11h6"/></svg>Salva in rubrica</div>
+    <div class="sv" id="p-fatt" style="display:none;background:#fff;color:#1f2a37;border-color:#fff;text-align:left;padding-left:10px">Dati per la fattura</div>
+    <div class="ti"><div id="p-att">La tua attività</div><div style="color:#1f2a37"><svg viewBox="4 10 288 100" style="height:28px;width:auto"><use href="#hublogo"/></svg></div></div>
+    <div class="pw">Powered by hub FAN FIDELITY</div>
+  </div>
+</aside>
+</div>
+
+<script src="/assets/card-config.js"></script>
+<script src="/assets/hub-colori.js"></script>
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  function puntini(v){return String(v||'').replace(/\s*[.·]\s+/g,' · ').replace(/([a-zà-ù])\.(?=[A-ZÀ-Ù])/g,'$1 · ').replace(/\s*[.·]\s*$/,'').trim()}
+  function ini(n){var p=n.trim().split(/\s+/).filter(Boolean);return ((p[0]||'')[0]||'')+((p[p.length-1]||'')[0]||'')||'MR'}
+  function up(){
+    var n=$('nome').value||'Mario Rossi';$('t-nome').textContent=n;$('p-nome').textContent=n;
+    var i=ini($('nome').value).toUpperCase();$('t-ini').textContent=i;$('p-ini').textContent=i;
+    var t=puntini($('tag').value)||'Vini · Cantine · Eventi · Locali';$('t-tag').textContent=t;$('p-tag').textContent=t;
+    $('t-tel').textContent=$('tel').value||'333 123 4567';$('t-mail').textContent=$('email').value||'nome@azienda.it';
+    var a=$('att').value;if(!$('p-att').querySelector('img'))$('p-att').textContent=a||'La tua attività';
+    fitIni();
+  }
+  /* Le iniziali restano sempre dentro il cerchio: se sono troppo larghe, il carattere si riduce. */
+  function fit(sp,box,k){if(!sp||!box||!box.contains(sp))return;sp.style.fontSize='';var max=box.clientWidth*k,w=sp.getBoundingClientRect().width;if(w>max&&w>0)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*max/w).toFixed(1)+'px';}
+  function fitIni(){fit($('t-ini'),$('t-mono'),.72);fit($('p-ini'),$('p-mono'),.72);}
+  window.addEventListener('resize',fitIni);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitIni);
+  ['nome','tag','tel','email','att'].forEach(function(id){$(id).addEventListener('input',up)});
+  function lum(hex){var c=hex.replace('#','');if(c.length===3)c=c.split('').map(function(x){return x+x}).join('');var r=parseInt(c.substr(0,2),16)/255,g=parseInt(c.substr(2,2),16)/255,b=parseInt(c.substr(4,2),16)/255;return .2126*r+.7152*g+.0722*b}
+  /* Tasti leggibili con qualsiasi colore (5/12/2026): tono su tono, cioè lo sfondo schiarito (fondi scuri) o scurito (fondi chiari),
+     testo e icone a contrasto; «Salva in rubrica» resta oro, ma se l'oro non si stacca dallo sfondo diventa del colore del testo. */
+  function rgb(hex){var c=hex.replace('#','');if(c.length===3)c=c.split('').map(function(x){return x+x}).join('');return [0,2,4].map(function(i){return parseInt(c.substr(i,2),16)})}
+  function mix(a,b,p){var x=rgb(a),y=rgb(b);return '#'+x.map(function(v,i){return ('0'+Math.round(v+(y[i]-v)*p).toString(16)).slice(-2)}).join('')}
+  function rl(hex){return rgb(hex).map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)}).reduce(function(s,v,i){return s+v*[.2126,.7152,.0722][i]},0)}
+  function contrasto(a,b){var x=rl(a),y=rl(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
+  function coloriTasti(hex){
+    /* tono su tono su tutti i colori (scelta di Davide del 5/12): sui toni medi lo stacco è più marcato per restare leggibile */
+    var scuro=lum(hex)<.5,ink=scuro?'#ffffff':'#1f2a37',l=rl(hex),medio=l>=.15&&l<=.55;
+    var tasto=mix(hex,scuro?'#ffffff':'#1f2a37',medio?.22:(scuro?.16:.1));
+    var icona=contrasto('#d9bf93',tasto)>=2.2?'#d9bf93':(contrasto('#a8875a',tasto)>=2.2?'#a8875a':ink);
+    var salva='#a8875a',salvaInk='#17202b';if(contrasto(salva,hex)<1.8){salva=ink;salvaInk=scuro?'#1f2a37':'#f6f3ee';}
+    var acc=contrasto('#a8875a',hex)<1.8?ink:'#a8875a';
+    return {'--t-acc':acc,'--t-tasto':tasto,'--t-tasto-ink':ink,'--t-tasto-bordo':scuro?'rgba(255,255,255,.22)':'rgba(31,42,55,.18)','--t-icona':icona,'--t-salva':salva,'--t-salva-ink':salvaInk};}
+  function setBg(hex){var t=$('tess'),dark=lum(hex)<.5;t.style.setProperty('--t-bg',hex);t.style.setProperty('--t-ink',dark?'#ffffff':'#1f2a37');t.style.setProperty('--t-mut',dark?'#f3f3f1':'#4a5460');t.style.setProperty('--t-acc',dark?'#a8875a':'#a8875a');t.style.setProperty('--t-line',dark?'rgba(255,255,255,.55)':'rgba(31,42,55,.35)');var tc=coloriTasti(hex);Object.keys(tc).forEach(function(k){t.style.setProperty(k,tc[k])});var ph=document.querySelector('.phone');['--t-bg','--t-ink','--t-mut','--t-acc','--t-line','--t-tasto','--t-tasto-ink','--t-tasto-bordo','--t-icona','--t-salva','--t-salva-ink'].forEach(function(k){ph.style.setProperty(k,t.style.getPropertyValue(k))});$('colore').value=hex;riassunto();document.querySelectorAll('.swb').forEach(function(b){b.classList.toggle('on',b.dataset.c===hex)})}
+  document.querySelectorAll('#swr .swb[data-c]').forEach(function(b){b.addEventListener('click',function(){setBg(b.dataset.c)})});
+  $('cpick').addEventListener('input',function(){setBg(this.value)});
+  document.querySelectorAll('#fonts .fo').forEach(function(l){l.addEventListener('click',function(){document.querySelectorAll('#fonts .fo').forEach(function(x){x.classList.remove('on')});l.classList.add('on');var v=l.querySelector('input').value;var ff="'"+v+"',"+(v==='Manrope'||v==='Montserrat'?'sans-serif':'serif');$('tess').style.setProperty('--t-font',ff);document.querySelector('.phone').style.setProperty('--t-font',ff);fitIni();if(document.fonts&&document.fonts.load)document.fonts.load('600 20px '+ff).then(fitIni,function(){})})});
+  var logoSrc='';
+  window.riassuntoHub=function(){riassunto()};
+  function coloreRif(){var hx=$('colore').value,r=window.hubColore?window.hubColore(hx):{testo:hx,esempio:''};$('colore-rif-v').value=r.testo;var el=$('colore-rif');if(el){el.innerHTML='<span style="flex:none;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:'+hx+'"></span><span></span>';el.lastChild.textContent=r.testo+(r.pantone?' · riferimento indicativo':'');}return r.testo;}
+  function riassunto(){var c=$('config');if(!c)return;coloreRif();var q=function(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''};var st=q('stile_logo');var no=document.getElementById('nero-oro');c.value='Colore tessera e pagina: '+$('colore-rif-v').value+(no&&no.checked?' (finitura nero e oro)':'')+' · Carattere: '+q('carattere')+' · '+(logoSrc?'Logo caricato':'Iniziali')+' · Cornice: '+(st==='libero'?'senza cornice':st)+(logoSrc?' · Colore logo: '+q('colore_logo'):'')+' · Grandezza: '+$('lsize').value;}
+  function applyLogo(){
+    var st=(document.querySelector('input[name=stile_logo]:checked')||{}).value||'cerchio';
+    var co=(document.querySelector('input[name=colore_logo]:checked')||{}).value||'originale';
+    var sz=parseInt($('lsize').value,10)||15;
+    ['t-mono','p-mono'].forEach(function(id){var el=$(id);el.className=(id==='t-mono'?'mono':'pm')+' l-'+st+' c-'+co;});
+    $('t-mono').style.width=sz+'%';
+    var pw=Math.round(64*sz/15);$('p-mono').style.width=Math.min(pw,150)+'px';$('p-mono').style.height=(st==='libero'&&logoSrc)?'auto':Math.min(pw,150)+'px';
+    riassunto();
+    if(logoSrc){
+      $('t-mono').innerHTML='<img src="'+logoSrc+'" alt="">';$('p-mono').innerHTML='<img src="'+logoSrc+'" alt="">';
+      $('p-att').innerHTML='<img src="'+logoSrc+'" alt="">';
+    }
+  }
+  function mostraLogo(src){logoSrc=src;$('pv').innerHTML='<img src="'+src+'" alt="">';$('lcol-box').style.display='block';applyLogo();}
+  function pdfToPng(file,cb){
+    if(!window.pdfjsLib){alert('Un momento, sto caricando il lettore PDF: riprova tra qualche secondo.');return}
+    pdfjsLib.GlobalWorkerOptions.workerSrc="/crea/pdf.worker.min.js";
+    var fr=new FileReader();fr.onload=function(e){
+      pdfjsLib.getDocument({data:new Uint8Array(e.target.result)}).promise.then(function(pdf){return pdf.getPage(1)}).then(function(page){
+        var vp=page.getViewport({scale:1}),sc=1200/Math.max(vp.width,vp.height),v2=page.getViewport({scale:sc});
+        var c=document.createElement('canvas');c.width=v2.width;c.height=v2.height;
+        return page.render({canvasContext:c.getContext('2d'),viewport:v2,background:'rgba(0,0,0,0)'}).promise.then(function(){cb(c.toDataURL('image/png'))});
+      }).catch(function(){alert('Non riesco a leggere questo PDF: prova con un PNG o un SVG, oppure invia la richiesta senza logo e te lo chiediamo noi.')});
+    };fr.readAsArrayBuffer(file);
+  }
+  $('logo').addEventListener('change',function(){
+    var f=this.files[0],le=$('logo-err');le.hidden=true;le.textContent='';if(!f)return;if(f.size>5*1024*1024){le.textContent='Il file pesa '+(f.size/1048576).toFixed(1).replace('.',',')+' MB: il massimo è 5 MB. Scegline uno più leggero, oppure invia la richiesta senza logo e te lo chiediamo noi.';le.hidden=false;this.value='';return}
+    if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){pdfToPng(f,mostraLogo);return}
+    var r=new FileReader();r.onload=function(e){mostraLogo(e.target.result)};r.readAsDataURL(f);
+  });
+  document.querySelectorAll('#lstile .stile, #lcol .stile').forEach(function(l){l.addEventListener('click',function(){var box=l.parentNode;box.querySelectorAll('.stile').forEach(function(x){x.classList.remove('on')});l.classList.add('on');setTimeout(applyLogo,0)})});
+  $('lsize').addEventListener('input',applyLogo);
+  $('fatt_on').addEventListener('change',function(){$('fatt-box').style.display=this.checked?'block':'none';$('p-fatt').style.display=this.checked?'block':'none';if(this.checked)$('f_rag').focus()});
+  var qLiv=(new URLSearchParams(location.search).get('livello')||'').toLowerCase();
+  if(qLiv==='seguita')qLiv='pro';/* nome vecchio del terzo livello */
+  if(qLiv==='personalizzata'||qLiv==='pro'){var pi=document.querySelectorAll('input[name=piano]');pi[qLiv==='pro'?1:0].checked=true;}
+  if(typeof calc==='function')calc();
+  if(location.search.indexOf('inviato=1')>-1){$('ok').style.display='block';try{var nu=sessionStorage.getItem('hub_num')||'';if(nu){$('ok-num').textContent=' Numero '+nu+'.';}else{$('ok-mail').textContent='';}sessionStorage.removeItem('hub_num');}catch(x){}window.scrollTo(0,0)}
+  document.querySelectorAll('#fonts .fo').forEach(function(l){l.addEventListener('click',function(){setTimeout(riassunto,0)})});
+  up();applyLogo();
+})();
+</script>
+<footer class="leg">HUB by Fan Fidelity · Locanda S.r.l. · Via delle Cantine 27, 50041 Calenzano (FI) · P.IVA e C.F. 05885710482 · REA FI-583043 · Capitale sociale 10.000,00 € i.v. · PEC locandasrl@arubapec.it<br><a href="/privacy/">Privacy</a> · <a href="/cookie/">Cookie</a> · <a href="/condizioni/">Condizioni del servizio</a></footer>
+<script>
+/* Vendita B2B: controllo della partita IVA e di SDI/PEC (stessa regola dello script HUB) */
+(function(){
+  var f=document.getElementById('f'); if(!f) return;
+  var UE={AT:/^U\d{8}$/,BE:/^[01]\d{9}$/,BG:/^\d{9,10}$/,CY:/^\d{8}[A-Z]$/,CZ:/^\d{8,10}$/,DE:/^\d{9}$/,DK:/^\d{8}$/,EE:/^\d{9}$/,EL:/^\d{9}$/,ES:/^[A-Z0-9]\d{7}[A-Z0-9]$/,FI:/^\d{8}$/,FR:/^[A-HJ-NP-Z0-9]{2}\d{9}$/,HR:/^\d{11}$/,HU:/^\d{8}$/,IE:/^(\d{7}[A-W][A-I]?|\d[A-Z+*]\d{5}[A-W])$/,LT:/^(\d{9}|\d{12})$/,LU:/^\d{8}$/,LV:/^\d{11}$/,MT:/^\d{8}$/,NL:/^\d{9}B\d{2}$/,PL:/^\d{10}$/,PT:/^\d{9}$/,RO:/^\d{2,10}$/,SE:/^\d{12}$/,SI:/^\d{8}$/,SK:/^\d{10}$/,XI:/^(\d{9}|\d{12}|GD\d{3}|HA\d{3})$/};
+  function it(n){if(!/^\d{11}$/.test(n)||/^0{11}$/.test(n))return false;var s=0;for(var i=0;i<10;i++){var c=+n.charAt(i);if(i%2){c*=2;if(c>9)c-=9;}s+=c;}return (10-s%10)%10===+n.charAt(10);}
+  function piva(v){var s=String(v||'').toUpperCase().replace(/[\s.\-\/]/g,'');if(!s)return{ok:false,vuota:true};if(/^\d{11}$/.test(s))s='IT'+s;var p=s.slice(0,2),n=s.slice(2);if(p==='GR')p='EL';if(p==='IT')return{ok:it(n),paese:'IT'};return{ok:!!(UE[p]&&UE[p].test(n)),paese:p};}
+  var e=function(n){return f.elements[n]};
+  function v(n){return String(e(n).value||'').trim();}
+  function riga(via,cap,citta,prov){return via+', '+cap+' '+citta+(prov?' ('+prov.toUpperCase()+')':'');}
+  var uguale=document.getElementById('sede_uguale'), sedeBox=document.getElementById('sede-box');
+  function sedeCampi(){var on=!uguale.checked;sedeBox.style.display=on?'block':'none';['sede_via','sede_cap','sede_citta','sede_prov'].forEach(function(n){e(n).required=on;});}
+  uguale.addEventListener('change',sedeCampi);sedeCampi();
+  function controlla(){
+    var sdi=v('codice_sdi').toUpperCase(), pec=v('pec');
+    e('codice_sdi').setCustomValidity(!sdi&&!pec?'Scrivi il codice destinatario SDI oppure la PEC: ci servono per la fattura elettronica.':(sdi&&!/^[A-Z0-9]{7}$/.test(sdi)?'Il codice destinatario SDI è di sette caratteri tra lettere e numeri.':''));
+    e('indirizzo').value=riga(v('sped_via'),v('sped_cap'),v('sped_citta'),v('sped_prov'));
+    e('sede_fatturazione').value=uguale.checked?e('indirizzo').value:riga(v('sede_via'),v('sede_cap'),v('sede_citta'),v('sede_prov'));
+    var pv=piva(e('piva').value);
+    e('piva').setCustomValidity(pv.ok?'':(pv.vuota?'Scrivi la partita IVA: online il servizio HUB-card è riservato a professionisti e imprese.':'La partita IVA non è corretta. Controlla le 11 cifre (per un’impresa di un altro paese UE: codice del paese e numero, per esempio DE123456789).'));
+  }
+  ['piva','codice_sdi','pec'].forEach(function(n){e(n).addEventListener('input',controlla)});
+  f.addEventListener('submit',function(ev){
+    controlla();
+    var box=document.getElementById('err-b2b');
+    if(!f.checkValidity()){ev.preventDefault();var bad=f.querySelector(':invalid');box.textContent=(bad&&bad.validationMessage)||'Controlla i campi evidenziati.';box.hidden=false;if(bad){bad.focus();if(bad.reportValidity)bad.reportValidity();}return;}
+    box.hidden=true;
+    if(inviato||!API)return;            // secondo passaggio (o script non collegato): parte il modulo normale
+    ev.preventDefault();
+    var btn=f.querySelector('button[type=submit]'),testoBtn=btn.textContent;btn.disabled=true;btn.textContent='Invio in corso…';
+    function prosegui(){inviato=true;f.submit();}
+    var fatto=false,timer=setTimeout(function(){if(!fatto){fatto=true;prosegui();}},15000);
+    fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(datiOrdine())})
+      .then(function(r){return r.text()}).then(function(t){try{return JSON.parse(t)}catch(x){return null}},function(){return null})
+      .then(function(r){
+        if(fatto)return;fatto=true;clearTimeout(timer);
+        if(r&&r.ok){if(r.numero){$n('numero-ordine').value=r.numero;try{sessionStorage.setItem('hub_num',r.numero)}catch(x){}}prosegui();return;}
+        if(r&&r.messaggio){box.textContent=r.messaggio;box.hidden=false;btn.disabled=false;btn.textContent=testoBtn;box.scrollIntoView({block:'center'});return;}
+        prosegui();                     // lo script non risponde: la richiesta parte comunque dal modulo
+      });
+  },true);
+  var API=String((window.HUB_CARD||{}).api||'').trim();if(!/^https:\/\//i.test(API))API='';
+  var inviato=false;
+  function $n(id){return document.getElementById(id)}
+  function spunta(n){var el=f.querySelector('input[name="'+n+'"]');return !!(el&&el.checked)}
+  function datiOrdine(){
+    var pro=$n('livello').value==='pro',extra=Math.max(0,Math.min(10,parseInt($n('ex-v').value,10)||0));
+    if(window.riassuntoHub)window.riassuntoHub();
+    var righe=[['Che cosa fa','riga'],['Attività','attivita'],['Cellulare','telefono'],['WhatsApp','whatsapp'],['Sito','sito'],['Instagram','instagram'],['Indirizzo per la mappa','indirizzo_mappa'],['Spazio da personalizzare','spazio_personalizzato'],['Frase','frase'],['Nome del tasto PDF','pdf_nome'],['Email per aggiornare i dati','email_titolare'],['Richieste Pro','richieste_pro']];
+    var pagina=righe.map(function(x){var val=e(x[1])?String(e(x[1]).value||'').trim():'';return val?x[0]+': '+val:''}).filter(Boolean);
+    if(spunta('tasto_fattura'))pagina.push('Tasto «Dati per la fattura»: '+['fatt_ragione','fatt_sede','fatt_piva','fatt_sdi','fatt_pec'].map(function(n){return String(e(n).value||'').trim()}).filter(Boolean).join(' · '));
+    var logo=e('logo')&&e('logo').files&&e('logo').files[0],pdf=e('pdf_listino')&&e('pdf_listino').files&&e('pdf_listino').files[0];
+    pagina.push('Logo: '+(logo?'caricato ('+logo.name+')':'no, iniziali'));
+    if(pdf)pagina.push('PDF: caricato ('+pdf.name+')');
+    return {azione:'ordine',origine:'crea',livello:pro?'pro':'personalizzata',tessere_extra:extra,finitura:spunta('finitura')?'nero-oro':'classica',consegna:'spedizione',
+      nome:v('nome'),azienda:v('attivita'),email:v('email'),telefono:v('telefono'),citta:v('sped_citta'),indirizzo_spedizione:e('indirizzo').value,
+      fatt_ragione:v('ragione_sociale'),fatt_piva:v('piva'),fatt_cf:v('codice_fiscale').toUpperCase(),fatt_sede:e('sede_fatturazione').value,fatt_sdi:v('codice_sdi').toUpperCase(),fatt_pec:v('pec'),
+      note:'',logo:'',provenienza:e('provenienza')?e('provenienza').value:'',totale:(pro?149:99)+extra*29,
+      configurazione:$n('config').value,dati_pagina:pagina.join('\n'),
+      dichiara_b2b:true,accetta_condizioni:spunta('accetta_condizioni'),accetta_vessatorie:spunta('accetta_vessatorie'),letto_privacy:spunta('consenso'),consenso_marketing:spunta('consenso_marketing')};
+  }
+  /* «Usa i dati del punto 5»: copia i dati del tasto «Dati per la fattura» nei dati di questo ordine */
+  var on=document.getElementById('fatt_on'), cb=document.getElementById('copia-fatt-box');
+  if(on&&cb){on.addEventListener('change',function(){cb.style.display=on.checked?'inline':'none'});
+    document.getElementById('copia-fatt').addEventListener('click',function(ev){ev.preventDefault();
+      var m={fatt_ragione:'ragione_sociale',fatt_piva:'piva',fatt_sdi:'codice_sdi',fatt_pec:'pec'};
+      Object.keys(m).forEach(function(k){if(e(k)&&e(m[k])&&e(k).value.trim())e(m[k]).value=e(k).value.trim();});controlla();});}
+})();
+</script>
+<script src="/assets/hubref.js" defer></script>
+</body>
+</html>
