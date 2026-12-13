@@ -55,7 +55,15 @@ section{padding:76px 0}
 .top nav a{color:#d9cdb8;font-size:14px;font-weight:600;text-decoration:none}
 .top nav a:hover{color:#fff}
 .top nav a.cta{display:inline-flex;align-items:center;height:42px;padding:0 18px;border-radius:999px;background:var(--acc);color:#17202b}
-@media(max-width:760px){.top nav a:not(.cta){display:none}.top .logo svg{height:26px}}
+.menu-t{display:none;width:44px;height:44px;margin-left:10px;border-radius:12px;border:1px solid rgba(231,211,174,.35);background:none;color:#f6f3ee;cursor:pointer;align-items:center;justify-content:center}
+.menu-t span,.menu-t span::before,.menu-t span::after{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;position:relative;transition:transform .2s,background .2s}
+.menu-t span::before,.menu-t span::after{content:"";position:absolute;left:0}
+.menu-t span::before{top:-6px}.menu-t span::after{top:6px}
+.menu-t[aria-expanded="true"] span{background:transparent}
+.menu-t[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg)}
+.menu-t[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg)}
+.mappa.dall-alto{top:74px;bottom:auto}
+@media(max-width:760px){.top nav a:not(.cta){display:none}.top .logo svg{height:26px}.menu-t{display:inline-flex}.mappa.dall-alto{bottom:auto}}
 
 /* hero */
 .hero{position:relative;padding:60px 0 70px;overflow:hidden;background:radial-gradient(900px 500px at 85% 20%,#efe3cf 0,rgba(239,227,207,0) 60%),var(--bg)}
@@ -375,7 +383,7 @@ textarea.in{min-height:90px;resize:vertical}
 <header class="top" id="top">
   <div class="c">
     <a class="logo" href="/" aria-label="HUB-card · HUB by Fan Fidelity">{{LOGO}}</a>
-    <nav aria-label="Sezioni"><a href="#perche">Perché</a><a href="#come">Come funziona</a><a href="#livelli">Prezzi</a><a href="#domande">Domande</a><a class="cta" href="#ordine" data-apri-ordine>Ordina</a></nav>
+    <nav aria-label="Sezioni"><a href="#perche">Perché</a><a href="#come">Come funziona</a><a href="#livelli">Prezzi</a><a href="#domande">Domande</a><a class="cta" href="#ordine" data-apri-ordine>Ordina</a><button type="button" class="menu-t" id="menu-t" aria-expanded="false" aria-controls="mappa" aria-label="Menu"><span></span></button></nav>
   </div>
 </header>
 
@@ -638,8 +646,11 @@ textarea.in{min-height:90px;resize:vertical}
 
   /* mappa della pagina */
   const mb=document.getElementById('mappa-b'), mp=document.getElementById('mappa');
-  const chiudiM=()=>{ mp.classList.add('nascosto'); mb.setAttribute('aria-expanded','false'); };
-  mb.addEventListener('click',e=>{ e.stopPropagation(); const ap=mp.classList.toggle('nascosto'); mb.setAttribute('aria-expanded',String(!ap)); });
+  const mt=document.getElementById('menu-t');
+  const chiudiM=()=>{ mp.classList.add('nascosto'); mb.setAttribute('aria-expanded','false'); mt.setAttribute('aria-expanded','false'); };
+  const apriDa=(btn,alto)=>e=>{ e.stopPropagation(); const era=!mp.classList.contains('nascosto')&&mp.classList.contains('dall-alto')===alto; chiudiM(); if(era) return; mp.classList.toggle('dall-alto',alto); mp.classList.remove('nascosto'); btn.setAttribute('aria-expanded','true'); };
+  mb.addEventListener('click',apriDa(mb,false));
+  mt.addEventListener('click',apriDa(mt,true));
   mp.addEventListener('click',e=>{ if(e.target.closest('a,button')) chiudiM(); });
   document.addEventListener('click',e=>{ if(!e.target.closest('#mappa')) chiudiM(); });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') chiudiM(); });
