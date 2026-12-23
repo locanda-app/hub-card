@@ -1,0 +1,224 @@
+<script src="/assets/card-config.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = window.HUB_CARD || {};
+  var API = String(CFG.api || '').trim();
+  var DEMO = !API || API === 'INCOLLA-QUI-URL-EXEC' || !/^https:\/\//i.test(API);
+
+  /* listino in centesimi, IVA esclusa (§1 della specifica) */
+  var LISTINO = {
+    standard: { nome: 'Standard', base: 4900, canone: 0, tessere: 1, finitura: true },
+    wallet: { nome: 'Solo Wallet', base: 1990, canone: 0, tessere: 0, finitura: false },
+    personalizzata: { nome: 'Personalizzata', base: 9900, canone: 0, tessere: 2, finitura: false },
+    pro: { nome: 'Pro', base: 14900, canone: 990, tessere: 2, finitura: false }
+  };
+  var EXTRA = 1900, NERO_ORO = 1000, MAX_EXTRA = 10, MAX_LOGO = 4 * 1024 * 1024;
+  var PAGA = {
+    /* Solo Wallet: incolla qui il link Stripe da 24,28 € IVA inclusa. Finché è vuoto, dopo l'ordine non compare «Paga ora». */
+    wallet: '',
+    classica: 'https://buy.stripe.com/5kQcN6dWmdr0feC2Vw1ck00',
+    'nero-oro': 'https://buy.stripe.com/bJe7sM19A0EefeCgMm1ck01',
+    extra: 'https://buy.stripe.com/cNi3cw5pQdr0feCanY1ck04'
+  };
+
+  /* partita IVA: stessa regola dello script (Card.gs, controllaPiva) */
+  var FORMATI_IVA_UE = {
+    AT: /^U\d{8}$/, BE: /^[01]\d{9}$/, BG: /^\d{9,10}$/, CY: /^\d{8}[A-Z]$/, CZ: /^\d{8,10}$/, DE: /^\d{9}$/,
+    DK: /^\d{8}$/, EE: /^\d{9}$/, EL: /^\d{9}$/, ES: /^[A-Z0-9]\d{7}[A-Z0-9]$/, FI: /^\d{8}$/, FR: /^[A-HJ-NP-Z0-9]{2}\d{9}$/,
+    HR: /^\d{11}$/, HU: /^\d{8}$/, IE: /^(\d{7}[A-W][A-I]?|\d[A-Z+*]\d{5}[A-W])$/, LT: /^(\d{9}|\d{12})$/, LU: /^\d{8}$/,
+    LV: /^\d{11}$/, MT: /^\d{8}$/, NL: /^\d{9}B\d{2}$/, PL: /^\d{10}$/, PT: /^\d{9}$/, RO: /^\d{2,10}$/, SE: /^\d{12}$/,
+    SI: /^\d{8}$/, SK: /^\d{10}$/, XI: /^(\d{9}|\d{12}|GD\d{3}|HA\d{3})$/
+  };
+  function pivaItaliana(n) {
+    if (!/^\d{11}$/.test(n) || /^0{11}$/.test(n)) return false;
+    var somma = 0;
+    for (var i = 0; i < 10; i++) { var c = +n.charAt(i); if (i % 2) { c *= 2; if (c > 9) c -= 9; } somma += c; }
+    return (10 - somma % 10) % 10 === +n.charAt(10);
+  }
+  function pivaInfo(v) {
+    var s = String(v || '').toUpperCase().replace(/[\s.\-\/]/g, '');
+    if (!s) return { ok: false, vuota: true };
+    if (/^\d{11}$/.test(s)) s = 'IT' + s;
+    var paese = s.slice(0, 2), num = s.slice(2);
+    if (paese === 'GR') paese = 'EL';
+    if (paese === 'IT') return { ok: pivaItaliana(num), paese: 'IT' };
+    return { ok: !!(FORMATI_IVA_UE[paese] && FORMATI_IVA_UE[paese].test(num)), paese: paese };
+  }
+
+  var $ = function (s) { return document.querySelector(s); };
+  var f = $('#f-ordine');
+  var extra = 0;
+  /* codice di provenienza (?src=) da portare al configuratore */
+  var SRC = ((location.search.match(/[?&]src=([a-z0-9_-]{1,40})/i) || [])[1] || '').toLowerCase();
+  function linkCrea(l) { return '/crea/?livello=' + l + (SRC ? '&src=' + encodeURIComponent(SRC) : ''); }
+
+  function ivato(c) { return Math.round(c * 1.22); }
+  function eur(c) {
+    var neg = c < 0; c = Math.abs(Math.round(c));
+    var int = Math.floor(c / 100), dec = c % 100;
+    var s = String(int).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return (neg ? '−' : '') + s + (dec ? ',' + (dec < 10 ? '0' : '') + dec : '') + ' €';
+  }
+  function eur2(c) { var s = eur(c); return /,/.test(s) ? s : s.replace(' €', ',00 €'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function val(n) { var e = f.elements[n]; return e ? String(e.value || '').trim() : ''; }
+  function scelto(n) { var e = f.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; }
+
+  function calcola() {
+    var liv = scelto('livello') || 'standard', L = LISTINO[liv];
+    var fin = L.finitura ? (scelto('finitura') || 'classica') : 'classica';
+    var piu = liv === 'wallet' ? 0 : extra;
+    var tot = L.base + piu * EXTRA + (fin === 'nero-oro' ? NERO_ORO : 0);
+    return { liv: liv, L: L, fin: fin, extra: piu, tot: tot, cons: liv === 'wallet' ? 'digitale' : 'spedizione' };
+  }
+  function aggiorna() {
+    var c = calcola(), L = c.L;
+    var std = c.liv === 'standard';
+    Array.prototype.forEach.call(document.querySelectorAll('.solo-std'), function (el) { el.classList.toggle('nascosto', !std); });
+    $('#c-sede').classList.toggle('nascosto', std && $('#o-sede-uguale').checked);
+    var n = 0;
+    Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
+    $('#o-paga').textContent = 'Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. ' + (std ? 'Spediamo entro 5 giorni lavorativi dal pagamento.' : 'Ti mandiamo il biglietto per email entro due giorni lavorativi dal pagamento, se hai già compilato la tua pagina.');
+    $('#ex-n').textContent = extra;
+    $('#ex-meno').disabled = extra <= 0; $('#ex-piu').disabled = extra >= MAX_EXTRA;
+    var r = [];
+    r.push([std ? 'HUB-card ' + L.nome + ' · ' + L.tessere + ' tessera' : 'Solo Wallet · senza tessera', eur(L.base)]);
+    if (c.extra) r.push(['Tessere in più × ' + extra, eur(extra * EXTRA)]);
+    if (L.finitura) r.push([c.fin === 'nero-oro' ? 'Versione nera e oro' : 'Versione blu e bianca', c.fin === 'nero-oro' ? eur(NERO_ORO) : 'inclusa']);
+    r.push(std ? ['Spedizione in Italia', 'inclusa'] : ['Biglietto per il Wallet', 'per email']);
+    $('#righe').innerHTML = r.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('');
+    $('#tot').textContent = eur(c.tot);
+    var can = $('#canone');
+    if (L.canone) { can.innerHTML = 'Poi <b>' + eur(L.canone) + '/mese</b> IVA esclusa. Canone valido 12 mesi, rinnovabile tacitamente; disdetta con due mesi di preavviso.'; can.classList.remove('nascosto'); }
+    else can.classList.add('nascosto');
+  }
+
+  /* livello da ?livello= e dai tasti «Scegli» */
+  function impostaLivello(l) { var i = f.querySelector('input[name=livello][value="' + l + '"]'); if (i) { i.checked = true; aggiorna(); } }
+  var qLiv = (new URLSearchParams(location.search).get('livello') || '').toLowerCase();
+  if (qLiv === 'seguita') qLiv = 'pro';   /* nome vecchio del terzo livello */
+  if (qLiv === 'personalizzata' || qLiv === 'pro') { location.replace(linkCrea(qLiv)); return; }
+  function apri(l) { impostaLivello(l); $('#ordine').classList.remove('nascosto'); }
+  if (LISTINO[qLiv]) apri(qLiv);
+  else if (location.hash === '#ordine') apri('standard');
+  if (!$('#ordine').classList.contains('nascosto')) requestAnimationFrame(function () { $('#ordine').scrollIntoView({ block: 'start' }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-crea]'), function (a) { a.href = linkCrea(a.getAttribute('data-crea')); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-livello]'), function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault(); apri(a.getAttribute('data-livello'));
+      try { history.replaceState(null, '', '?livello=' + a.getAttribute('data-livello') + '#ordine'); } catch (x) {}
+      $('#ordine').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      $('#ord-t').focus({ preventScroll: true });
+    });
+  });
+
+  f.addEventListener('change', function (e) { if (e.target.name === 'livello' || e.target.name === 'finitura') aggiorna(); });
+  $('#o-sede-uguale').addEventListener('change', function () { $('#c-sede').classList.toggle('nascosto', this.checked); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chiudi-ordine]'), function (b) { b.addEventListener('click', function () { $('#ordine').classList.add('nascosto'); document.getElementById('ordina').scrollIntoView({ block: 'start' }); }); });
+  /* la barra in basso sparisce quando si compila l’ordine */
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { $('#barra').classList.toggle('via-b', v[0].isIntersecting); }).observe($('#ordine'));
+  $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); } });
+  $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); } });
+
+  function mostraErr(m) { var e = $('#o-err'); e.textContent = m; e.classList.remove('nascosto'); }
+  function emailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
+  f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); $('#o-err').classList.add('nascosto'); } });
+  Array.prototype.forEach.call(f.querySelectorAll('.cons input'), function (c) { c.addEventListener('change', function () { if (this.checked) $('#o-err').classList.add('nascosto'); }); });
+
+  function riga(via, cap, citta, prov) {
+    return via + ', ' + cap + ' ' + citta + (prov ? ' (' + prov.toUpperCase() + ')' : '');
+  }
+  function indirizzoSped() { return riga(val('sped_via'), val('sped_cap'), val('citta'), val('sped_prov')); }
+  function sedeFatt() {
+    return calcola().liv === 'standard' && $('#o-sede-uguale').checked ? indirizzoSped() : riga(val('fatt_via'), val('fatt_cap'), val('fatt_citta'), val('fatt_prov'));
+  }
+
+  function valida(c) {
+    var primo = null, msg = '';
+    Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { i.setAttribute('aria-invalid', 'false'); });
+    function no(n, m) { var el = f.elements[n]; el.setAttribute('aria-invalid', 'true'); if (!primo) { primo = el; msg = m; } }
+    if (!val('nome')) no('nome', 'Scrivi il tuo nome e cognome.');
+    if (!emailOk(val('email'))) no('email', 'Controlla l’email: ci serve per mandarti la conferma.');
+    if (val('telefono').replace(/\D/g, '').length < 6) no('telefono', 'Scrivi un numero di telefono.');
+    var std = c.liv === 'standard';
+    if (std) {
+    if (val('sped_via').length < 4) no('sped_via', 'Scrivi la via e il numero civico per la spedizione.');
+    if (!/^\d{5}$/.test(val('sped_cap'))) no('sped_cap', 'Il CAP è di cinque cifre.');
+    if (!val('citta')) no('citta', 'Scrivi la città di spedizione.');
+    if (!/^[A-Za-z]{2}$/.test(val('sped_prov'))) no('sped_prov', 'La provincia è la sigla di due lettere, per esempio FC.');
+    }
+    if (!val('fatt_ragione')) no('fatt_ragione', 'Scrivi la ragione sociale per la fattura.');
+    var pv = pivaInfo(val('fatt_piva'));
+    if (!pv.ok) no('fatt_piva', pv.vuota ? 'Scrivi la partita IVA: online il servizio HUB-card è riservato a professionisti e imprese.' : 'La partita IVA non è corretta. Controlla le 11 cifre (per un’impresa di un altro paese UE scrivi il codice del paese e il numero, per esempio DE123456789).');
+    if (pv.ok && pv.paese === 'IT') {
+      var sdi = val('fatt_sdi'), pec = val('fatt_pec');
+      if (!sdi && !pec) no('fatt_sdi', 'Per la fattura elettronica scrivi il codice destinatario SDI oppure la PEC.');
+      else if (sdi && !/^[A-Za-z0-9]{7}$/.test(sdi)) no('fatt_sdi', 'Il codice destinatario SDI ha 7 caratteri, lettere e cifre.');
+      else if (pec && !emailOk(pec)) no('fatt_pec', 'Controlla l’indirizzo PEC.');
+    }
+    if (!std || !$('#o-sede-uguale').checked) {
+      if (val('fatt_via').length < 4) no('fatt_via', 'Scrivi la via e il numero civico della sede legale.');
+      if (!/^\d{5}$/.test(val('fatt_cap'))) no('fatt_cap', 'Il CAP della sede legale è di cinque cifre.');
+      if (!val('fatt_citta')) no('fatt_citta', 'Scrivi la città della sede legale.');
+      if (!/^[A-Za-z]{2}$/.test(val('fatt_prov'))) no('fatt_prov', 'La provincia della sede legale è la sigla di due lettere.');
+    }
+    [['#o-cond', 'Per inviare l’ordine accetta le condizioni del servizio.'],
+     ['#o-vess', 'Per inviare l’ordine approva in modo specifico le clausole indicate (seconda casella).'],
+     ['#o-cons', 'Conferma di aver letto l’informativa privacy.']].forEach(function (x) {
+      if (!primo && !$(x[0]).checked) { msg = x[1]; primo = $(x[0]); }
+    });
+    if (primo) { mostraErr(msg); primo.focus({ preventScroll: true }); primo.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+    $('#o-err').classList.add('nascosto');
+    return true;
+  }
+
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var c = calcola();
+    if (!valida(c)) return;
+    var dati = {
+      azione: 'ordine', livello: c.liv, tessere_extra: c.extra, finitura: c.fin, consegna: c.cons,
+      nome: val('nome'), azienda: val('azienda'), email: val('email'), telefono: val('telefono'), citta: c.liv === 'standard' ? val('citta') : val('fatt_citta'),
+      indirizzo_spedizione: c.liv === 'standard' ? indirizzoSped() : '',
+      fatt_ragione: val('fatt_ragione'), fatt_piva: val('fatt_piva'), fatt_cf: val('fatt_cf').toUpperCase(), fatt_sede: sedeFatt(),
+      fatt_sdi: val('fatt_sdi').toUpperCase(), fatt_pec: val('fatt_pec'),
+      note: val('note'), logo: '', provenienza: val('provenienza'),
+      totale: c.tot / 100, dichiara_b2b: true, accetta_condizioni: $('#o-cond').checked, accetta_vessatorie: $('#o-vess').checked,
+      letto_privacy: $('#o-cons').checked, consenso_marketing: $('#o-mkt').checked, sito_web: val('sito_web')
+    };
+    var btn = $('#o-invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
+    var invio = DEMO
+      ? new Promise(function (res) { setTimeout(function () { res({ ok: true, numero: 'HC-' + new Date().getFullYear() + '-PROVA' }); }, 700); })
+      : fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati) })
+          .then(function (r) { return r.text(); })
+          .then(function (t) { try { return JSON.parse(t); } catch (x) { return { ok: false, messaggio: 'Qualcosa non ha funzionato. Riprova tra poco.' }; } },
+                function () { return { ok: false, messaggio: 'Connessione non riuscita. Controlla la rete e riprova.' }; });
+    invio.then(function (r) {
+      if (r && r.ok) {
+        $('#c-nr').textContent = r.numero || '';
+        $('#c-nr').classList.toggle('nascosto', !r.numero);
+        $('#c-riep').textContent = (c.liv === 'wallet' ? 'Solo Wallet: ' : 'HUB-card ' + c.L.nome + (extra ? ', ' + extra + (extra > 1 ? ' tessere in più' : ' tessera in più') : '') + (c.fin === 'nero-oro' ? ', versione nera e oro' : ', versione blu e bianca') + ': ') + eur(c.tot) + ' IVA esclusa' + (c.L.canone ? ', poi ' + eur(c.L.canone) + '/mese IVA esclusa' : '') + '.';
+        var rif = r.numero ? '?client_reference_id=' + encodeURIComponent(r.numero) : '';
+        var link = c.liv === 'wallet' ? PAGA.wallet : (PAGA[c.fin] || PAGA.classica);
+        $('#c-paga').classList.toggle('nascosto', !link); $('#c-iva').classList.toggle('nascosto', !link);
+        if (link) $('#c-paga').href = link + rif;
+        $('#c-dopo').textContent = !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.';
+        var px = $('#c-pagax');
+        if (c.extra) { px.textContent = 'Hai aggiunto ' + extra + (extra > 1 ? ' tessere in più' : ' tessera in più') + ': sulla pagina di pagamento trovi la riga «Tessera in più», aggiungila e porta la quantità a ' + extra + '.'; px.classList.remove('nascosto'); }
+        else { px.classList.add('nascosto'); }
+        $('#c-prova').classList.toggle('nascosto', !DEMO);
+        f.classList.add('nascosto'); $('#conferma').classList.remove('nascosto');
+        $('#conferma').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#conferma').focus({ preventScroll: true });
+      } else {
+        mostraErr((r && r.messaggio) || 'Qualcosa non ha funzionato. Riprova tra poco.');
+        btn.disabled = false; btn.textContent = 'Invia l’ordine';
+      }
+    });
+  });
+
+  if (DEMO) $('#o-prova').classList.remove('nascosto');
+  aggiorna();
+})();
+</script>
+<script src="/assets/hubref.js" defer></script>

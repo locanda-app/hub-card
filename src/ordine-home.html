@@ -1,0 +1,120 @@
+<section id="ordine" class="nascosto" aria-labelledby="ord-t">
+  <div class="w">
+    <h2 class="tit" id="ord-t" tabindex="-1">Il tuo ordine</h2>
+    <p class="intro">Personalizzata e Pro si preparano nel <a href="/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
+    <div id="ord-box">
+
+    <form id="f-ordine" class="ord" novalidate>
+      <div>
+        <p class="trappola" aria-hidden="true"><label>Sito web<input name="sito_web" tabindex="-1" autocomplete="off"></label></p>
+        <input type="hidden" name="provenienza" value="">
+
+        <div class="blocco">
+          <h3>1 · Che cosa ordini</h3>
+          <div class="scelte sc2" role="radiogroup" aria-label="Che cosa ordini">
+            <label class="sl"><input type="radio" name="livello" value="standard" checked><b>Standard</b><span>49 € o 59 € + IVA · 1 tessera</span></label>
+            <label class="sl"><input type="radio" name="livello" value="wallet"><b>Solo Wallet</b><span>19,90 € + IVA · senza tessera, Apple e Google</span></label>
+          </div>
+          <div class="step solo-std">
+            <div class="t"><b id="lab-extra">Tessere in più</b><span>19 € l’una, con la stessa grafica, da 0 a 10</span></div>
+            <div class="num" role="group" aria-labelledby="lab-extra"><button type="button" id="ex-meno" aria-label="Una tessera in meno">−</button><output id="ex-n" aria-live="polite">0</output><button type="button" id="ex-piu" aria-label="Una tessera in più">+</button></div>
+          </div>
+        </div>
+
+        <div class="blocco solo-std" id="b-finitura">
+          <h3><span class="nr">2</span> · Versione</h3>
+          <div class="scelte sc2" role="radiogroup" aria-label="Versione">
+            <label class="sl"><input type="radio" name="finitura" value="classica" checked><b>Blu e bianca</b><span>49 € + IVA · grafica HUB blu e bianca</span></label>
+            <label class="sl"><input type="radio" name="finitura" value="nero-oro"><b>Oro e nera</b><span>59 € + IVA · grafica HUB oro e nera</span></label>
+          </div>
+          <div class="hint">Sul retro di entrambe: «Restiamo in contatto · Avvicina il telefono».</div>
+        </div>
+
+        <div class="blocco solo-std">
+          <h3><span class="nr">3</span> · Spedizione</h3>
+          <div class="hint" style="margin:0">Spedizione in Italia inclusa nel prezzo.</div>
+          <div class="campo"><label for="o-via">Via e numero civico</label><input class="in" id="o-via" name="sped_via" autocomplete="shipping street-address" maxlength="120" required></div>
+          <div class="g3">
+            <div class="campo"><label for="o-cap">CAP</label><input class="in" id="o-cap" name="sped_cap" inputmode="numeric" autocomplete="shipping postal-code" maxlength="5" required aria-describedby="h-cap"></div>
+            <div class="campo"><label for="o-citta">Città</label><input class="in" id="o-citta" name="citta" autocomplete="shipping address-level2" maxlength="80" required></div>
+            <div class="campo"><label for="o-prov">Provincia</label><input class="in" id="o-prov" name="sped_prov" maxlength="2" autocapitalize="characters" required style="text-transform:uppercase" aria-describedby="h-prov"></div>
+          </div>
+          <div class="hint" id="h-cap">CAP di cinque cifre. <span id="h-prov">La provincia è la sigla di due lettere, per esempio FC.</span></div>
+        </div>
+
+        <div class="blocco">
+          <h3><span class="nr">4</span> · I tuoi dati</h3>
+          <div class="g2">
+            <div class="campo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" maxlength="80" required></div>
+            <div class="campo"><label for="o-az">Azienda o attività <small>(facoltativa)</small></label><input class="in" id="o-az" name="azienda" autocomplete="organization" maxlength="80"></div>
+            <div class="campo"><label for="o-email">Email</label><input class="in" id="o-email" name="email" type="email" autocomplete="email" maxlength="100" required></div>
+            <div class="campo"><label for="o-tel">Telefono</label><input class="in" id="o-tel" name="telefono" type="tel" autocomplete="tel" maxlength="30" required></div>
+          </div>
+        </div>
+
+        <div class="blocco">
+          <h3><span class="nr">5</span> · Dati per la fattura</h3>
+          <div class="hint" style="margin:0 0 4px">Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA.</div>
+          <div class="campo"><label for="o-rag">Ragione sociale</label><input class="in" id="o-rag" name="fatt_ragione" autocomplete="organization" maxlength="100" required></div>
+          <div class="g2">
+            <div class="campo"><label for="o-piva">Partita IVA</label><input class="in" id="o-piva" name="fatt_piva" autocomplete="off" autocapitalize="characters" maxlength="20" required aria-describedby="h-piva" style="text-transform:uppercase"><div class="hint" id="h-piva">11 cifre. Impresa di un altro paese UE: codice del paese e numero, per esempio DE123456789.</div></div>
+            <div class="campo"><label for="o-cf">Codice fiscale <small>(se diverso)</small></label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" style="text-transform:uppercase"></div>
+          </div>
+          <label class="cons solo-std" style="margin-top:14px"><input type="checkbox" id="o-sede-uguale" checked><span>La sede legale è la stessa dell’indirizzo di spedizione.</span></label>
+          <div class="nascosto" id="c-sede">
+            <div class="campo"><label for="o-fvia">Sede legale: via e numero civico</label><input class="in" id="o-fvia" name="fatt_via" autocomplete="billing street-address" maxlength="120"></div>
+            <div class="g3">
+              <div class="campo"><label for="o-fcap">CAP</label><input class="in" id="o-fcap" name="fatt_cap" inputmode="numeric" autocomplete="billing postal-code" maxlength="5"></div>
+              <div class="campo"><label for="o-fcitta">Città</label><input class="in" id="o-fcitta" name="fatt_citta" autocomplete="billing address-level2" maxlength="80"></div>
+              <div class="campo"><label for="o-fprov">Provincia</label><input class="in" id="o-fprov" name="fatt_prov" maxlength="2" autocapitalize="characters" style="text-transform:uppercase"></div>
+            </div>
+          </div>
+          <div class="g2" style="margin-top:4px">
+            <div class="campo"><label for="o-sdi">Codice destinatario SDI</label><input class="in" id="o-sdi" name="fatt_sdi" autocomplete="off" autocapitalize="characters" maxlength="7" style="text-transform:uppercase" aria-describedby="h-sdi"></div>
+            <div class="campo"><label for="o-pec">oppure PEC</label><input class="in" id="o-pec" name="fatt_pec" type="email" autocomplete="off" maxlength="120" aria-describedby="h-sdi"></div>
+          </div>
+          <div class="hint" id="h-sdi">Per la fattura elettronica basta uno dei due. Il codice SDI ha 7 caratteri, lettere e cifre.</div>
+        </div>
+
+        <div class="blocco">
+          <h3><span class="nr">6</span> · Note <small style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)">(facoltative)</small></h3>
+          <div class="campo" style="margin-top:8px"><label for="o-note" class="nascosto">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" aria-label="Note" placeholder="Tempi di consegna, richieste particolari o altro che vuoi dirci"></textarea></div>
+        </div>
+      </div>
+
+      <aside class="riep" aria-labelledby="riep-t">
+        <h3 id="riep-t">Riepilogo</h3>
+        <div class="righe" id="righe"></div>
+        <div class="sep"></div>
+        <div class="tot"><span>Totale IVA esclusa</span><b id="tot">49 €</b></div>
+                <div class="canone nascosto" id="canone"></div>
+        <div class="caselle">
+          <label class="cons"><input type="checkbox" name="accetta_condizioni" id="o-cond"><span>Ho letto e accetto le <a href="/condizioni/" target="_blank" rel="noopener">condizioni del servizio</a>.</span></label>
+          <label class="cons"><input type="checkbox" name="accetta_vessatorie" id="o-vess"><span>Approvo in modo specifico, ai sensi degli artt. 1341 e 1342 del Codice civile, le clausole 6.5, 7.3, 7.4, 8.3, 9.2, 10.3, 10.4, 12, 13.2, 13.3, 14, 16.5, 18 e 20 delle <a href="/condizioni/#approvazione" target="_blank" rel="noopener">condizioni del servizio</a>. <small>Sospensione per mancato pagamento, errori della bozza approvata, garanzia sui diritti dei loghi, tempi indicativi, ordine definitivo dopo la conferma, sospensione dei contenuti illeciti, interruzioni del servizio, durata, rinnovo e disdetta dei canoni, limiti di garanzia e responsabilità, termine per opporsi a un nuovo fornitore, modifiche, foro di Milano.</small></span></label>
+          <label class="cons"><input type="checkbox" name="letto_privacy" id="o-cons"><span>Ho letto l’<a href="/privacy/" target="_blank" rel="noopener">informativa privacy</a>.</span></label>
+          <label class="cons fac"><input type="checkbox" name="consenso_marketing" id="o-mkt"><span>Voglio ricevere per email novità e offerte di HUB by Fan Fidelity. <small>Facoltativo: puoi dire di no quando vuoi.</small></span></label>
+        </div>
+        <p class="inf">Inviando l’ordine dichiari di acquistare nell’ambito della tua attività professionale o d’impresa, non come consumatore.</p>
+        <p class="inf">Titolare del trattamento: Locanda S.r.l. Usiamo questi dati per gestire l’ordine, la fattura e la consegna (contratto e obblighi fiscali) e li conserviamo per i tempi di legge. Dettagli e diritti nell’<a href="/privacy/#trattamenti" target="_blank" rel="noopener">informativa</a>.</p>
+        <div class="errore nascosto" id="o-err" role="alert"></div>
+        <div class="prova nascosto" id="o-prova">Modalità prova: l’ordine non viene inviato e il numero che vedrai è di esempio.</div>
+        <button type="submit" class="b oro invia" id="o-invia">Invia l’ordine</button>
+        <p class="paga" id="o-paga">Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento.</p>
+      </aside>
+    </form>
+    <button type="button" class="chiudi-ord" data-chiudi-ordine>✕ Chiudi</button>
+    </div>
+
+    <div class="conferma nascosto" id="conferma" tabindex="-1">
+      <div class="ok"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+      <h3>Grazie, ordine ricevuto.</h3>
+      <div class="nr" id="c-nr"></div>
+      <p id="c-riep"></p>
+      <p id="c-dopo"></p>
+      <a class="b oro pagaora" id="c-paga" href="#" target="_blank" rel="noopener">Paga ora</a>
+      <p class="pagax nascosto" id="c-pagax"></p>
+      <p class="inf" id="c-iva">Sulla pagina di pagamento l’importo è IVA inclusa.</p>
+      <div class="prova nascosto" id="c-prova"><b>Modalità prova:</b> l’ordine non è stato inviato e il numero è di esempio. Collega il sistema degli ordini per riceverli davvero.</div>
+    </div>
+  </div>
+</section>

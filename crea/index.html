@@ -167,6 +167,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
 .tess h3{flex:none}
 .phone.nero-oro{--t-bg:#1f1b17!important;--t-ink:#d8b87f!important;--t-mut:#d8b87f!important;--t-acc:#d8b87f!important;--t-line:rgba(216,184,127,.5)!important}
 </style>
+<style>.pm.con-foto{border-radius:50%!important;overflow:hidden;padding:0!important}.pm.con-foto img{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;filter:none!important}.togli-foto{min-height:44px;padding:0;border:0;background:none;color:inherit;font:600 14px/1 inherit;text-decoration:underline;cursor:pointer}</style>
 </head>
 <body>
 <header class="top">
@@ -239,10 +240,10 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     <label for="tag">La tua riga (che cosa fai, in 3–5 parole)</label>
     <input type="text" id="tag" name="riga" placeholder="Vini · Cantine · Eventi · Locali" maxlength="48">
     <div class="hint">Compare sotto il nome, sulla tessera e nella pagina. Separa le parole con un punto: nell’anteprima diventa un puntino centrale (·), come nell’esempio.</div>
-    <label for="logo">Logo o foto (facoltativo)</label>
+    <label for="logo">Il tuo logo <small style="font-weight:500;color:var(--mut)">(facoltativo, va sulla tessera e nel biglietto digitale)</small></label>
     <div class="logo-box">
       <div class="pv" id="pv">Iniziali</div>
-      <div><input class="file" type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml,application/pdf,.pdf,.svg,.png,.jpg,.jpeg"><div class="hint err-logo" id="logo-err" role="alert" hidden></div><div class="hint">PDF, SVG, PNG o JPG, al massimo 5 MB. Senza logo usiamo le tue iniziali.</div><div class="hint lq" id="logo-info" hidden></div></div>
+      <div><input class="file" type="file" id="logo" name="logo" accept="image/png,image/jpeg,image/svg+xml,application/pdf,.pdf,.svg,.png,.jpg,.jpeg"><div class="hint err-logo" id="logo-err" role="alert" hidden></div><div class="hint">PDF, SVG, PNG o JPG, al massimo 4 MB. Senza logo usiamo le tue iniziali.</div><div class="hint lq" id="logo-info" hidden></div></div>
     </div>
     <details class="guida-logo">
       <summary>Come preparare il logo per la stampa</summary>
@@ -287,7 +288,13 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     <label for="email">Email</label>
     <input type="email" id="email" name="email" required placeholder="nome@azienda.it" autocomplete="email">
 
-    <h2>5 · La tua attività (nella pagina)</h2>
+    <h2>5 · Il tuo biglietto digitale</h2>
+    <label for="foto">La tua foto <small style="font-weight:500;color:var(--mut)">(facoltativa)</small></label>
+    <div class="logo-box foto-box">
+      <div class="pv" id="foto-pv" style="border-radius:50%">Foto</div>
+      <div><input class="file" type="file" id="foto" name="foto" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"><div class="hint err-logo" id="foto-err" role="alert" hidden></div><div class="hint">Compare solo nel biglietto digitale, nel cerchio in alto. Sulla tessera non viene stampata. Se non la carichi, al suo posto va il logo o vanno le iniziali.</div><button type="button" class="togli-foto" id="foto-via" hidden>Togli la foto</button></div>
+    </div>
+
     <label for="att">Nome dell’attività</label>
     <input type="text" id="att" name="attivita" placeholder="Enoteca Rossi">
     <label for="sito">Sito web</label>
@@ -427,7 +434,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     </div>
   </div>
   <p class="cap">Fronte della tessera · sul retro «Restiamo in contatto»</p>
-  <button type="button" class="prev-tg" id="prev-tg" aria-expanded="false" onclick="var a=this.parentNode.classList.toggle('apri');this.setAttribute('aria-expanded',a);this.textContent=a?'Nascondi la pagina':'Vedi anche la pagina'">Vedi anche la pagina</button>
+  <button type="button" class="prev-tg" id="prev-tg" aria-expanded="false" onclick="var a=this.parentNode.classList.toggle('apri');this.setAttribute('aria-expanded',a);this.textContent=a?'Nascondi il biglietto digitale':'Vedi il biglietto digitale'">Vedi il biglietto digitale</button>
 
   <div class="phone">
     <div class="pm" id="p-mono"><span id="p-ini">MR</span></div>
@@ -451,7 +458,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
   function ini(n){var p=n.trim().split(/\s+/).filter(Boolean);return ((p[0]||'')[0]||'')+((p[p.length-1]||'')[0]||'')||'MR'}
   function up(){
     var n=$('nome').value||'Mario Rossi';$('t-nome').textContent=n;$('p-nome').textContent=n;
-    var i=ini($('nome').value).toUpperCase();$('t-ini').textContent=i;$('p-ini').textContent=i;
+    var i=ini($('nome').value).toUpperCase();if($('t-ini'))$('t-ini').textContent=i;if($('p-ini'))$('p-ini').textContent=i;
     var t=puntini($('tag').value)||'Vini · Cantine · Eventi · Locali';$('t-tag').textContent=t;$('p-tag').textContent=t;
     $('t-tel').textContent=$('tel').value||'333 123 4567';$('t-mail').textContent=$('email').value||'nome@azienda.it';
     var a=$('att').value;if(!$('p-att').querySelector('img'))$('p-att').textContent=a||'La tua attività';
@@ -459,7 +466,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
   }
   /* Le iniziali restano sempre dentro il cerchio: se sono troppo larghe, il carattere si riduce. */
   function fit(sp,box,k){if(!sp||!box||!box.contains(sp))return;sp.style.fontSize='';var max=box.clientWidth*k,w=sp.getBoundingClientRect().width;if(w>max&&w>0)sp.style.fontSize=(parseFloat(getComputedStyle(sp).fontSize)*max/w).toFixed(1)+'px';}
-  function fitIni(){fit($('t-ini'),$('t-mono'),.72);fit($('p-ini'),$('p-mono'),.72);}
+  function fitIni(){if($('t-ini'))fit($('t-ini'),$('t-mono'),.72);if($('p-ini'))fit($('p-ini'),$('p-mono'),.72);}
   window.addEventListener('resize',fitIni);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitIni);
   ['nome','tag','tel','email','att'].forEach(function(id){$(id).addEventListener('input',up)});
@@ -483,9 +490,30 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
   $('cpick').addEventListener('input',function(){setBg(this.value)});
   document.querySelectorAll('#fonts .fo').forEach(function(l){l.addEventListener('click',function(){document.querySelectorAll('#fonts .fo').forEach(function(x){x.classList.remove('on')});l.classList.add('on');var v=l.querySelector('input').value;var ff="'"+v+"',"+(v==='Manrope'||v==='Montserrat'?'sans-serif':'serif');$('tess').style.setProperty('--t-font',ff);document.querySelector('.phone').style.setProperty('--t-font',ff);fitIni();if(document.fonts&&document.fonts.load)document.fonts.load('600 20px '+ff).then(fitIni,function(){})})});
   var logoSrc='';
+  /* foto facoltativa: solo nella pagina, ridotta sul telefono prima dell'invio */
+  var fotoSrc='',fotoPronta=true;
+  function mostraFoto(){var p=$('p-mono');
+    $('foto-pv').innerHTML=fotoSrc?'<img src="'+fotoSrc+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:50%">':'Foto';$('foto-via').hidden=!fotoSrc;
+    if(fotoSrc){p.className='pm con-foto';p.style.width='96px';p.style.height='96px';p.innerHTML='<img src="'+fotoSrc+'" alt="">';}}
+  function erroreFoto(t){var x=$('foto-err');x.textContent=t;x.hidden=!t;}
+  function togliFoto(){fotoSrc='';fotoPronta=true;$('foto').value='';if(!logoSrc)$('p-mono').innerHTML='<span id="p-ini">'+($('t-ini')?$('t-ini').innerHTML:'')+'</span>';applyLogo();mostraFoto();}
+  $('foto-via').addEventListener('click',function(){erroreFoto('');togliFoto()});
+  $('foto').addEventListener('change',function(){
+    var f=this.files[0],campo=this;erroreFoto('');if(!f){togliFoto();return}
+    if(f.size>25*1024*1024){togliFoto();erroreFoto('La foto è troppo pesante: scegline una sotto i 25 MB.');return}
+    var u=URL.createObjectURL(f),im=new Image();
+    im.onerror=function(){URL.revokeObjectURL(u);togliFoto();erroreFoto('Non riesco a leggere questa immagine: prova con una foto JPG o PNG.')};
+    im.onload=function(){
+      var l=Math.min(im.naturalWidth,im.naturalHeight),n=Math.min(800,l),c=document.createElement('canvas');c.width=c.height=n;
+      var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,n,n);
+      x.drawImage(im,(im.naturalWidth-l)/2,Math.max(0,(im.naturalHeight-l)*.3),l,l,0,0,n,n);URL.revokeObjectURL(u);
+      fotoSrc=c.toDataURL('image/jpeg',.86);
+      c.toBlob(function(b){try{var d=new DataTransfer();d.items.add(new File([b],'foto.jpg',{type:'image/jpeg'}));campo.files=d.files}catch(e){if(f.size>2*1024*1024){togliFoto();erroreFoto('La foto pesa più di 2 MB: scegline una più leggera.')}}},'image/jpeg',.86);
+      applyLogo();riassunto();var pt=$('prev-tg');if(pt&&!pt.parentNode.classList.contains('apri'))pt.click();};
+    im.src=u;});
   window.riassuntoHub=function(){riassunto()};
   function coloreRif(){var hx=$('colore').value,r=window.hubColore?window.hubColore(hx):{testo:hx,esempio:''};$('colore-rif-v').value=r.testo;var el=$('colore-rif');if(el){el.innerHTML='<span style="flex:none;width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.25);background:'+hx+'"></span><span></span>';el.lastChild.textContent=r.testo+(r.pantone?' · riferimento indicativo':'');}return r.testo;}
-  function riassunto(){var c=$('config');if(!c)return;coloreRif();var q=function(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''};var st=q('stile_logo');var no=document.getElementById('nero-oro');c.value='Colore tessera e pagina: '+$('colore-rif-v').value+(no&&no.checked?' (finitura nero e oro)':'')+' · Carattere: '+q('carattere')+' · '+(logoSrc?'Logo caricato':'Iniziali')+' · Cornice: '+(st==='libero'?'senza cornice':st)+(logoSrc?' · Colore logo: '+q('colore_logo'):'')+' · Grandezza: '+$('lsize').value+(logoSrc&&logoInfo?' · '+logoInfo:'')+(($('colori_marchio')&&$('colori_marchio').value.trim())?' · Colori del marchio: '+$('colori_marchio').value.trim():'');}
+  function riassunto(){var c=$('config');if(!c)return;coloreRif();var q=function(n){var e=document.querySelector('input[name='+n+']:checked');return e?e.value:''};var st=q('stile_logo');var no=document.getElementById('nero-oro');c.value='Colore tessera e pagina: '+$('colore-rif-v').value+(no&&no.checked?' (finitura nero e oro)':'')+' · Carattere: '+q('carattere')+' · '+(logoSrc?'Logo caricato':'Iniziali')+(fotoSrc?' · Foto caricata per la pagina':'')+' · Cornice: '+(st==='libero'?'senza cornice':st)+(logoSrc?' · Colore logo: '+q('colore_logo'):'')+' · Grandezza: '+$('lsize').value+(logoSrc&&logoInfo?' · '+logoInfo:'')+(($('colori_marchio')&&$('colori_marchio').value.trim())?' · Colori del marchio: '+$('colori_marchio').value.trim():'');}
   function applyLogo(){
     var st=(document.querySelector('input[name=stile_logo]:checked')||{}).value||'cerchio';
     var co=(document.querySelector('input[name=colore_logo]:checked')||{}).value||'originale';
@@ -507,6 +535,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
       $('t-mono').innerHTML='<img src="'+logoSrc+'" alt="">';$('p-mono').innerHTML='<img src="'+logoSrc+'" alt="">';
       $('p-att').innerHTML='<img src="'+logoSrc+'" alt="">';
     }
+    if(fotoSrc)mostraFoto();
   }
   var logoRatio=1,logoInfo='',autoLibero=false;
   function hex2(n){return ('0'+n.toString(16)).slice(-2)}
@@ -566,7 +595,7 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     };fr.readAsArrayBuffer(file);
   }
   $('logo').addEventListener('change',function(){
-    var f=this.files[0],le=$('logo-err');le.hidden=true;le.textContent='';if(!f)return;if(f.size>5*1024*1024){le.textContent='Il file pesa '+(f.size/1048576).toFixed(1).replace('.',',')+' MB: il massimo è 5 MB. Scegline uno più leggero, oppure invia la richiesta senza logo e te lo chiediamo noi.';le.hidden=false;this.value='';return}
+    var f=this.files[0],le=$('logo-err');le.hidden=true;le.textContent='';if(!f)return;if(f.size>4*1024*1024){le.textContent='Il file pesa '+(f.size/1048576).toFixed(1).replace('.',',')+' MB: il massimo è 4 MB. Scegline uno più leggero, oppure invia la richiesta senza logo e te lo chiediamo noi.';le.hidden=false;this.value='';return}
     if(f.type==='application/pdf'||/\.pdf$/i.test(f.name)){pdfToPng(f,function(u){mostraLogo(u,false)});return}
     var svg=/svg/i.test(f.type)||/\.svg$/i.test(f.name);var r=new FileReader();r.onload=function(e){mostraLogo(e.target.result,!svg)};r.readAsDataURL(f);
   });
@@ -637,6 +666,8 @@ input:focus,textarea:focus{outline:2px solid var(--acc);border-color:transparent
     if(spunta('tasto_fattura'))pagina.push('Tasto «Dati per la fattura»: '+['fatt_ragione','fatt_sede','fatt_piva','fatt_sdi','fatt_pec'].map(function(n){return String(e(n).value||'').trim()}).filter(Boolean).join(' · '));
     var logo=e('logo')&&e('logo').files&&e('logo').files[0],pdf=e('pdf_listino')&&e('pdf_listino').files&&e('pdf_listino').files[0];
     pagina.push('Logo: '+(logo?'caricato ('+logo.name+')':'no, iniziali'));
+    var foto=e('foto')&&e('foto').files&&e('foto').files[0];
+    pagina.push('Foto per la pagina: '+(foto?'caricata ('+foto.name+')':'no'));
     if(pdf)pagina.push('PDF: caricato ('+pdf.name+')');
     return {azione:'ordine',origine:'crea',livello:pro?'pro':'personalizzata',tessere_extra:extra,finitura:spunta('finitura')?'nero-oro':'classica',consegna:'spedizione',
       nome:v('nome'),azienda:v('attivita'),email:v('email'),telefono:v('telefono'),citta:v('sped_citta'),indirizzo_spedizione:e('indirizzo').value,
