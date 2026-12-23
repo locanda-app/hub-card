@@ -30,6 +30,10 @@ for n,u in(('Privacy','privacy'),('Cookie','cookie'),('Condizioni del servizio',
 corpo=sub(corpo,'<u>HUB Team</u>','<a href="https://hubff.cloud/hub/#ric">HUB Team</a>')
 corpo=sub(corpo,'<span>P.IVA e C.F. 05885710482</span>','<span>P.IVA e C.F. 05885710482</span><span>REA FI-583043</span><span>Capitale sociale 10.000,00 € i.v.</span><span>PEC locandasrl@arubapec.it</span><span><a href="mailto:info@hub-card.it">info@hub-card.it</a></span>')
 corpo=sub(corpo,'<div class="barra"><div><b>Da 49','<div class="barra" id="barra"><div><b>Da 49')
+# ogni tasto «Ordina» apre subito il modulo (prima scorreva soltanto)
+corpo=sub(corpo,'<a class="e-btn" href="#prezzi">Ordina','<a class="e-btn" href="?livello=standard#ordine" data-livello="standard">Ordina')
+corpo=sub(corpo,'<a class="btn oro" href="#ordina">Ordina</a>','<a class="btn oro" href="?livello=standard#ordine" data-livello="standard">Ordina</a>')
+corpo=sub(corpo,'<a href="#ordina">Ordina</a>','<a href="#ordina" data-livello="standard">Ordina</a>')
 assert 'href="#"' not in corpo
 # 4. modulo d'ordine, chiuso finché non si sceglie
 T=(R/'src/template.html').read_text(encoding='utf-8')
