@@ -623,7 +623,7 @@ body.ordina #ordine{padding-top:20px}
 
     <form id="f-ordine" class="ord" novalidate>
       <div>
-        <p class="trappola" aria-hidden="true"><label>Sito web<input name="sito_web" tabindex="-1" autocomplete="off"></label></p>
+        <p class="trappola" aria-hidden="true"><label>Non compilare<input name="nt_controllo" type="text" tabindex="-1" autocomplete="off" readonly data-1p-ignore data-lpignore="true"></label></p>
         <input type="hidden" name="provenienza" value="">
 
         <div class="blocco">
@@ -1043,7 +1043,7 @@ body.ordina #ordine{padding-top:20px}
       fatt_sdi: val('fatt_sdi').toUpperCase(), fatt_pec: val('fatt_pec'),
       note: val('note'), logo: '', provenienza: val('provenienza'),
       totale: c.tot / 100, dichiara_b2b: true, accetta_condizioni: $('#o-cond').checked, accetta_vessatorie: $('#o-vess').checked,
-      letto_privacy: $('#o-cons').checked, consenso_marketing: $('#o-mkt').checked, sito_web: val('sito_web')
+      letto_privacy: $('#o-cons').checked, consenso_marketing: $('#o-mkt').checked, sito_web: val('nt_controllo')
     };
     var btn = $('#o-invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
     /* se il sistema degli ordini non risponde entro 30 secondi il tasto torna attivo */
