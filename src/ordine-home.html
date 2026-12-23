@@ -2,7 +2,6 @@
   <div class="w">
     <button type="button" class="indietro" data-chiudi-ordine>← Torna alla pagina</button>
     <h2 class="tit" id="ord-t" tabindex="-1">Il tuo ordine</h2>
-    <p class="intro">Personalizzata e Pro si preparano nel <a href="https://hubff.cloud/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
     <div id="ord-box">
 
     <form id="f-ordine" class="ord" novalidate>
@@ -13,9 +12,12 @@
         <div class="blocco">
           <h3>1 · Che cosa ordini</h3>
           <div class="scelte sc2" role="radiogroup" aria-label="Che cosa ordini">
-            <label class="sl"><input type="radio" name="livello" value="standard" checked><b>Standard</b><span>49 € o 59 € + IVA · 1 tessera</span></label>
+            <label class="sl"><input type="radio" name="livello" value="standard" checked><b>Standard</b><span>49 € o 59 € + IVA · 1 tessera, la compili tu</span></label>
+            <label class="sl"><input type="radio" name="livello" value="personalizzata"><b>Personalizzata</b><span>99 € + IVA · 2 tessere, la prepariamo noi</span></label>
+            <label class="sl"><input type="radio" name="livello" value="pro"><b>Pro</b><span>149 € + IVA, poi 9,90 €/mese · la aggiorniamo noi</span></label>
             <label class="sl"><input type="radio" name="livello" value="wallet"><b>Solo Wallet</b><span>19,90 € + IVA · senza tessera, Apple e Google</span></label>
           </div>
+          <div class="vai-crea nascosto" id="vai-crea"><p id="vc-t"></p><a class="b oro" id="vc-a" href="https://hubff.cloud/crea/">Prepara la tua tessera</a></div>
           <div class="step solo-std">
             <div class="t"><b id="lab-extra">Tessere in più</b><span>19 € l’una, con la stessa grafica, da 0 a 10</span></div>
             <div class="num" role="group" aria-labelledby="lab-extra"><button type="button" id="ex-meno" aria-label="Una tessera in meno">−</button><output id="ex-n" aria-live="polite">0</output><button type="button" id="ex-piu" aria-label="Una tessera in più">+</button></div>
@@ -43,7 +45,7 @@
           <div class="hint" id="h-cap">CAP di cinque cifre. <span id="h-prov">La provincia è la sigla di due lettere, per esempio FC.</span></div>
         </div>
 
-        <div class="blocco">
+        <div class="blocco no-crea">
           <h3><span class="nr">4</span> · I tuoi dati</h3>
           <div class="g2 g-nome">
             <div class="campo largo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" maxlength="80" required></div>
@@ -52,7 +54,7 @@
           </div>
         </div>
 
-        <div class="blocco">
+        <div class="blocco no-crea">
           <h3><span class="nr">5</span> · Dati per la fattura</h3>
           <div class="hint" style="margin:0 0 4px">Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA.</div>
           <div class="campo"><label for="o-rag">Ragione sociale</label><input class="in" id="o-rag" name="fatt_ragione" autocomplete="organization" maxlength="100" required></div>
@@ -75,14 +77,14 @@
           <div class="hint" id="h-sdi">Per la fattura elettronica basta uno dei due. Il codice SDI ha 7 caratteri, lettere e cifre.</div>
         </div>
 
-        <details class="blocco altri">
+        <details class="blocco altri no-crea">
           <summary>Codice fiscale diverso o note <small>(facoltativi)</small></summary>
           <div class="campo"><label for="o-cf">Codice fiscale, se diverso dalla partita IVA</label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase"></div>
           <div class="campo"><label for="o-note">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" placeholder="Tempi di consegna o altro che vuoi dirci"></textarea></div>
         </details>
       </div>
 
-      <aside class="riep" aria-labelledby="riep-t">
+      <aside class="riep no-crea" aria-labelledby="riep-t">
         <h3 id="riep-t">Riepilogo</h3>
         <div class="righe" id="righe"></div>
         <div class="sep"></div>
@@ -110,9 +112,10 @@
       <div class="nr" id="c-nr"></div>
       <p id="c-riep"></p>
       <p id="c-dopo"></p>
-      <a class="b oro pagaora" id="c-paga" href="#" target="_blank" rel="noopener">Paga ora</a>
       <p class="pagax nascosto" id="c-pagax"></p>
+      <a class="b oro pagaora" id="c-paga" href="#" target="_blank" rel="noopener">Paga ora</a>
       <p class="inf" id="c-iva">Sulla pagina di pagamento l’importo è IVA inclusa.</p>
+      <p><button type="button" class="altro-ord" id="c-nuovo">Fai un altro ordine</button></p>
       <div class="prova nascosto" id="c-prova"><b>Modalità prova:</b> l’ordine non è stato inviato e il numero è di esempio. Collega il sistema degli ordini per riceverli davvero.</div>
     </div>
   </div>

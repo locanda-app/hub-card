@@ -34,6 +34,12 @@ corpo=sub(corpo,'<div class="barra"><div><b>Da 49','<div class="barra" id="barra
 corpo=sub(corpo,'<a class="e-btn" href="#prezzi">Ordina','<a class="e-btn" href="?livello=standard#ordine" data-livello="standard">Ordina')
 corpo=sub(corpo,'<a class="btn oro" href="#ordina">Ordina</a>','<a class="btn oro" href="?livello=standard#ordine" data-livello="standard">Ordina</a>')
 corpo=sub(corpo,'<a href="#ordina">Ordina</a>','<a href="#ordina" data-livello="standard">Ordina</a>')
+# 23/12 sera · pagina più snella sul telefono
+corpo=sub(corpo,'<a href="#ordina" data-livello="standard">Ordina</a>','')   # un solo «Ordina» in vista: quello della barra in basso
+for k,(n,p) in enumerate((('Standard','49 €'),('Personalizzata','99 €'),('Pro','149 €'))):
+    v='true' if k==2 else 'false'
+    corpo=sub(corpo,f'<button role="tab" aria-selected="{v}" data-k="{k}">{n}</button>',f'<button role="tab" aria-selected="{v}" data-k="{k}">{n}<small>{p}</small></button>')
+corpo=sub(corpo,'Prezzi IVA esclusa, spedizione in Italia inclusa. Servizio riservato','Prezzi IVA esclusa, spedizione in Italia inclusa. Spediamo entro 5 giorni lavorativi dal pagamento. Servizio riservato')
 assert 'href="#"' not in corpo
 # 4. modulo d'ordine, chiuso finché non si sceglie
 T=(R/'src/template.html').read_text(encoding='utf-8')
@@ -62,6 +68,35 @@ body.ordina #ordine{padding-top:20px}
 '''
 var=re.search(r'^:root\{(.*)\}$',T,re.M).group(1)
 css='#ordine.nascosto{display:none}\n#ordine{'+var+';--font:var(--serif);--testo:var(--sans);scroll-margin-top:96px;padding:56px 0 72px}\n@media(max-width:760px){#ordine{padding:40px 0 56px}}\n#ordine h2{font-size:clamp(36px,6vw,56px)}\n#ordine .intro{margin-top:12px;color:var(--mut)}\n#ordine .chiudi-ord{margin-top:18px;border:0;background:none;font:700 15px var(--sans);color:var(--ink);min-height:44px;cursor:pointer;text-decoration:underline}\n.barra.via-b{display:none}\n'+ORD+'#ordine .blocco h3,#ordine .riep h3{font-family:var(--sans);line-height:1.4}\n#ordine .b{font-family:var(--sans)}\n#ordine:has(#conferma:not(.nascosto)) .chiudi-ord,#ordine:has(#conferma:not(.nascosto)) .intro{display:none}\n.legali a,.dati a{color:inherit}\n'+scopa(base+'\n'+css)+'#ordine .cons input{width:24px;height:24px}\n#ordine .campo label{font-size:14px}\n@media(max-width:559px){#ordine .blocco{padding:18px 16px}#ordine .g3{grid-template-columns:1fr 1fr}#ordine .g3 .campo:first-child{grid-column:1/-1}}\n@media(min-width:560px){#ordine .g3{grid-template-columns:1fr 110px 110px}}\n'
+css+='''/* 23/12 sera · modulo: errori sotto i campi, caselle più comode, avviso prima di pagare */
+#ordine .err-c{color:#a3261d;font:600 14px/1.4 var(--sans);margin-top:6px}
+#ordine .cons{min-height:44px;align-items:flex-start}
+#ordine .cons.manca{outline:2px solid #a3261d;outline-offset:6px;border-radius:6px}
+#ordine .riep .err-c{color:#ffb4a8;margin:6px 0 10px}
+#ordine .riep .cons.manca{outline-color:#ffb4a8}
+#ordine .scelte.sc2{grid-template-columns:1fr 1fr}
+#ordine .vai-crea{margin-top:16px;padding:18px;border:1.5px solid var(--oro);border-radius:10px;background:var(--carta)}
+#ordine .vai-crea p{margin:0 0 14px;font-size:16px;line-height:1.5}
+#ordine .vai-crea .b{width:100%}
+#ordine .conferma .pagax{font-size:16px;font-weight:600;line-height:1.5;text-align:left;margin:18px 0;padding:14px 16px;border:2px solid var(--oro);border-radius:10px;background:var(--carta);color:var(--ink)}
+#ordine .vai-crea .b{justify-content:center;text-align:center;min-height:54px}
+#ordine .sl b{padding-right:24px}
+#ordine .conferma .pagaora{display:flex;justify-content:center;width:100%;min-height:58px;font-size:18px}
+#ordine .altro-ord{border:0;background:none;font:700 15px var(--sans);color:inherit;min-height:44px;cursor:pointer;text-decoration:underline}
+/* 23/12 sera · telefono: si capisce prima, si scorre meno */
+.schede .sel button{height:auto;min-height:56px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.schede .sel button small{font:600 13px/1 var(--sans);opacity:.78}
+@media (max-width:760px){
+ .e-top .w>a.e-btn{display:none}
+ .e-hero .dice{order:3;margin:12px 0 0}
+ .e-hero .vis{order:4;zoom:.74;margin-top:10px}
+ .e-hero .az{margin-top:18px}
+ .pro .tre{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-20px;padding:0 20px 6px}
+ .pro .tre::-webkit-scrollbar{display:none}
+ .pro .tre>*{flex:0 0 84%;scroll-snap-align:center}
+ .js .pro .tre>.rv{opacity:1;transform:none}
+}
+'''
 form=(Q/'ordine-home.html').read_text(encoding='utf-8');scr=(Q/'script-home.html').read_text(encoding='utf-8')
 testa=re.search(r'<!doctype html>.*?<link href="/assets/fonts.css" rel="stylesheet">',(Q/'testa.html').read_text(encoding='utf-8'),re.S).group(0)
 faq=[(html.unescape(a),html.unescape(b)) for a,b in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',corpo)]

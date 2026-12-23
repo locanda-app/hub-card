@@ -524,6 +524,34 @@ body.ordina #ordine{padding-top:20px}
 #ordine .campo label{font-size:14px}
 @media(max-width:559px){#ordine .blocco{padding:18px 16px}#ordine .g3{grid-template-columns:1fr 1fr}#ordine .g3 .campo:first-child{grid-column:1/-1}}
 @media(min-width:560px){#ordine .g3{grid-template-columns:1fr 110px 110px}}
+/* 23/12 sera · modulo: errori sotto i campi, caselle più comode, avviso prima di pagare */
+#ordine .err-c{color:#a3261d;font:600 14px/1.4 var(--sans);margin-top:6px}
+#ordine .cons{min-height:44px;align-items:flex-start}
+#ordine .cons.manca{outline:2px solid #a3261d;outline-offset:6px;border-radius:6px}
+#ordine .riep .err-c{color:#ffb4a8;margin:6px 0 10px}
+#ordine .riep .cons.manca{outline-color:#ffb4a8}
+#ordine .scelte.sc2{grid-template-columns:1fr 1fr}
+#ordine .vai-crea{margin-top:16px;padding:18px;border:1.5px solid var(--oro);border-radius:10px;background:var(--carta)}
+#ordine .vai-crea p{margin:0 0 14px;font-size:16px;line-height:1.5}
+#ordine .vai-crea .b{width:100%}
+#ordine .conferma .pagax{font-size:16px;font-weight:600;line-height:1.5;text-align:left;margin:18px 0;padding:14px 16px;border:2px solid var(--oro);border-radius:10px;background:var(--carta);color:var(--ink)}
+#ordine .vai-crea .b{justify-content:center;text-align:center;min-height:54px}
+#ordine .sl b{padding-right:24px}
+#ordine .conferma .pagaora{display:flex;justify-content:center;width:100%;min-height:58px;font-size:18px}
+#ordine .altro-ord{border:0;background:none;font:700 15px var(--sans);color:inherit;min-height:44px;cursor:pointer;text-decoration:underline}
+/* 23/12 sera · telefono: si capisce prima, si scorre meno */
+.schede .sel button{height:auto;min-height:56px;padding:8px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+.schede .sel button small{font:600 13px/1 var(--sans);opacity:.78}
+@media (max-width:760px){
+ .e-top .w>a.e-btn{display:none}
+ .e-hero .dice{order:3;margin:12px 0 0}
+ .e-hero .vis{order:4;zoom:.74;margin-top:10px}
+ .e-hero .az{margin-top:18px}
+ .pro .tre{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-20px;padding:0 20px 6px}
+ .pro .tre::-webkit-scrollbar{display:none}
+ .pro .tre>*{flex:0 0 84%;scroll-snap-align:center}
+ .js .pro .tre>.rv{opacity:1;transform:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "HUB-card", "description": "Biglietto da visita NFC: avvicini la tessera al telefono e si apre la tua pagina con contatti, listino e «Salva in rubrica». Senza app. Da 49 € IVA esclusa.", "image": "https://hub-card.it/assets/og-hub-card.jpg", "brand": {"@type": "Brand", "name": "HUB by Fan Fidelity"}, "category": "Biglietto da visita NFC", "offers": [{"@type": "Offer", "name": "Solo Wallet", "price": "19.90", "priceCurrency": "EUR", "url": "https://hub-card.it/?livello=wallet#ordine", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "19.90", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "HUB-card Standard", "price": "49.00", "priceCurrency": "EUR", "url": "https://hub-card.it/?livello=standard#ordine", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "HUB-card Personalizzata", "price": "99.00", "priceCurrency": "EUR", "url": "https://hubff.cloud/crea/?livello=personalizzata", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "99.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "HUB-card Pro", "price": "149.00", "priceCurrency": "EUR", "url": "https://hubff.cloud/crea/?livello=pro", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "149.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Serve un’app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Avvicini la tessera al telefono sbloccato e la tua pagina si apre nel browser. Non installa nulla nemmeno chi riceve il biglietto."}}, {"@type": "Question", "name": "Funziona con iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, con iPhone e con i telefoni Android dotati di NFC. Chi ha un telefono senza NFC apre la tua pagina dal link."}}, {"@type": "Question", "name": "Posso cambiare i dati?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, e la tessera resta la stessa. Aggiorni da solo i tuoi dati quando vuoi. Con la Pro, in più, facciamo noi quattro modifiche al mese, entro due giorni lavorativi."}}, {"@type": "Question", "name": "Come funziona il biglietto nel Wallet?", "acceptedAnswer": {"@type": "Answer", "text": "Ti prepariamo il biglietto per il Wallet di Apple e di Google. Lo apri dal telefono, chi ti incontra inquadra il codice e arriva sulla tua pagina. È compreso in ogni HUB-card. Se non vuoi la tessera, c’è Solo Wallet a 19,90 €, IVA esclusa."}}, {"@type": "Question", "name": "Come pago?", "acceptedAnswer": {"@type": "Answer", "text": "Online, in anticipo, con carta, Apple Pay, Satispay o Klarna. La fattura elettronica arriva dopo il pagamento."}}, {"@type": "Question", "name": "Posso ordinarla come privato?", "acceptedAnswer": {"@type": "Answer", "text": "No. Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA."}}]}</script>
@@ -531,7 +559,7 @@ body.ordina #ordine{padding-top:20px}
 </head>
 <body>
 <div id="top"></div><header class="e-top"><div class="w"><a href="/" class="lg" aria-label="HUB-card, inizio"><img src="/assets/home/home-1.svg" alt="HUB by Fan Fidelity"></a>
-<nav><a href="#come">Come funziona</a><a href="#pro">La Pro</a><a href="#prezzi">Prezzi</a><a href="#domande">Domande</a></nav><a class="e-btn" href="?livello=standard#ordine" data-livello="standard">Ordina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div><nav class="sezioni" aria-label="Sezioni della pagina"><a href="#come">Come funziona</a><a href="#pro">La Pro</a><a href="#prezzi">Prezzi</a><a href="#domande">Domande</a><a href="#ordina" data-livello="standard">Ordina</a></nav></header>
+<nav><a href="#come">Come funziona</a><a href="#pro">La Pro</a><a href="#prezzi">Prezzi</a><a href="#domande">Domande</a></nav><a class="e-btn" href="?livello=standard#ordine" data-livello="standard">Ordina <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a></div><nav class="sezioni" aria-label="Sezioni della pagina"><a href="#come">Come funziona</a><a href="#pro">La Pro</a><a href="#prezzi">Prezzi</a><a href="#domande">Domande</a></nav></header>
 <section class="e-hero"><div class="w">
  <div class="tx">
   <p class="occ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M9.5 8.5a5 5 0 0 1 0 7M13 6a8.5 8.5 0 0 1 0 12M16.5 3.5a12 12 0 0 1 0 17"/></svg><span>Biglietto da visita NFC</span></p>
@@ -574,8 +602,8 @@ body.ordina #ordine{padding-top:20px}
  <div class="conto"><p>149 € di attivazione, <span class="nw">poi 9,90 €/mese.</span><small>Prezzi IVA esclusa. Canone valido 12 mesi, rinnovabile tacitamente. Disdici con due mesi di preavviso.</small></p><a class="btn oro" href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli la Pro</a></div>
 </div></section>
 
-<section class="sez" id="prezzi"><div class="w"><h2>Tre livelli a confronto</h2><p class="sotto">Prezzi IVA esclusa, spedizione in Italia inclusa. Servizio riservato a professionisti e imprese con partita IVA.</p>
- <div class="tab"><div class="capo v"></div><div class="capo"><h3>Standard</h3><p>La compili tu.</p><p class="pr">49 €</p></div><div class="capo"><h3>Personalizzata</h3><p>La prepariamo noi.</p><p class="pr">99 €</p></div><div class="capo c3"><span class="et">Per chi vende ogni giorno</span><h3>Pro</h3><p>La aggiorniamo noi.</p><p class="pr">149 € <small>+ 9,90 €/mese</small></p></div><div class="v">Tessere</div><div class="">1</div><div class="">2</div><div class="c3">2</div><div class="v">Grafica</div><div class="">Grafica HUB</div><div class="">Il tuo logo, i tuoi colori, il tuo nome</div><div class="c3">Il tuo logo, i tuoi colori, il tuo nome</div><div class="v">Chi compila la pagina</div><div class="">Tu</div><div class="">Noi</div><div class="c3">Noi</div><div class="v">Chi la tiene aggiornata</div><div class="">Tu</div><div class="">Tu</div><div class="c3">Noi: quattro modifiche al mese, entro due giorni lavorativi</div><div class="v">Listini e cataloghi</div><div class="">Un PDF</div><div class="">Listino in PDF</div><div class="c3">Sempre aggiornati</div><div class="v">Nel Wallet del telefono</div><div class="">Apple e Google</div><div class="">Apple e Google</div><div class="c3">Apple e Google</div><div class="v">Area riservata con codice</div><div class=" no">—</div><div class=" no">—</div><div class="c3">Sì</div><div class="v">Lista dei contatti che ricevi</div><div class=" no">—</div><div class=" no">—</div><div class="c3">Aggiornata in tempo reale</div><div class="v">Canone</div><div class="">Nessuno</div><div class="">Nessuno</div><div class="c3">9,90 €/mese</div><div class="piede v"></div><div class="piede"><a class="btn filo" href="?livello=standard#ordine" data-livello="standard">Scegli Standard</a></div><div class="piede"><a class="btn filo" href="https://hubff.cloud/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata</a></div><div class="piede c3"><a class="btn oro" href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli Pro</a></div></div><div class="schede"><div class="sel" role="tablist"><button role="tab" aria-selected="false" data-k="0">Standard</button><button role="tab" aria-selected="false" data-k="1">Personalizzata</button><button role="tab" aria-selected="true" data-k="2">Pro</button></div><div class="pan" data-k="0"><p class="pr">49 €</p><p class="iva">una volta sola · IVA esclusa</p><dl><div><dt>Tessere</dt><dd class="">1</dd></div><div><dt>Grafica</dt><dd class="">Grafica HUB</dd></div><div><dt>Chi compila la pagina</dt><dd class="">Tu</dd></div><div><dt>Chi la tiene aggiornata</dt><dd class="">Tu</dd></div><div><dt>Listini e cataloghi</dt><dd class="">Un PDF</dd></div><div><dt>Nel Wallet del telefono</dt><dd class="">Apple e Google</dd></div><div><dt>Area riservata con codice</dt><dd class="no">—</dd></div><div><dt>Lista dei contatti che ricevi</dt><dd class="no">—</dd></div></dl><a class="btn notte" href="?livello=standard#ordine" data-livello="standard">Scegli Standard</a></div><div class="pan" data-k="1"><p class="pr">99 €</p><p class="iva">una volta sola · IVA esclusa</p><dl><div><dt>Tessere</dt><dd class="">2</dd></div><div><dt>Grafica</dt><dd class="">Il tuo logo, i tuoi colori, il tuo nome</dd></div><div><dt>Chi compila la pagina</dt><dd class="">Noi</dd></div><div><dt>Chi la tiene aggiornata</dt><dd class="">Tu</dd></div><div><dt>Listini e cataloghi</dt><dd class="">Listino in PDF</dd></div><div><dt>Nel Wallet del telefono</dt><dd class="">Apple e Google</dd></div><div><dt>Area riservata con codice</dt><dd class="no">—</dd></div><div><dt>Lista dei contatti che ricevi</dt><dd class="no">—</dd></div></dl><a class="btn notte" href="https://hubff.cloud/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata</a></div><div class="pan on" data-k="2"><p class="pr">149 € <small>+ 9,90 €/mese</small></p><p class="iva">attivazione e canone · IVA esclusa</p><dl><div><dt>Tessere</dt><dd class="">2</dd></div><div><dt>Grafica</dt><dd class="">Il tuo logo, i tuoi colori, il tuo nome</dd></div><div><dt>Chi compila la pagina</dt><dd class="">Noi</dd></div><div><dt>Chi la tiene aggiornata</dt><dd class="">Noi: quattro modifiche al mese, entro due giorni lavorativi</dd></div><div><dt>Listini e cataloghi</dt><dd class="">Sempre aggiornati</dd></div><div><dt>Nel Wallet del telefono</dt><dd class="">Apple e Google</dd></div><div><dt>Area riservata con codice</dt><dd class="">Sì</dd></div><div><dt>Lista dei contatti che ricevi</dt><dd class="">Aggiornata in tempo reale</dd></div></dl><a class="btn oro" href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli Pro</a></div></div>
+<section class="sez" id="prezzi"><div class="w"><h2>Tre livelli a confronto</h2><p class="sotto">Prezzi IVA esclusa, spedizione in Italia inclusa. Spediamo entro 5 giorni lavorativi dal pagamento. Servizio riservato a professionisti e imprese con partita IVA.</p>
+ <div class="tab"><div class="capo v"></div><div class="capo"><h3>Standard</h3><p>La compili tu.</p><p class="pr">49 €</p></div><div class="capo"><h3>Personalizzata</h3><p>La prepariamo noi.</p><p class="pr">99 €</p></div><div class="capo c3"><span class="et">Per chi vende ogni giorno</span><h3>Pro</h3><p>La aggiorniamo noi.</p><p class="pr">149 € <small>+ 9,90 €/mese</small></p></div><div class="v">Tessere</div><div class="">1</div><div class="">2</div><div class="c3">2</div><div class="v">Grafica</div><div class="">Grafica HUB</div><div class="">Il tuo logo, i tuoi colori, il tuo nome</div><div class="c3">Il tuo logo, i tuoi colori, il tuo nome</div><div class="v">Chi compila la pagina</div><div class="">Tu</div><div class="">Noi</div><div class="c3">Noi</div><div class="v">Chi la tiene aggiornata</div><div class="">Tu</div><div class="">Tu</div><div class="c3">Noi: quattro modifiche al mese, entro due giorni lavorativi</div><div class="v">Listini e cataloghi</div><div class="">Un PDF</div><div class="">Listino in PDF</div><div class="c3">Sempre aggiornati</div><div class="v">Nel Wallet del telefono</div><div class="">Apple e Google</div><div class="">Apple e Google</div><div class="c3">Apple e Google</div><div class="v">Area riservata con codice</div><div class=" no">—</div><div class=" no">—</div><div class="c3">Sì</div><div class="v">Lista dei contatti che ricevi</div><div class=" no">—</div><div class=" no">—</div><div class="c3">Aggiornata in tempo reale</div><div class="v">Canone</div><div class="">Nessuno</div><div class="">Nessuno</div><div class="c3">9,90 €/mese</div><div class="piede v"></div><div class="piede"><a class="btn filo" href="?livello=standard#ordine" data-livello="standard">Scegli Standard</a></div><div class="piede"><a class="btn filo" href="https://hubff.cloud/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata</a></div><div class="piede c3"><a class="btn oro" href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli Pro</a></div></div><div class="schede"><div class="sel" role="tablist"><button role="tab" aria-selected="false" data-k="0">Standard<small>49 €</small></button><button role="tab" aria-selected="false" data-k="1">Personalizzata<small>99 €</small></button><button role="tab" aria-selected="true" data-k="2">Pro<small>149 €</small></button></div><div class="pan" data-k="0"><p class="pr">49 €</p><p class="iva">una volta sola · IVA esclusa</p><dl><div><dt>Tessere</dt><dd class="">1</dd></div><div><dt>Grafica</dt><dd class="">Grafica HUB</dd></div><div><dt>Chi compila la pagina</dt><dd class="">Tu</dd></div><div><dt>Chi la tiene aggiornata</dt><dd class="">Tu</dd></div><div><dt>Listini e cataloghi</dt><dd class="">Un PDF</dd></div><div><dt>Nel Wallet del telefono</dt><dd class="">Apple e Google</dd></div><div><dt>Area riservata con codice</dt><dd class="no">—</dd></div><div><dt>Lista dei contatti che ricevi</dt><dd class="no">—</dd></div></dl><a class="btn notte" href="?livello=standard#ordine" data-livello="standard">Scegli Standard</a></div><div class="pan" data-k="1"><p class="pr">99 €</p><p class="iva">una volta sola · IVA esclusa</p><dl><div><dt>Tessere</dt><dd class="">2</dd></div><div><dt>Grafica</dt><dd class="">Il tuo logo, i tuoi colori, il tuo nome</dd></div><div><dt>Chi compila la pagina</dt><dd class="">Noi</dd></div><div><dt>Chi la tiene aggiornata</dt><dd class="">Tu</dd></div><div><dt>Listini e cataloghi</dt><dd class="">Listino in PDF</dd></div><div><dt>Nel Wallet del telefono</dt><dd class="">Apple e Google</dd></div><div><dt>Area riservata con codice</dt><dd class="no">—</dd></div><div><dt>Lista dei contatti che ricevi</dt><dd class="no">—</dd></div></dl><a class="btn notte" href="https://hubff.cloud/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata</a></div><div class="pan on" data-k="2"><p class="pr">149 € <small>+ 9,90 €/mese</small></p><p class="iva">attivazione e canone · IVA esclusa</p><dl><div><dt>Tessere</dt><dd class="">2</dd></div><div><dt>Grafica</dt><dd class="">Il tuo logo, i tuoi colori, il tuo nome</dd></div><div><dt>Chi compila la pagina</dt><dd class="">Noi</dd></div><div><dt>Chi la tiene aggiornata</dt><dd class="">Noi: quattro modifiche al mese, entro due giorni lavorativi</dd></div><div><dt>Listini e cataloghi</dt><dd class="">Sempre aggiornati</dd></div><div><dt>Nel Wallet del telefono</dt><dd class="">Apple e Google</dd></div><div><dt>Area riservata con codice</dt><dd class="">Sì</dd></div><div><dt>Lista dei contatti che ricevi</dt><dd class="">Aggiornata in tempo reale</dd></div></dl><a class="btn oro" href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli Pro</a></div></div>
 <div class="solo-w" id="solo-wallet"><div class="pass" aria-hidden="true"><div><b>HUB-card</b><i></i></div><strong>Giulia Ferri</strong><span>Enoteca del Borgo</span><svg viewBox="0 0 21 21" shape-rendering="crispEdges"><path fill="currentColor" d="M0 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM0 3h1v1h-1zM0 4h1v1h-1zM0 5h1v1h-1zM0 6h1v1h-1zM1 0h1v1h-1zM1 6h1v1h-1zM2 0h1v1h-1zM2 2h1v1h-1zM2 3h1v1h-1zM2 4h1v1h-1zM2 6h1v1h-1zM3 0h1v1h-1zM3 2h1v1h-1zM3 3h1v1h-1zM3 4h1v1h-1zM3 6h1v1h-1zM4 0h1v1h-1zM4 2h1v1h-1zM4 3h1v1h-1zM4 4h1v1h-1zM4 6h1v1h-1zM5 0h1v1h-1zM5 6h1v1h-1zM6 0h1v1h-1zM6 1h1v1h-1zM6 2h1v1h-1zM6 3h1v1h-1zM6 4h1v1h-1zM6 5h1v1h-1zM6 6h1v1h-1zM14 0h1v1h-1zM14 1h1v1h-1zM14 2h1v1h-1zM14 3h1v1h-1zM14 4h1v1h-1zM14 5h1v1h-1zM14 6h1v1h-1zM15 0h1v1h-1zM15 6h1v1h-1zM16 0h1v1h-1zM16 2h1v1h-1zM16 3h1v1h-1zM16 4h1v1h-1zM16 6h1v1h-1zM17 0h1v1h-1zM17 2h1v1h-1zM17 3h1v1h-1zM17 4h1v1h-1zM17 6h1v1h-1zM18 0h1v1h-1zM18 2h1v1h-1zM18 3h1v1h-1zM18 4h1v1h-1zM18 6h1v1h-1zM19 0h1v1h-1zM19 6h1v1h-1zM20 0h1v1h-1zM20 1h1v1h-1zM20 2h1v1h-1zM20 3h1v1h-1zM20 4h1v1h-1zM20 5h1v1h-1zM20 6h1v1h-1zM0 14h1v1h-1zM0 15h1v1h-1zM0 16h1v1h-1zM0 17h1v1h-1zM0 18h1v1h-1zM0 19h1v1h-1zM0 20h1v1h-1zM1 14h1v1h-1zM1 20h1v1h-1zM2 14h1v1h-1zM2 16h1v1h-1zM2 17h1v1h-1zM2 18h1v1h-1zM2 20h1v1h-1zM3 14h1v1h-1zM3 16h1v1h-1zM3 17h1v1h-1zM3 18h1v1h-1zM3 20h1v1h-1zM4 14h1v1h-1zM4 16h1v1h-1zM4 17h1v1h-1zM4 18h1v1h-1zM4 20h1v1h-1zM5 14h1v1h-1zM5 20h1v1h-1zM6 14h1v1h-1zM6 15h1v1h-1zM6 16h1v1h-1zM6 17h1v1h-1zM6 18h1v1h-1zM6 19h1v1h-1zM6 20h1v1h-1zM0 8h1v1h-1zM0 9h1v1h-1zM0 10h1v1h-1zM0 11h1v1h-1zM0 12h1v1h-1zM1 8h1v1h-1zM1 12h1v1h-1zM2 9h1v1h-1zM2 10h1v1h-1zM2 11h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM4 8h1v1h-1zM5 8h1v1h-1zM5 12h1v1h-1zM6 8h1v1h-1zM6 9h1v1h-1zM7 8h1v1h-1zM8 1h1v1h-1zM8 3h1v1h-1zM8 4h1v1h-1zM8 5h1v1h-1zM8 7h1v1h-1zM8 8h1v1h-1zM8 10h1v1h-1zM8 12h1v1h-1zM8 13h1v1h-1zM8 15h1v1h-1zM8 16h1v1h-1zM8 17h1v1h-1zM8 19h1v1h-1zM8 20h1v1h-1zM9 1h1v1h-1zM9 4h1v1h-1zM9 5h1v1h-1zM9 6h1v1h-1zM9 9h1v1h-1zM9 10h1v1h-1zM9 11h1v1h-1zM9 12h1v1h-1zM9 13h1v1h-1zM9 19h1v1h-1zM9 20h1v1h-1zM10 2h1v1h-1zM10 6h1v1h-1zM10 7h1v1h-1zM10 8h1v1h-1zM10 9h1v1h-1zM10 10h1v1h-1zM10 12h1v1h-1zM10 13h1v1h-1zM10 14h1v1h-1zM10 15h1v1h-1zM10 17h1v1h-1zM10 18h1v1h-1zM10 19h1v1h-1zM11 0h1v1h-1zM11 1h1v1h-1zM11 2h1v1h-1zM11 3h1v1h-1zM11 4h1v1h-1zM11 6h1v1h-1zM11 7h1v1h-1zM11 9h1v1h-1zM11 11h1v1h-1zM11 14h1v1h-1zM11 16h1v1h-1zM11 17h1v1h-1zM11 18h1v1h-1zM11 19h1v1h-1zM11 20h1v1h-1zM12 0h1v1h-1zM12 4h1v1h-1zM12 5h1v1h-1zM12 6h1v1h-1zM12 7h1v1h-1zM12 8h1v1h-1zM12 10h1v1h-1zM12 11h1v1h-1zM12 15h1v1h-1zM13 8h1v1h-1zM13 9h1v1h-1zM13 13h1v1h-1zM14 8h1v1h-1zM14 11h1v1h-1zM14 15h1v1h-1zM14 17h1v1h-1zM14 20h1v1h-1zM15 8h1v1h-1zM15 13h1v1h-1zM15 14h1v1h-1zM15 16h1v1h-1zM15 18h1v1h-1zM16 11h1v1h-1zM16 13h1v1h-1zM16 16h1v1h-1zM16 18h1v1h-1zM16 19h1v1h-1zM17 11h1v1h-1zM17 12h1v1h-1zM17 15h1v1h-1zM17 18h1v1h-1zM17 20h1v1h-1zM18 9h1v1h-1zM18 10h1v1h-1zM18 13h1v1h-1zM18 14h1v1h-1zM18 18h1v1h-1zM19 8h1v1h-1zM19 10h1v1h-1zM19 11h1v1h-1zM19 13h1v1h-1zM19 15h1v1h-1zM19 17h1v1h-1zM19 18h1v1h-1zM19 20h1v1h-1zM20 11h1v1h-1zM20 12h1v1h-1zM20 17h1v1h-1zM20 18h1v1h-1zM20 20h1v1h-1z"/></svg></div>
 <div class="sw-t"><h3>Solo Wallet</h3><p>Il tuo biglietto nel telefono, senza tessera. Chi incontri inquadra il codice e apre la tua pagina.</p><ul><li>Nel Wallet di Apple e di Google</li><li>La pagina la compili tu e aggiorni i tuoi dati quando vuoi</li><li>Nessun canone</li></ul></div>
 <div class="sw-p"><p class="pr">19,90 €</p><small>una volta sola · IVA esclusa</small><a class="btn notte" href="?livello=wallet#ordine" data-livello="wallet">Scegli Solo Wallet</a></div></div>
@@ -591,7 +619,6 @@ body.ordina #ordine{padding-top:20px}
   <div class="w">
     <button type="button" class="indietro" data-chiudi-ordine>← Torna alla pagina</button>
     <h2 class="tit" id="ord-t" tabindex="-1">Il tuo ordine</h2>
-    <p class="intro">Personalizzata e Pro si preparano nel <a href="https://hubff.cloud/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
     <div id="ord-box">
 
     <form id="f-ordine" class="ord" novalidate>
@@ -602,9 +629,12 @@ body.ordina #ordine{padding-top:20px}
         <div class="blocco">
           <h3>1 · Che cosa ordini</h3>
           <div class="scelte sc2" role="radiogroup" aria-label="Che cosa ordini">
-            <label class="sl"><input type="radio" name="livello" value="standard" checked><b>Standard</b><span>49 € o 59 € + IVA · 1 tessera</span></label>
+            <label class="sl"><input type="radio" name="livello" value="standard" checked><b>Standard</b><span>49 € o 59 € + IVA · 1 tessera, la compili tu</span></label>
+            <label class="sl"><input type="radio" name="livello" value="personalizzata"><b>Personalizzata</b><span>99 € + IVA · 2 tessere, la prepariamo noi</span></label>
+            <label class="sl"><input type="radio" name="livello" value="pro"><b>Pro</b><span>149 € + IVA, poi 9,90 €/mese · la aggiorniamo noi</span></label>
             <label class="sl"><input type="radio" name="livello" value="wallet"><b>Solo Wallet</b><span>19,90 € + IVA · senza tessera, Apple e Google</span></label>
           </div>
+          <div class="vai-crea nascosto" id="vai-crea"><p id="vc-t"></p><a class="b oro" id="vc-a" href="https://hubff.cloud/crea/">Prepara la tua tessera</a></div>
           <div class="step solo-std">
             <div class="t"><b id="lab-extra">Tessere in più</b><span>19 € l’una, con la stessa grafica, da 0 a 10</span></div>
             <div class="num" role="group" aria-labelledby="lab-extra"><button type="button" id="ex-meno" aria-label="Una tessera in meno">−</button><output id="ex-n" aria-live="polite">0</output><button type="button" id="ex-piu" aria-label="Una tessera in più">+</button></div>
@@ -632,7 +662,7 @@ body.ordina #ordine{padding-top:20px}
           <div class="hint" id="h-cap">CAP di cinque cifre. <span id="h-prov">La provincia è la sigla di due lettere, per esempio FC.</span></div>
         </div>
 
-        <div class="blocco">
+        <div class="blocco no-crea">
           <h3><span class="nr">4</span> · I tuoi dati</h3>
           <div class="g2 g-nome">
             <div class="campo largo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" maxlength="80" required></div>
@@ -641,7 +671,7 @@ body.ordina #ordine{padding-top:20px}
           </div>
         </div>
 
-        <div class="blocco">
+        <div class="blocco no-crea">
           <h3><span class="nr">5</span> · Dati per la fattura</h3>
           <div class="hint" style="margin:0 0 4px">Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA.</div>
           <div class="campo"><label for="o-rag">Ragione sociale</label><input class="in" id="o-rag" name="fatt_ragione" autocomplete="organization" maxlength="100" required></div>
@@ -664,14 +694,14 @@ body.ordina #ordine{padding-top:20px}
           <div class="hint" id="h-sdi">Per la fattura elettronica basta uno dei due. Il codice SDI ha 7 caratteri, lettere e cifre.</div>
         </div>
 
-        <details class="blocco altri">
+        <details class="blocco altri no-crea">
           <summary>Codice fiscale diverso o note <small>(facoltativi)</small></summary>
           <div class="campo"><label for="o-cf">Codice fiscale, se diverso dalla partita IVA</label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase"></div>
           <div class="campo"><label for="o-note">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" placeholder="Tempi di consegna o altro che vuoi dirci"></textarea></div>
         </details>
       </div>
 
-      <aside class="riep" aria-labelledby="riep-t">
+      <aside class="riep no-crea" aria-labelledby="riep-t">
         <h3 id="riep-t">Riepilogo</h3>
         <div class="righe" id="righe"></div>
         <div class="sep"></div>
@@ -699,9 +729,10 @@ body.ordina #ordine{padding-top:20px}
       <div class="nr" id="c-nr"></div>
       <p id="c-riep"></p>
       <p id="c-dopo"></p>
-      <a class="b oro pagaora" id="c-paga" href="#" target="_blank" rel="noopener">Paga ora</a>
       <p class="pagax nascosto" id="c-pagax"></p>
+      <a class="b oro pagaora" id="c-paga" href="#" target="_blank" rel="noopener">Paga ora</a>
       <p class="inf" id="c-iva">Sulla pagina di pagamento l’importo è IVA inclusa.</p>
+      <p><button type="button" class="altro-ord" id="c-nuovo">Fai un altro ordine</button></p>
       <div class="prova nascosto" id="c-prova"><b>Modalità prova:</b> l’ordine non è stato inviato e il numero è di esempio. Collega il sistema degli ordini per riceverli davvero.</div>
     </div>
   </div>
@@ -810,7 +841,17 @@ body.ordina #ordine{padding-top:20px}
   function aggiorna() {
     var c = calcola(), L = c.L;
     var std = c.liv === 'standard';
+    var crea = c.liv === 'personalizzata' || c.liv === 'pro';
     Array.prototype.forEach.call(document.querySelectorAll('.solo-std'), function (el) { el.classList.toggle('nascosto', !std); });
+    Array.prototype.forEach.call(f.querySelectorAll('.no-crea'), function (el) { el.classList.toggle('nascosto', crea); });
+    $('#vai-crea').classList.toggle('nascosto', !crea);
+    if (crea) {
+      $('#vc-t').textContent = c.liv === 'pro'
+        ? 'La Pro la prepari nel configuratore, con l’anteprima della tua tessera. 149 € di attivazione, poi 9,90 €/mese, IVA esclusa. Canone valido 12 mesi, rinnovabile tacitamente. Disdici con due mesi di preavviso.'
+        : 'La Personalizzata la prepari nel configuratore, con l’anteprima della tua tessera. 99 € IVA esclusa, nessun canone.';
+      $('#vc-a').textContent = c.liv === 'pro' ? 'Prepara la tua Pro' : 'Prepara la tua Personalizzata';
+      $('#vc-a').href = linkCrea(c.liv);
+    }
     $('#c-sede').classList.toggle('nascosto', std && $('#o-sede-uguale').checked);
     var n = 0;
     Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto') || !b.querySelector('h3')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
@@ -820,7 +861,7 @@ body.ordina #ordine{padding-top:20px}
     var r = [];
     r.push([std ? 'HUB-card ' + L.nome + ' · ' + L.tessere + ' tessera' : 'Solo Wallet · senza tessera', eur(L.base)]);
     if (c.extra) r.push(['Tessere in più × ' + extra, eur(extra * EXTRA)]);
-    if (L.finitura) r.push([c.fin === 'nero-oro' ? 'Versione nera e oro' : 'Versione blu e bianca', c.fin === 'nero-oro' ? eur(NERO_ORO) : 'inclusa']);
+    if (L.finitura) r.push([c.fin === 'nero-oro' ? 'Versione oro e nera' : 'Versione blu e bianca', c.fin === 'nero-oro' ? eur(NERO_ORO) : 'inclusa']);
     r.push(std ? ['Spedizione in Italia', 'inclusa'] : ['Biglietto per il Wallet', 'per email']);
     $('#righe').innerHTML = r.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('');
     $('#tot').textContent = eur(c.tot);
@@ -828,6 +869,28 @@ body.ordina #ordine{padding-top:20px}
     if (L.canone) { can.innerHTML = 'Poi <b>' + eur(L.canone) + '/mese</b> IVA esclusa. Canone valido 12 mesi, rinnovabile tacitamente; disdetta con due mesi di preavviso.'; can.classList.remove('nascosto'); }
     else can.classList.add('nascosto');
   }
+
+  /* quello che scrivi resta in questa scheda del browser finché non la chiudi: se la pagina si ricarica non perdi nulla */
+  var BOZZA = 'hub-ordine-bozza', FATTO = 'hub-ordine-fatto';
+  function salva() {
+    try {
+      var o = { _liv: scelto('livello'), _fin: scelto('finitura'), _extra: extra, _sede: $('#o-sede-uguale').checked };
+      Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { if (i.name) o[i.name] = i.value; });
+      sessionStorage.setItem(BOZZA, JSON.stringify(o));
+    } catch (x) {}
+  }
+  function ripristina() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(BOZZA) || 'null'); if (!o) return;
+      Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { if (i.name && typeof o[i.name] === 'string') i.value = o[i.name]; });
+      var a = f.querySelector('input[name=livello][value="' + o._liv + '"]'); if (a) a.checked = true;
+      var b = f.querySelector('input[name=finitura][value="' + o._fin + '"]'); if (b) b.checked = true;
+      if (o._extra >= 0 && o._extra <= MAX_EXTRA) extra = o._extra | 0;
+      if (typeof o._sede === 'boolean') $('#o-sede-uguale').checked = o._sede;
+    } catch (x) {}
+  }
+  ripristina();
+  f.addEventListener('input', salva); f.addEventListener('change', salva);
 
   /* livello da ?livello= e dai tasti «Scegli» */
   function impostaLivello(l) { var i = f.querySelector('input[name=livello][value="' + l + '"]'); if (i) { i.checked = true; aggiorna(); } }
@@ -858,13 +921,27 @@ body.ordina #ordine{padding-top:20px}
   /* la barra in basso sparisce quando si compila l’ordine */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { $('#barra').classList.toggle('via-b', v[0].isIntersecting); }).observe($('#ordine'));
   window.addEventListener('popstate', function () { var l = (new URLSearchParams(location.search).get('livello') || '').toLowerCase(); if (LISTINO[l]) { apri(l); su(0); } else { chiudi(); su(prima); } });
-  $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); } });
-  $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); } });
+  $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); salva(); } });
+  $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); salva(); } });
 
   function mostraErr(m) { var e = $('#o-err'); e.textContent = m; e.classList.remove('nascosto'); }
   function emailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
-  f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); $('#o-err').classList.add('nascosto'); } });
-  Array.prototype.forEach.call(f.querySelectorAll('.cons input'), function (c) { c.addEventListener('change', function () { if (this.checked) $('#o-err').classList.add('nascosto'); }); });
+  function togliErr(el) {
+    var box = el.closest('.campo') || el.closest('.cons');
+    if (!box) return;
+    if (box.classList.contains('cons')) { box.classList.remove('manca'); var n = box.nextElementSibling; if (n && n.classList.contains('err-c')) n.remove(); }
+    else { var d = box.querySelector('.err-c'); if (d) d.remove(); }
+  }
+  f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); togliErr(e.target); $('#o-err').classList.add('nascosto'); } });
+  Array.prototype.forEach.call(f.querySelectorAll('.cons input'), function (c) { c.addEventListener('change', function () { if (this.checked) { togliErr(this); $('#o-err').classList.add('nascosto'); } }); });
+  /* il tasto Invio della tastiera passa al campo dopo, non invia l’ordine a metà */
+  f.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input.in')) return;
+    e.preventDefault();
+    var campi = Array.prototype.filter.call(f.querySelectorAll('input.in, textarea.in'), function (i) { return i.offsetParent !== null; });
+    var k = campi.indexOf(e.target);
+    if (k > -1 && campi[k + 1]) campi[k + 1].focus(); else e.target.blur();
+  });
 
   function riga(via, cap, citta, prov) {
     return via + ', ' + cap + ' ' + citta + (prov ? ' (' + prov.toUpperCase() + ')' : '');
@@ -875,9 +952,16 @@ body.ordina #ordine{padding-top:20px}
   }
 
   function valida(c) {
-    var primo = null, msg = '';
+    var sbagli = [];
     Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { i.setAttribute('aria-invalid', 'false'); });
-    function no(n, m) { var el = f.elements[n]; el.setAttribute('aria-invalid', 'true'); if (!primo) { primo = el; msg = m; } }
+    Array.prototype.forEach.call(f.querySelectorAll('.err-c'), function (d) { d.remove(); });
+    Array.prototype.forEach.call(f.querySelectorAll('.cons.manca'), function (d) { d.classList.remove('manca'); });
+    function avviso(m) { var d = document.createElement('div'); d.className = 'err-c'; d.textContent = m; return d; }
+    function no(n, m) {
+      var el = f.elements[n]; el.setAttribute('aria-invalid', 'true');
+      (el.closest('.campo') || el.parentNode).appendChild(avviso(m));
+      sbagli.push([el, m]);
+    }
     if (!val('nome')) no('nome', 'Scrivi il tuo nome e cognome.');
     if (!emailOk(val('email'))) no('email', 'Controlla l’email: ci serve per mandarti la conferma.');
     if (val('telefono').replace(/\D/g, '').length < 6) no('telefono', 'Scrivi un numero di telefono.');
@@ -904,14 +988,44 @@ body.ordina #ordine{padding-top:20px}
       if (!/^[A-Za-z]{2}$/.test(val('fatt_prov'))) no('fatt_prov', 'La provincia della sede legale è la sigla di due lettere.');
     }
     [['#o-cond', 'Per inviare l’ordine accetta le condizioni del servizio.'],
-     ['#o-vess', 'Per inviare l’ordine approva in modo specifico le clausole indicate (seconda casella).'],
+     ['#o-vess', 'Per inviare l’ordine approva in modo specifico le clausole indicate.'],
      ['#o-cons', 'Conferma di aver letto l’informativa privacy.']].forEach(function (x) {
-      if (!primo && !$(x[0]).checked) { msg = x[1]; primo = $(x[0]); }
+      var el = $(x[0]); if (el.checked) return;
+      var lab = el.closest('.cons'); lab.classList.add('manca'); lab.parentNode.insertBefore(avviso(x[1]), lab.nextSibling);
+      sbagli.push([el, x[1]]);
     });
-    if (primo) { mostraErr(msg); primo.focus({ preventScroll: true }); primo.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+    if (sbagli.length) {
+      /* si parte dal primo errore dall’alto */
+      sbagli.sort(function (a, b) { return a[0].compareDocumentPosition(b[0]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+      var primo = sbagli[0][0];
+      mostraErr(sbagli.length === 1 ? sbagli[0][1] : 'Mancano ' + sbagli.length + ' cose: le trovi segnate in rosso, a partire dall’alto.');
+      primo.focus({ preventScroll: true });
+      (primo.closest('.campo') || primo.closest('.cons') || primo).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
     $('#o-err').classList.add('nascosto');
     return true;
   }
+
+  /* conferma: resta anche se la pagina si ricarica, così il tasto per pagare non si perde */
+  function mostraConferma(o) {
+    $('#c-nr').textContent = o.numero || '';
+    $('#c-nr').classList.toggle('nascosto', !o.numero);
+    $('#c-riep').textContent = o.riep;
+    $('#c-paga').classList.toggle('nascosto', !o.href); $('#c-iva').classList.toggle('nascosto', !o.href);
+    if (o.href) $('#c-paga').href = o.href;
+    $('#c-dopo').textContent = o.dopo;
+    var px = $('#c-pagax'); px.textContent = o.pagax || ''; px.classList.toggle('nascosto', !o.pagax);
+    $('#c-prova').classList.toggle('nascosto', !DEMO);
+    f.classList.add('nascosto'); $('#conferma').classList.remove('nascosto');
+  }
+  $('#c-nuovo').addEventListener('click', function () {
+    try { sessionStorage.removeItem(FATTO); } catch (x) {}
+    $('#conferma').classList.add('nascosto'); f.classList.remove('nascosto');
+    Array.prototype.forEach.call(f.querySelectorAll('.cons input[name]'), function (c) { c.checked = false; });
+    extra = 0; aggiorna(); su(0);
+  });
+  try { var gia = JSON.parse(sessionStorage.getItem(FATTO) || 'null'); if (gia && gia.riep) mostraConferma(gia); } catch (x) {}
 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -928,27 +1042,29 @@ body.ordina #ordine{padding-top:20px}
       letto_privacy: $('#o-cons').checked, consenso_marketing: $('#o-mkt').checked, sito_web: val('sito_web')
     };
     var btn = $('#o-invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
+    /* se il sistema degli ordini non risponde entro 30 secondi il tasto torna attivo */
+    var scaduto = false, ctl = window.AbortController ? new AbortController() : null;
+    var orologio = setTimeout(function () { scaduto = true; if (ctl) ctl.abort(); }, 30000);
     var invio = DEMO
       ? new Promise(function (res) { setTimeout(function () { res({ ok: true, numero: 'HC-' + new Date().getFullYear() + '-PROVA' }); }, 700); })
-      : fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati) })
+      : fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati), signal: ctl ? ctl.signal : undefined })
           .then(function (r) { return r.text(); })
           .then(function (t) { try { return JSON.parse(t); } catch (x) { return { ok: false, messaggio: 'Qualcosa non ha funzionato. Riprova tra poco.' }; } },
-                function () { return { ok: false, messaggio: 'Connessione non riuscita. Controlla la rete e riprova.' }; });
+                function () { return { ok: false, messaggio: scaduto ? 'Il sistema degli ordini non risponde. Prima di riprovare controlla la tua email: se è arrivata la conferma, l’ordine è già registrato. Quello che hai scritto resta qui.' : 'Connessione non riuscita. Controlla la rete e riprova: quello che hai scritto resta qui.' }; });
     invio.then(function (r) {
+      clearTimeout(orologio);
       if (r && r.ok) {
-        $('#c-nr').textContent = r.numero || '';
-        $('#c-nr').classList.toggle('nascosto', !r.numero);
-        $('#c-riep').textContent = (c.liv === 'wallet' ? 'Solo Wallet: ' : 'HUB-card ' + c.L.nome + (extra ? ', ' + extra + (extra > 1 ? ' tessere in più' : ' tessera in più') : '') + (c.fin === 'nero-oro' ? ', versione nera e oro' : ', versione blu e bianca') + ': ') + eur(c.tot) + ' IVA esclusa' + (c.L.canone ? ', poi ' + eur(c.L.canone) + '/mese IVA esclusa' : '') + '.';
-        var rif = r.numero ? '?client_reference_id=' + encodeURIComponent(r.numero) : '';
         var link = c.liv === 'wallet' ? PAGA.wallet : (PAGA[c.fin] || PAGA.classica);
-        $('#c-paga').classList.toggle('nascosto', !link); $('#c-iva').classList.toggle('nascosto', !link);
-        if (link) $('#c-paga').href = link + rif;
-        $('#c-dopo').textContent = !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.';
-        var px = $('#c-pagax');
-        if (c.extra) { px.textContent = 'Hai aggiunto ' + extra + (extra > 1 ? ' tessere in più' : ' tessera in più') + ': sulla pagina di pagamento trovi la riga «Tessera in più», aggiungila e porta la quantità a ' + extra + '.'; px.classList.remove('nascosto'); }
-        else { px.classList.add('nascosto'); }
-        $('#c-prova').classList.toggle('nascosto', !DEMO);
-        f.classList.add('nascosto'); $('#conferma').classList.remove('nascosto');
+        var fatto = {
+          numero: r.numero || '',
+          riep: (c.liv === 'wallet' ? 'Solo Wallet: ' : 'HUB-card ' + c.L.nome + (c.extra ? ', ' + c.extra + (c.extra > 1 ? ' tessere in più' : ' tessera in più') : '') + (c.fin === 'nero-oro' ? ', versione oro e nera' : ', versione blu e bianca') + ': ') + eur(c.tot) + ' IVA esclusa' + (c.L.canone ? ', poi ' + eur(c.L.canone) + '/mese IVA esclusa' : '') + '.',
+          href: link ? link + (r.numero ? '?client_reference_id=' + encodeURIComponent(r.numero) : '') : '',
+          dopo: !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.',
+          pagax: c.extra ? 'Prima di pagare: hai ordinato ' + c.extra + (c.extra > 1 ? ' tessere in più' : ' tessera in più') + '. Sulla pagina di pagamento trovi la riga «Tessera in più»: aggiungila e porta la quantità a ' + c.extra + '.' : ''
+        };
+        try { sessionStorage.setItem(FATTO, JSON.stringify(fatto)); sessionStorage.removeItem(BOZZA); } catch (x) {}
+        mostraConferma(fatto);
+        btn.disabled = false; btn.textContent = 'Invia l’ordine';
         $('#conferma').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#conferma').focus({ preventScroll: true });
       } else {
         mostraErr((r && r.messaggio) || 'Qualcosa non ha funzionato. Riprova tra poco.');

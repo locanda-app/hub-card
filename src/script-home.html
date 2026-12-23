@@ -74,7 +74,17 @@
   function aggiorna() {
     var c = calcola(), L = c.L;
     var std = c.liv === 'standard';
+    var crea = c.liv === 'personalizzata' || c.liv === 'pro';
     Array.prototype.forEach.call(document.querySelectorAll('.solo-std'), function (el) { el.classList.toggle('nascosto', !std); });
+    Array.prototype.forEach.call(f.querySelectorAll('.no-crea'), function (el) { el.classList.toggle('nascosto', crea); });
+    $('#vai-crea').classList.toggle('nascosto', !crea);
+    if (crea) {
+      $('#vc-t').textContent = c.liv === 'pro'
+        ? 'La Pro la prepari nel configuratore, con l’anteprima della tua tessera. 149 € di attivazione, poi 9,90 €/mese, IVA esclusa. Canone valido 12 mesi, rinnovabile tacitamente. Disdici con due mesi di preavviso.'
+        : 'La Personalizzata la prepari nel configuratore, con l’anteprima della tua tessera. 99 € IVA esclusa, nessun canone.';
+      $('#vc-a').textContent = c.liv === 'pro' ? 'Prepara la tua Pro' : 'Prepara la tua Personalizzata';
+      $('#vc-a').href = linkCrea(c.liv);
+    }
     $('#c-sede').classList.toggle('nascosto', std && $('#o-sede-uguale').checked);
     var n = 0;
     Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto') || !b.querySelector('h3')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
@@ -84,7 +94,7 @@
     var r = [];
     r.push([std ? 'HUB-card ' + L.nome + ' · ' + L.tessere + ' tessera' : 'Solo Wallet · senza tessera', eur(L.base)]);
     if (c.extra) r.push(['Tessere in più × ' + extra, eur(extra * EXTRA)]);
-    if (L.finitura) r.push([c.fin === 'nero-oro' ? 'Versione nera e oro' : 'Versione blu e bianca', c.fin === 'nero-oro' ? eur(NERO_ORO) : 'inclusa']);
+    if (L.finitura) r.push([c.fin === 'nero-oro' ? 'Versione oro e nera' : 'Versione blu e bianca', c.fin === 'nero-oro' ? eur(NERO_ORO) : 'inclusa']);
     r.push(std ? ['Spedizione in Italia', 'inclusa'] : ['Biglietto per il Wallet', 'per email']);
     $('#righe').innerHTML = r.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><b>' + esc(x[1]) + '</b></div>'; }).join('');
     $('#tot').textContent = eur(c.tot);
@@ -92,6 +102,28 @@
     if (L.canone) { can.innerHTML = 'Poi <b>' + eur(L.canone) + '/mese</b> IVA esclusa. Canone valido 12 mesi, rinnovabile tacitamente; disdetta con due mesi di preavviso.'; can.classList.remove('nascosto'); }
     else can.classList.add('nascosto');
   }
+
+  /* quello che scrivi resta in questa scheda del browser finché non la chiudi: se la pagina si ricarica non perdi nulla */
+  var BOZZA = 'hub-ordine-bozza', FATTO = 'hub-ordine-fatto';
+  function salva() {
+    try {
+      var o = { _liv: scelto('livello'), _fin: scelto('finitura'), _extra: extra, _sede: $('#o-sede-uguale').checked };
+      Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { if (i.name) o[i.name] = i.value; });
+      sessionStorage.setItem(BOZZA, JSON.stringify(o));
+    } catch (x) {}
+  }
+  function ripristina() {
+    try {
+      var o = JSON.parse(sessionStorage.getItem(BOZZA) || 'null'); if (!o) return;
+      Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { if (i.name && typeof o[i.name] === 'string') i.value = o[i.name]; });
+      var a = f.querySelector('input[name=livello][value="' + o._liv + '"]'); if (a) a.checked = true;
+      var b = f.querySelector('input[name=finitura][value="' + o._fin + '"]'); if (b) b.checked = true;
+      if (o._extra >= 0 && o._extra <= MAX_EXTRA) extra = o._extra | 0;
+      if (typeof o._sede === 'boolean') $('#o-sede-uguale').checked = o._sede;
+    } catch (x) {}
+  }
+  ripristina();
+  f.addEventListener('input', salva); f.addEventListener('change', salva);
 
   /* livello da ?livello= e dai tasti «Scegli» */
   function impostaLivello(l) { var i = f.querySelector('input[name=livello][value="' + l + '"]'); if (i) { i.checked = true; aggiorna(); } }
@@ -122,13 +154,27 @@
   /* la barra in basso sparisce quando si compila l’ordine */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { $('#barra').classList.toggle('via-b', v[0].isIntersecting); }).observe($('#ordine'));
   window.addEventListener('popstate', function () { var l = (new URLSearchParams(location.search).get('livello') || '').toLowerCase(); if (LISTINO[l]) { apri(l); su(0); } else { chiudi(); su(prima); } });
-  $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); } });
-  $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); } });
+  $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); salva(); } });
+  $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); salva(); } });
 
   function mostraErr(m) { var e = $('#o-err'); e.textContent = m; e.classList.remove('nascosto'); }
   function emailOk(e) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e); }
-  f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); $('#o-err').classList.add('nascosto'); } });
-  Array.prototype.forEach.call(f.querySelectorAll('.cons input'), function (c) { c.addEventListener('change', function () { if (this.checked) $('#o-err').classList.add('nascosto'); }); });
+  function togliErr(el) {
+    var box = el.closest('.campo') || el.closest('.cons');
+    if (!box) return;
+    if (box.classList.contains('cons')) { box.classList.remove('manca'); var n = box.nextElementSibling; if (n && n.classList.contains('err-c')) n.remove(); }
+    else { var d = box.querySelector('.err-c'); if (d) d.remove(); }
+  }
+  f.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); togliErr(e.target); $('#o-err').classList.add('nascosto'); } });
+  Array.prototype.forEach.call(f.querySelectorAll('.cons input'), function (c) { c.addEventListener('change', function () { if (this.checked) { togliErr(this); $('#o-err').classList.add('nascosto'); } }); });
+  /* il tasto Invio della tastiera passa al campo dopo, non invia l’ordine a metà */
+  f.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !e.target.matches || !e.target.matches('input.in')) return;
+    e.preventDefault();
+    var campi = Array.prototype.filter.call(f.querySelectorAll('input.in, textarea.in'), function (i) { return i.offsetParent !== null; });
+    var k = campi.indexOf(e.target);
+    if (k > -1 && campi[k + 1]) campi[k + 1].focus(); else e.target.blur();
+  });
 
   function riga(via, cap, citta, prov) {
     return via + ', ' + cap + ' ' + citta + (prov ? ' (' + prov.toUpperCase() + ')' : '');
@@ -139,9 +185,16 @@
   }
 
   function valida(c) {
-    var primo = null, msg = '';
+    var sbagli = [];
     Array.prototype.forEach.call(f.querySelectorAll('.in'), function (i) { i.setAttribute('aria-invalid', 'false'); });
-    function no(n, m) { var el = f.elements[n]; el.setAttribute('aria-invalid', 'true'); if (!primo) { primo = el; msg = m; } }
+    Array.prototype.forEach.call(f.querySelectorAll('.err-c'), function (d) { d.remove(); });
+    Array.prototype.forEach.call(f.querySelectorAll('.cons.manca'), function (d) { d.classList.remove('manca'); });
+    function avviso(m) { var d = document.createElement('div'); d.className = 'err-c'; d.textContent = m; return d; }
+    function no(n, m) {
+      var el = f.elements[n]; el.setAttribute('aria-invalid', 'true');
+      (el.closest('.campo') || el.parentNode).appendChild(avviso(m));
+      sbagli.push([el, m]);
+    }
     if (!val('nome')) no('nome', 'Scrivi il tuo nome e cognome.');
     if (!emailOk(val('email'))) no('email', 'Controlla l’email: ci serve per mandarti la conferma.');
     if (val('telefono').replace(/\D/g, '').length < 6) no('telefono', 'Scrivi un numero di telefono.');
@@ -168,14 +221,44 @@
       if (!/^[A-Za-z]{2}$/.test(val('fatt_prov'))) no('fatt_prov', 'La provincia della sede legale è la sigla di due lettere.');
     }
     [['#o-cond', 'Per inviare l’ordine accetta le condizioni del servizio.'],
-     ['#o-vess', 'Per inviare l’ordine approva in modo specifico le clausole indicate (seconda casella).'],
+     ['#o-vess', 'Per inviare l’ordine approva in modo specifico le clausole indicate.'],
      ['#o-cons', 'Conferma di aver letto l’informativa privacy.']].forEach(function (x) {
-      if (!primo && !$(x[0]).checked) { msg = x[1]; primo = $(x[0]); }
+      var el = $(x[0]); if (el.checked) return;
+      var lab = el.closest('.cons'); lab.classList.add('manca'); lab.parentNode.insertBefore(avviso(x[1]), lab.nextSibling);
+      sbagli.push([el, x[1]]);
     });
-    if (primo) { mostraErr(msg); primo.focus({ preventScroll: true }); primo.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false; }
+    if (sbagli.length) {
+      /* si parte dal primo errore dall’alto */
+      sbagli.sort(function (a, b) { return a[0].compareDocumentPosition(b[0]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; });
+      var primo = sbagli[0][0];
+      mostraErr(sbagli.length === 1 ? sbagli[0][1] : 'Mancano ' + sbagli.length + ' cose: le trovi segnate in rosso, a partire dall’alto.');
+      primo.focus({ preventScroll: true });
+      (primo.closest('.campo') || primo.closest('.cons') || primo).scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return false;
+    }
     $('#o-err').classList.add('nascosto');
     return true;
   }
+
+  /* conferma: resta anche se la pagina si ricarica, così il tasto per pagare non si perde */
+  function mostraConferma(o) {
+    $('#c-nr').textContent = o.numero || '';
+    $('#c-nr').classList.toggle('nascosto', !o.numero);
+    $('#c-riep').textContent = o.riep;
+    $('#c-paga').classList.toggle('nascosto', !o.href); $('#c-iva').classList.toggle('nascosto', !o.href);
+    if (o.href) $('#c-paga').href = o.href;
+    $('#c-dopo').textContent = o.dopo;
+    var px = $('#c-pagax'); px.textContent = o.pagax || ''; px.classList.toggle('nascosto', !o.pagax);
+    $('#c-prova').classList.toggle('nascosto', !DEMO);
+    f.classList.add('nascosto'); $('#conferma').classList.remove('nascosto');
+  }
+  $('#c-nuovo').addEventListener('click', function () {
+    try { sessionStorage.removeItem(FATTO); } catch (x) {}
+    $('#conferma').classList.add('nascosto'); f.classList.remove('nascosto');
+    Array.prototype.forEach.call(f.querySelectorAll('.cons input[name]'), function (c) { c.checked = false; });
+    extra = 0; aggiorna(); su(0);
+  });
+  try { var gia = JSON.parse(sessionStorage.getItem(FATTO) || 'null'); if (gia && gia.riep) mostraConferma(gia); } catch (x) {}
 
   f.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -192,27 +275,29 @@
       letto_privacy: $('#o-cons').checked, consenso_marketing: $('#o-mkt').checked, sito_web: val('sito_web')
     };
     var btn = $('#o-invia'); btn.disabled = true; btn.textContent = 'Invio in corso…';
+    /* se il sistema degli ordini non risponde entro 30 secondi il tasto torna attivo */
+    var scaduto = false, ctl = window.AbortController ? new AbortController() : null;
+    var orologio = setTimeout(function () { scaduto = true; if (ctl) ctl.abort(); }, 30000);
     var invio = DEMO
       ? new Promise(function (res) { setTimeout(function () { res({ ok: true, numero: 'HC-' + new Date().getFullYear() + '-PROVA' }); }, 700); })
-      : fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati) })
+      : fetch(API, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dati), signal: ctl ? ctl.signal : undefined })
           .then(function (r) { return r.text(); })
           .then(function (t) { try { return JSON.parse(t); } catch (x) { return { ok: false, messaggio: 'Qualcosa non ha funzionato. Riprova tra poco.' }; } },
-                function () { return { ok: false, messaggio: 'Connessione non riuscita. Controlla la rete e riprova.' }; });
+                function () { return { ok: false, messaggio: scaduto ? 'Il sistema degli ordini non risponde. Prima di riprovare controlla la tua email: se è arrivata la conferma, l’ordine è già registrato. Quello che hai scritto resta qui.' : 'Connessione non riuscita. Controlla la rete e riprova: quello che hai scritto resta qui.' }; });
     invio.then(function (r) {
+      clearTimeout(orologio);
       if (r && r.ok) {
-        $('#c-nr').textContent = r.numero || '';
-        $('#c-nr').classList.toggle('nascosto', !r.numero);
-        $('#c-riep').textContent = (c.liv === 'wallet' ? 'Solo Wallet: ' : 'HUB-card ' + c.L.nome + (extra ? ', ' + extra + (extra > 1 ? ' tessere in più' : ' tessera in più') : '') + (c.fin === 'nero-oro' ? ', versione nera e oro' : ', versione blu e bianca') + ': ') + eur(c.tot) + ' IVA esclusa' + (c.L.canone ? ', poi ' + eur(c.L.canone) + '/mese IVA esclusa' : '') + '.';
-        var rif = r.numero ? '?client_reference_id=' + encodeURIComponent(r.numero) : '';
         var link = c.liv === 'wallet' ? PAGA.wallet : (PAGA[c.fin] || PAGA.classica);
-        $('#c-paga').classList.toggle('nascosto', !link); $('#c-iva').classList.toggle('nascosto', !link);
-        if (link) $('#c-paga').href = link + rif;
-        $('#c-dopo').textContent = !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.';
-        var px = $('#c-pagax');
-        if (c.extra) { px.textContent = 'Hai aggiunto ' + extra + (extra > 1 ? ' tessere in più' : ' tessera in più') + ': sulla pagina di pagamento trovi la riga «Tessera in più», aggiungila e porta la quantità a ' + extra + '.'; px.classList.remove('nascosto'); }
-        else { px.classList.add('nascosto'); }
-        $('#c-prova').classList.toggle('nascosto', !DEMO);
-        f.classList.add('nascosto'); $('#conferma').classList.remove('nascosto');
+        var fatto = {
+          numero: r.numero || '',
+          riep: (c.liv === 'wallet' ? 'Solo Wallet: ' : 'HUB-card ' + c.L.nome + (c.extra ? ', ' + c.extra + (c.extra > 1 ? ' tessere in più' : ' tessera in più') : '') + (c.fin === 'nero-oro' ? ', versione oro e nera' : ', versione blu e bianca') + ': ') + eur(c.tot) + ' IVA esclusa' + (c.L.canone ? ', poi ' + eur(c.L.canone) + '/mese IVA esclusa' : '') + '.',
+          href: link ? link + (r.numero ? '?client_reference_id=' + encodeURIComponent(r.numero) : '') : '',
+          dopo: !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.',
+          pagax: c.extra ? 'Prima di pagare: hai ordinato ' + c.extra + (c.extra > 1 ? ' tessere in più' : ' tessera in più') + '. Sulla pagina di pagamento trovi la riga «Tessera in più»: aggiungila e porta la quantità a ' + c.extra + '.' : ''
+        };
+        try { sessionStorage.setItem(FATTO, JSON.stringify(fatto)); sessionStorage.removeItem(BOZZA); } catch (x) {}
+        mostraConferma(fatto);
+        btn.disabled = false; btn.textContent = 'Invia l’ordine';
         $('#conferma').scrollIntoView({ behavior: 'smooth', block: 'center' }); $('#conferma').focus({ preventScroll: true });
       } else {
         mostraErr((r && r.messaggio) || 'Qualcosa non ha funzionato. Riprova tra poco.');
