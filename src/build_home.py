@@ -78,9 +78,9 @@ css+='''/* 23/12 sera · modulo: errori sotto i campi, caselle più comode, avvi
 #ordine .vai-crea{margin-top:16px;padding:18px;border:1.5px solid var(--oro);border-radius:10px;background:var(--carta)}
 #ordine .vai-crea p{margin:0 0 14px;font-size:16px;line-height:1.5}
 #ordine .vai-crea .b{width:100%}
-#ordine .conferma .pagax{font-size:16px;font-weight:600;line-height:1.5;text-align:left;margin:18px 0;padding:14px 16px;border:2px solid var(--oro);border-radius:10px;background:var(--carta);color:var(--ink)}
 #ordine .vai-crea .b{justify-content:center;text-align:center;min-height:54px}
 #ordine .sl b{padding-right:24px}
+#ordine #ord-t:focus,#ordine #conferma:focus{outline:none}
 #ordine .conferma .pagaora{display:flex;justify-content:center;width:100%;min-height:58px;font-size:18px}
 #ordine .altro-ord{border:0;background:none;font:700 15px var(--sans);color:inherit;min-height:44px;cursor:pointer;text-decoration:underline}
 /* 23/12 sera · telefono: si capisce prima, si scorre meno */

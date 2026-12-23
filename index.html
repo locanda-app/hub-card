@@ -534,9 +534,9 @@ body.ordina #ordine{padding-top:20px}
 #ordine .vai-crea{margin-top:16px;padding:18px;border:1.5px solid var(--oro);border-radius:10px;background:var(--carta)}
 #ordine .vai-crea p{margin:0 0 14px;font-size:16px;line-height:1.5}
 #ordine .vai-crea .b{width:100%}
-#ordine .conferma .pagax{font-size:16px;font-weight:600;line-height:1.5;text-align:left;margin:18px 0;padding:14px 16px;border:2px solid var(--oro);border-radius:10px;background:var(--carta);color:var(--ink)}
 #ordine .vai-crea .b{justify-content:center;text-align:center;min-height:54px}
 #ordine .sl b{padding-right:24px}
+#ordine #ord-t:focus,#ordine #conferma:focus{outline:none}
 #ordine .conferma .pagaora{display:flex;justify-content:center;width:100%;min-height:58px;font-size:18px}
 #ordine .altro-ord{border:0;background:none;font:700 15px var(--sans);color:inherit;min-height:44px;cursor:pointer;text-decoration:underline}
 /* 23/12 sera · telefono: si capisce prima, si scorre meno */
@@ -729,7 +729,6 @@ body.ordina #ordine{padding-top:20px}
       <div class="nr" id="c-nr"></div>
       <p id="c-riep"></p>
       <p id="c-dopo"></p>
-      <p class="pagax nascosto" id="c-pagax"></p>
       <a class="b oro pagaora" id="c-paga" href="#" target="_blank" rel="noopener">Paga ora</a>
       <p class="inf" id="c-iva">Sulla pagina di pagamento l’importo è IVA inclusa.</p>
       <p><button type="button" class="altro-ord" id="c-nuovo">Fai un altro ordine</button></p>
@@ -786,6 +785,12 @@ body.ordina #ordine{padding-top:20px}
     classica: 'https://buy.stripe.com/5kQcN6dWmdr0feC2Vw1ck00',
     'nero-oro': 'https://buy.stripe.com/bJe7sM19A0EefeCgMm1ck01',
     extra: 'https://buy.stripe.com/cNi3cw5pQdr0feCanY1ck04'
+  };
+  /* Standard con tessere in più: un link per ogni quantità (da 1 a 10), con il totale IVA inclusa già giusto.
+     Se cambia il prezzo della Standard o della tessera in più, questi link vanno rifatti in Stripe. */
+  var PAGA_PIU = {
+    classica: ['fZu14o6tUcmW8Qe9jU1ck0F', 'fZuaEY19AgDcaYmeEe1ck0G', '28EcN66tU9aK1nM67I1ck0H', 'eVqdRa4lMaeO2rQdAa1ck0I', 'dRmcN68C2ev41nM7bM1ck0J', '9B68wQ19A1Iid6u1Rs1ck0K', '00w14odWmgDc6I68fQ1ck0L', '7sY00k7xY1Ii5E27bM1ck0M', '8x26oI05w2Mm6I63ZA1ck0N', 'fZu5kEg4u3Qq8Qebs21ck0O'],
+    'nero-oro': ['aFaaEYcSicmWc2q67I1ck0P', '00waEY5pQ2MmaYm7bM1ck0Q', '28E14o19A5Yy6I67bM1ck0R', '00w00kg4u2Mm6I6gMm1ck0S', '9B6aEY9G6aeOc2qeEe1ck0T', '28E7sM19A72CfeC3ZA1ck0U', '6oU3cw7xY3Qqd6u8fQ1ck0V', 'dRmaEYg4ufz84zY67I1ck0W', '5kQ3cw4lM5Yy4zY67I1ck0X', '28EbJ2g4ugDcgiGcw61ck0Y']
   };
 
   /* partita IVA: stessa regola dello script (Card.gs, controllaPiva) */
@@ -1015,7 +1020,6 @@ body.ordina #ordine{padding-top:20px}
     $('#c-paga').classList.toggle('nascosto', !o.href); $('#c-iva').classList.toggle('nascosto', !o.href);
     if (o.href) $('#c-paga').href = o.href;
     $('#c-dopo').textContent = o.dopo;
-    var px = $('#c-pagax'); px.textContent = o.pagax || ''; px.classList.toggle('nascosto', !o.pagax);
     $('#c-prova').classList.toggle('nascosto', !DEMO);
     f.classList.add('nascosto'); $('#conferma').classList.remove('nascosto');
   }
@@ -1054,13 +1058,12 @@ body.ordina #ordine{padding-top:20px}
     invio.then(function (r) {
       clearTimeout(orologio);
       if (r && r.ok) {
-        var link = c.liv === 'wallet' ? PAGA.wallet : (PAGA[c.fin] || PAGA.classica);
+        var link = c.liv === 'wallet' ? PAGA.wallet : c.extra ? 'https://buy.stripe.com/' + (PAGA_PIU[c.fin] || PAGA_PIU.classica)[c.extra - 1] : (PAGA[c.fin] || PAGA.classica);
         var fatto = {
           numero: r.numero || '',
           riep: (c.liv === 'wallet' ? 'Solo Wallet: ' : 'HUB-card ' + c.L.nome + (c.extra ? ', ' + c.extra + (c.extra > 1 ? ' tessere in più' : ' tessera in più') : '') + (c.fin === 'nero-oro' ? ', versione oro e nera' : ', versione blu e bianca') + ': ') + eur(c.tot) + ' IVA esclusa' + (c.L.canone ? ', poi ' + eur(c.L.canone) + '/mese IVA esclusa' : '') + '.',
           href: link ? link + (r.numero ? '?client_reference_id=' + encodeURIComponent(r.numero) : '') : '',
-          dopo: !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.',
-          pagax: c.extra ? 'Prima di pagare: hai ordinato ' + c.extra + (c.extra > 1 ? ' tessere in più' : ' tessera in più') + '. Sulla pagina di pagamento trovi la riga «Tessera in più»: aggiungila e porta la quantità a ' + c.extra + '.' : ''
+          dopo: !link ? 'Il riepilogo è già nella tua email. Ti mandiamo il link per pagare online entro due giorni lavorativi.' : c.liv === 'wallet' ? 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Nella tua email trovi il riepilogo e il link per compilare la tua pagina: quando è pronta ti mandiamo il biglietto, entro due giorni lavorativi dal pagamento.' : 'Ora paghi online: carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento. Il riepilogo è già nella tua email.'
         };
         try { sessionStorage.setItem(FATTO, JSON.stringify(fatto)); sessionStorage.removeItem(BOZZA); } catch (x) {}
         mostraConferma(fatto);
