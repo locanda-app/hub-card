@@ -77,7 +77,7 @@
     Array.prototype.forEach.call(document.querySelectorAll('.solo-std'), function (el) { el.classList.toggle('nascosto', !std); });
     $('#c-sede').classList.toggle('nascosto', std && $('#o-sede-uguale').checked);
     var n = 0;
-    Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
+    Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto') || !b.querySelector('h3')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
     $('#o-paga').textContent = 'Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. ' + (std ? 'Spediamo entro 5 giorni lavorativi dal pagamento.' : 'Ti mandiamo il biglietto per email entro due giorni lavorativi dal pagamento, se hai già compilato la tua pagina.');
     $('#ex-n').textContent = extra;
     $('#ex-meno').disabled = extra <= 0; $('#ex-piu').disabled = extra >= MAX_EXTRA;
@@ -98,25 +98,30 @@
   var qLiv = (new URLSearchParams(location.search).get('livello') || '').toLowerCase();
   if (qLiv === 'seguita') qLiv = 'pro';   /* nome vecchio del terzo livello */
   if (qLiv === 'personalizzata' || qLiv === 'pro') { location.replace(linkCrea(qLiv)); return; }
-  function apri(l) { impostaLivello(l); $('#ordine').classList.remove('nascosto'); }
+  /* mentre si ordina si vede solo il modulo: niente menu fisso e niente animazioni */
+  var prima = 0;
+  function apri(l) { impostaLivello(l); if (!document.body.classList.contains('ordina')) prima = window.scrollY; $('#ordine').classList.remove('nascosto'); document.body.classList.add('ordina'); }
+  function chiudi() { $('#ordine').classList.add('nascosto'); document.body.classList.remove('ordina'); }
+  function su(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
   if (LISTINO[qLiv]) apri(qLiv);
   else if (location.hash === '#ordine') apri('standard');
-  if (!$('#ordine').classList.contains('nascosto')) requestAnimationFrame(function () { $('#ordine').scrollIntoView({ block: 'start' }); });
+  if (!$('#ordine').classList.contains('nascosto')) requestAnimationFrame(function () { su(0); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-crea]'), function (a) { a.href = linkCrea(a.getAttribute('data-crea')); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-livello]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault(); apri(a.getAttribute('data-livello'));
-      try { history.replaceState(null, '', '?livello=' + a.getAttribute('data-livello') + '#ordine'); } catch (x) {}
-      $('#ordine').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      try { history.pushState(null, '', '?livello=' + a.getAttribute('data-livello') + '#ordine'); } catch (x) {}
+      su(0);
       $('#ord-t').focus({ preventScroll: true });
     });
   });
 
   f.addEventListener('change', function (e) { if (e.target.name === 'livello' || e.target.name === 'finitura') aggiorna(); });
   $('#o-sede-uguale').addEventListener('change', function () { $('#c-sede').classList.toggle('nascosto', this.checked); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-chiudi-ordine]'), function (b) { b.addEventListener('click', function () { $('#ordine').classList.add('nascosto'); document.getElementById('ordina').scrollIntoView({ block: 'start' }); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chiudi-ordine]'), function (b) { b.addEventListener('click', function () { chiudi(); try { history.replaceState(null, '', '/'); } catch (x) {} su(prima); }); });
   /* la barra in basso sparisce quando si compila l’ordine */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { $('#barra').classList.toggle('via-b', v[0].isIntersecting); }).observe($('#ordine'));
+  window.addEventListener('popstate', function () { var l = (new URLSearchParams(location.search).get('livello') || '').toLowerCase(); if (LISTINO[l]) { apri(l); su(0); } else { chiudi(); su(prima); } });
   $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); } });
   $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); } });
 

@@ -239,7 +239,7 @@ h1,h2,h3{font-weight:600;font-variation-settings:'SOFT' 60,'WONK' 0;letter-spaci
 .palco .avviso small{display:block;font-weight:500;color:var(--tortora)}
 @keyframes avviso{0%,69%{opacity:0;transform:translateY(-16px)}73%,91%{opacity:1;transform:none}95%,100%{opacity:0}}
 .pro .sch .riga.nuova{animation:nuova 6s infinite both}
-@keyframes nuova{0%,18%{opacity:0;max-height:0;padding:0;transform:translateY(-8px)}30%,88%{opacity:1;max-height:70px;padding:10px 0;transform:none}100%{opacity:0;max-height:70px;padding:10px 0}}
+@keyframes nuova{0%,18%{opacity:0;transform:translateY(-8px)}30%,88%{opacity:1;transform:none}100%{opacity:0}}
 .pro .sch .riga.nuova em{color:var(--oro);font-weight:700}
 .pro .sch .msg.noi{animation:risp 6s infinite both}
 @keyframes risp{0%,35%{opacity:0;transform:translateY(8px)}45%,92%{opacity:1;transform:none}100%{opacity:0}}
@@ -426,6 +426,15 @@ footer .legali a{color:#fff;text-underline-offset:3px}
 #ordine .intro{margin-top:12px;color:var(--mut)}
 #ordine .chiudi-ord{margin-top:18px;border:0;background:none;font:700 15px var(--sans);color:var(--ink);min-height:44px;cursor:pointer;text-decoration:underline}
 .barra.via-b{display:none}
+body.ordina>*:not(#ordine):not(.e-top):not(footer){display:none!important}
+body.ordina .e-top{position:static}
+body.ordina .e-top nav,body.ordina .e-top .w>a:not(.lg){display:none!important}
+body.ordina #ordine{padding-top:20px}
+#ordine .indietro{border:0;background:none;padding:0;margin:0 0 10px;min-height:44px;font:700 15px var(--sans);color:var(--ink);cursor:pointer}
+#ordine .largo{grid-column:1/-1}
+#ordine .altri summary{cursor:pointer;font-weight:700;font-size:15px;min-height:28px}
+#ordine .altri summary small{font-weight:500;color:var(--mut)}
+@media(min-width:960px){body.ordina #ordine .riep{top:24px}}
 #ordine .blocco h3,#ordine .riep h3{font-family:var(--sans);line-height:1.4}
 #ordine .b{font-family:var(--sans)}
 #ordine:has(#conferma:not(.nascosto)) .chiudi-ord,#ordine:has(#conferma:not(.nascosto)) .intro{display:none}
@@ -511,6 +520,10 @@ footer .legali a{color:#fff;text-underline-offset:3px}
 #ordine .conferma .prova{color:var(--ink);text-align:left;margin:16px auto 0;max-width:46ch}
 #ordine .conferma .pagaora{display:inline-flex;margin:8px auto 10px;text-decoration:none}
 #ordine .conferma .pagax{font-size:15px}
+#ordine .cons input{width:24px;height:24px}
+#ordine .campo label{font-size:14px}
+@media(max-width:559px){#ordine .blocco{padding:18px 16px}#ordine .g3{grid-template-columns:1fr 1fr}#ordine .g3 .campo:first-child{grid-column:1/-1}}
+@media(min-width:560px){#ordine .g3{grid-template-columns:1fr 110px 110px}}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Product", "name": "HUB-card", "description": "Biglietto da visita NFC: avvicini la tessera al telefono e si apre la tua pagina con contatti, listino e «Salva in rubrica». Senza app. Da 49 € IVA esclusa.", "image": "https://hub-card.it/assets/og-hub-card.jpg", "brand": {"@type": "Brand", "name": "HUB by Fan Fidelity"}, "category": "Biglietto da visita NFC", "offers": [{"@type": "Offer", "name": "Solo Wallet", "price": "19.90", "priceCurrency": "EUR", "url": "https://hub-card.it/?livello=wallet#ordine", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "19.90", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "HUB-card Standard", "price": "49.00", "priceCurrency": "EUR", "url": "https://hub-card.it/?livello=standard#ordine", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "49.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "HUB-card Personalizzata", "price": "99.00", "priceCurrency": "EUR", "url": "https://hubff.cloud/crea/?livello=personalizzata", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "99.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "HUB-card Pro", "price": "149.00", "priceCurrency": "EUR", "url": "https://hubff.cloud/crea/?livello=pro", "availability": "https://schema.org/InStock", "eligibleCustomerType": "https://schema.org/Business", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "149.00", "priceCurrency": "EUR", "valueAddedTaxIncluded": false}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Serve un’app?", "acceptedAnswer": {"@type": "Answer", "text": "No. Avvicini la tessera al telefono sbloccato e la tua pagina si apre nel browser. Non installa nulla nemmeno chi riceve il biglietto."}}, {"@type": "Question", "name": "Funziona con iPhone?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, con iPhone e con i telefoni Android dotati di NFC. Chi ha un telefono senza NFC apre la tua pagina dal link."}}, {"@type": "Question", "name": "Posso cambiare i dati?", "acceptedAnswer": {"@type": "Answer", "text": "Sì, e la tessera resta la stessa. Aggiorni da solo i tuoi dati quando vuoi. Con la Pro, in più, facciamo noi quattro modifiche al mese, entro due giorni lavorativi."}}, {"@type": "Question", "name": "Come funziona il biglietto nel Wallet?", "acceptedAnswer": {"@type": "Answer", "text": "Ti prepariamo il biglietto per il Wallet di Apple e di Google. Lo apri dal telefono, chi ti incontra inquadra il codice e arriva sulla tua pagina. È compreso in ogni HUB-card. Se non vuoi la tessera, c’è Solo Wallet a 19,90 €, IVA esclusa."}}, {"@type": "Question", "name": "Come pago?", "acceptedAnswer": {"@type": "Answer", "text": "Online, in anticipo, con carta, Apple Pay, Satispay o Klarna. La fattura elettronica arriva dopo il pagamento."}}, {"@type": "Question", "name": "Posso ordinarla come privato?", "acceptedAnswer": {"@type": "Answer", "text": "No. Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA."}}]}</script>
@@ -576,6 +589,7 @@ footer .legali a{color:#fff;text-underline-offset:3px}
 <section class="fine" id="ordina"><div class="w"><div><h2>Ordina la tua HUB-card</h2><p>La Standard e il Solo Wallet li ordini e li paghi qui. Personalizzata e Pro le prepari nel configuratore, con l’anteprima della tua tessera.</p></div><div class="az"><a class="btn notte" href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Prepara la tua Pro</a><a class="btn filo" href="?livello=standard#ordine" data-livello="standard">Ordina la Standard · 49 €</a><a class="btn filo" href="?livello=wallet#ordine" data-livello="wallet">Ordina Solo Wallet · 19,90 €</a></div></div></section>
 <section id="ordine" class="nascosto" aria-labelledby="ord-t">
   <div class="w">
+    <button type="button" class="indietro" data-chiudi-ordine>← Torna alla pagina</button>
     <h2 class="tit" id="ord-t" tabindex="-1">Il tuo ordine</h2>
     <p class="intro">Personalizzata e Pro si preparano nel <a href="https://hubff.cloud/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
     <div id="ord-box">
@@ -609,20 +623,19 @@ footer .legali a{color:#fff;text-underline-offset:3px}
         <div class="blocco solo-std">
           <h3><span class="nr">3</span> · Spedizione</h3>
           <div class="hint" style="margin:0">Spedizione in Italia inclusa nel prezzo.</div>
-          <div class="campo"><label for="o-via">Via e numero civico</label><input class="in" id="o-via" name="sped_via" autocomplete="shipping street-address" maxlength="120" required></div>
+          <div class="campo"><label for="o-via">Via e numero civico</label><input class="in" id="o-via" name="sped_via" autocomplete="shipping address-line1" enterkeyhint="next" maxlength="120" required></div>
           <div class="g3">
-            <div class="campo"><label for="o-cap">CAP</label><input class="in" id="o-cap" name="sped_cap" inputmode="numeric" autocomplete="shipping postal-code" maxlength="5" required aria-describedby="h-cap"></div>
             <div class="campo"><label for="o-citta">Città</label><input class="in" id="o-citta" name="citta" autocomplete="shipping address-level2" maxlength="80" required></div>
-            <div class="campo"><label for="o-prov">Provincia</label><input class="in" id="o-prov" name="sped_prov" maxlength="2" autocapitalize="characters" required style="text-transform:uppercase" aria-describedby="h-prov"></div>
+            <div class="campo"><label for="o-cap">CAP</label><input class="in" id="o-cap" name="sped_cap" inputmode="numeric" autocomplete="shipping postal-code" maxlength="5" required aria-describedby="h-cap"></div>
+            <div class="campo"><label for="o-prov">Provincia</label><input class="in" id="o-prov" name="sped_prov" maxlength="2" autocomplete="shipping address-level1" autocorrect="off" spellcheck="false" autocapitalize="characters" required style="text-transform:uppercase" aria-describedby="h-prov"></div>
           </div>
           <div class="hint" id="h-cap">CAP di cinque cifre. <span id="h-prov">La provincia è la sigla di due lettere, per esempio FC.</span></div>
         </div>
 
         <div class="blocco">
           <h3><span class="nr">4</span> · I tuoi dati</h3>
-          <div class="g2">
-            <div class="campo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" maxlength="80" required></div>
-            <div class="campo"><label for="o-az">Azienda o attività <small>(facoltativa)</small></label><input class="in" id="o-az" name="azienda" autocomplete="organization" maxlength="80"></div>
+          <div class="g2 g-nome">
+            <div class="campo largo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" maxlength="80" required></div>
             <div class="campo"><label for="o-email">Email</label><input class="in" id="o-email" name="email" type="email" autocomplete="email" maxlength="100" required></div>
             <div class="campo"><label for="o-tel">Telefono</label><input class="in" id="o-tel" name="telefono" type="tel" autocomplete="tel" maxlength="30" required></div>
           </div>
@@ -632,30 +645,30 @@ footer .legali a{color:#fff;text-underline-offset:3px}
           <h3><span class="nr">5</span> · Dati per la fattura</h3>
           <div class="hint" style="margin:0 0 4px">Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA.</div>
           <div class="campo"><label for="o-rag">Ragione sociale</label><input class="in" id="o-rag" name="fatt_ragione" autocomplete="organization" maxlength="100" required></div>
-          <div class="g2">
+          <div>
             <div class="campo"><label for="o-piva">Partita IVA</label><input class="in" id="o-piva" name="fatt_piva" autocomplete="off" autocapitalize="characters" maxlength="20" required aria-describedby="h-piva" style="text-transform:uppercase"><div class="hint" id="h-piva">11 cifre. Impresa di un altro paese UE: codice del paese e numero, per esempio DE123456789.</div></div>
-            <div class="campo"><label for="o-cf">Codice fiscale <small>(se diverso)</small></label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" style="text-transform:uppercase"></div>
           </div>
           <label class="cons solo-std" style="margin-top:14px"><input type="checkbox" id="o-sede-uguale" checked><span>La sede legale è la stessa dell’indirizzo di spedizione.</span></label>
           <div class="nascosto" id="c-sede">
-            <div class="campo"><label for="o-fvia">Sede legale: via e numero civico</label><input class="in" id="o-fvia" name="fatt_via" autocomplete="billing street-address" maxlength="120"></div>
+            <div class="campo"><label for="o-fvia">Sede legale: via e numero civico</label><input class="in" id="o-fvia" name="fatt_via" autocomplete="billing address-line1" enterkeyhint="next" maxlength="120"></div>
             <div class="g3">
-              <div class="campo"><label for="o-fcap">CAP</label><input class="in" id="o-fcap" name="fatt_cap" inputmode="numeric" autocomplete="billing postal-code" maxlength="5"></div>
               <div class="campo"><label for="o-fcitta">Città</label><input class="in" id="o-fcitta" name="fatt_citta" autocomplete="billing address-level2" maxlength="80"></div>
-              <div class="campo"><label for="o-fprov">Provincia</label><input class="in" id="o-fprov" name="fatt_prov" maxlength="2" autocapitalize="characters" style="text-transform:uppercase"></div>
+              <div class="campo"><label for="o-fcap">CAP</label><input class="in" id="o-fcap" name="fatt_cap" inputmode="numeric" autocomplete="billing postal-code" maxlength="5"></div>
+              <div class="campo"><label for="o-fprov">Provincia</label><input class="in" id="o-fprov" name="fatt_prov" maxlength="2" autocomplete="billing address-level1" autocorrect="off" spellcheck="false" autocapitalize="characters" style="text-transform:uppercase"></div>
             </div>
           </div>
           <div class="g2" style="margin-top:4px">
             <div class="campo"><label for="o-sdi">Codice destinatario SDI</label><input class="in" id="o-sdi" name="fatt_sdi" autocomplete="off" autocapitalize="characters" maxlength="7" style="text-transform:uppercase" aria-describedby="h-sdi"></div>
-            <div class="campo"><label for="o-pec">oppure PEC</label><input class="in" id="o-pec" name="fatt_pec" type="email" autocomplete="off" maxlength="120" aria-describedby="h-sdi"></div>
+            <div class="campo"><label for="o-pec">oppure PEC</label><input class="in" id="o-pec" name="fatt_pec" type="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-describedby="h-sdi"></div>
           </div>
           <div class="hint" id="h-sdi">Per la fattura elettronica basta uno dei due. Il codice SDI ha 7 caratteri, lettere e cifre.</div>
         </div>
 
-        <div class="blocco">
-          <h3><span class="nr">6</span> · Note <small style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)">(facoltative)</small></h3>
-          <div class="campo" style="margin-top:8px"><label for="o-note" class="nascosto">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" aria-label="Note" placeholder="Tempi di consegna, richieste particolari o altro che vuoi dirci"></textarea></div>
-        </div>
+        <details class="blocco altri">
+          <summary>Codice fiscale diverso o note <small>(facoltativi)</small></summary>
+          <div class="campo"><label for="o-cf">Codice fiscale, se diverso dalla partita IVA</label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase"></div>
+          <div class="campo"><label for="o-note">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" placeholder="Tempi di consegna o altro che vuoi dirci"></textarea></div>
+        </details>
       </div>
 
       <aside class="riep" aria-labelledby="riep-t">
@@ -678,7 +691,6 @@ footer .legali a{color:#fff;text-underline-offset:3px}
         <p class="paga" id="o-paga">Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento.</p>
       </aside>
     </form>
-    <button type="button" class="chiudi-ord" data-chiudi-ordine>✕ Chiudi</button>
     </div>
 
     <div class="conferma nascosto" id="conferma" tabindex="-1">
@@ -801,7 +813,7 @@ footer .legali a{color:#fff;text-underline-offset:3px}
     Array.prototype.forEach.call(document.querySelectorAll('.solo-std'), function (el) { el.classList.toggle('nascosto', !std); });
     $('#c-sede').classList.toggle('nascosto', std && $('#o-sede-uguale').checked);
     var n = 0;
-    Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
+    Array.prototype.forEach.call(f.querySelectorAll('.blocco'), function (b) { if (b.classList.contains('nascosto') || !b.querySelector('h3')) return; n++; var s = b.querySelector('.nr'); if (s) s.textContent = n; });
     $('#o-paga').textContent = 'Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. ' + (std ? 'Spediamo entro 5 giorni lavorativi dal pagamento.' : 'Ti mandiamo il biglietto per email entro due giorni lavorativi dal pagamento, se hai già compilato la tua pagina.');
     $('#ex-n').textContent = extra;
     $('#ex-meno').disabled = extra <= 0; $('#ex-piu').disabled = extra >= MAX_EXTRA;
@@ -822,25 +834,30 @@ footer .legali a{color:#fff;text-underline-offset:3px}
   var qLiv = (new URLSearchParams(location.search).get('livello') || '').toLowerCase();
   if (qLiv === 'seguita') qLiv = 'pro';   /* nome vecchio del terzo livello */
   if (qLiv === 'personalizzata' || qLiv === 'pro') { location.replace(linkCrea(qLiv)); return; }
-  function apri(l) { impostaLivello(l); $('#ordine').classList.remove('nascosto'); }
+  /* mentre si ordina si vede solo il modulo: niente menu fisso e niente animazioni */
+  var prima = 0;
+  function apri(l) { impostaLivello(l); if (!document.body.classList.contains('ordina')) prima = window.scrollY; $('#ordine').classList.remove('nascosto'); document.body.classList.add('ordina'); }
+  function chiudi() { $('#ordine').classList.add('nascosto'); document.body.classList.remove('ordina'); }
+  function su(y) { window.scrollTo({ top: y, behavior: 'instant' }); }
   if (LISTINO[qLiv]) apri(qLiv);
   else if (location.hash === '#ordine') apri('standard');
-  if (!$('#ordine').classList.contains('nascosto')) requestAnimationFrame(function () { $('#ordine').scrollIntoView({ block: 'start' }); });
+  if (!$('#ordine').classList.contains('nascosto')) requestAnimationFrame(function () { su(0); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-crea]'), function (a) { a.href = linkCrea(a.getAttribute('data-crea')); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-livello]'), function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault(); apri(a.getAttribute('data-livello'));
-      try { history.replaceState(null, '', '?livello=' + a.getAttribute('data-livello') + '#ordine'); } catch (x) {}
-      $('#ordine').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      try { history.pushState(null, '', '?livello=' + a.getAttribute('data-livello') + '#ordine'); } catch (x) {}
+      su(0);
       $('#ord-t').focus({ preventScroll: true });
     });
   });
 
   f.addEventListener('change', function (e) { if (e.target.name === 'livello' || e.target.name === 'finitura') aggiorna(); });
   $('#o-sede-uguale').addEventListener('change', function () { $('#c-sede').classList.toggle('nascosto', this.checked); });
-  Array.prototype.forEach.call(document.querySelectorAll('[data-chiudi-ordine]'), function (b) { b.addEventListener('click', function () { $('#ordine').classList.add('nascosto'); document.getElementById('ordina').scrollIntoView({ block: 'start' }); }); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-chiudi-ordine]'), function (b) { b.addEventListener('click', function () { chiudi(); try { history.replaceState(null, '', '/'); } catch (x) {} su(prima); }); });
   /* la barra in basso sparisce quando si compila l’ordine */
   if ('IntersectionObserver' in window) new IntersectionObserver(function (v) { $('#barra').classList.toggle('via-b', v[0].isIntersecting); }).observe($('#ordine'));
+  window.addEventListener('popstate', function () { var l = (new URLSearchParams(location.search).get('livello') || '').toLowerCase(); if (LISTINO[l]) { apri(l); su(0); } else { chiudi(); su(prima); } });
   $('#ex-meno').addEventListener('click', function () { if (extra > 0) { extra--; aggiorna(); } });
   $('#ex-piu').addEventListener('click', function () { if (extra < MAX_EXTRA) { extra++; aggiorna(); } });
 

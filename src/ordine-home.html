@@ -1,5 +1,6 @@
 <section id="ordine" class="nascosto" aria-labelledby="ord-t">
   <div class="w">
+    <button type="button" class="indietro" data-chiudi-ordine>← Torna alla pagina</button>
     <h2 class="tit" id="ord-t" tabindex="-1">Il tuo ordine</h2>
     <p class="intro">Personalizzata e Pro si preparano nel <a href="https://hubff.cloud/crea/" data-crea="personalizzata" style="color:inherit;font-weight:700">configuratore</a>, con l’anteprima della tua tessera.</p>
     <div id="ord-box">
@@ -33,20 +34,19 @@
         <div class="blocco solo-std">
           <h3><span class="nr">3</span> · Spedizione</h3>
           <div class="hint" style="margin:0">Spedizione in Italia inclusa nel prezzo.</div>
-          <div class="campo"><label for="o-via">Via e numero civico</label><input class="in" id="o-via" name="sped_via" autocomplete="shipping street-address" maxlength="120" required></div>
+          <div class="campo"><label for="o-via">Via e numero civico</label><input class="in" id="o-via" name="sped_via" autocomplete="shipping address-line1" enterkeyhint="next" maxlength="120" required></div>
           <div class="g3">
-            <div class="campo"><label for="o-cap">CAP</label><input class="in" id="o-cap" name="sped_cap" inputmode="numeric" autocomplete="shipping postal-code" maxlength="5" required aria-describedby="h-cap"></div>
             <div class="campo"><label for="o-citta">Città</label><input class="in" id="o-citta" name="citta" autocomplete="shipping address-level2" maxlength="80" required></div>
-            <div class="campo"><label for="o-prov">Provincia</label><input class="in" id="o-prov" name="sped_prov" maxlength="2" autocapitalize="characters" required style="text-transform:uppercase" aria-describedby="h-prov"></div>
+            <div class="campo"><label for="o-cap">CAP</label><input class="in" id="o-cap" name="sped_cap" inputmode="numeric" autocomplete="shipping postal-code" maxlength="5" required aria-describedby="h-cap"></div>
+            <div class="campo"><label for="o-prov">Provincia</label><input class="in" id="o-prov" name="sped_prov" maxlength="2" autocomplete="shipping address-level1" autocorrect="off" spellcheck="false" autocapitalize="characters" required style="text-transform:uppercase" aria-describedby="h-prov"></div>
           </div>
           <div class="hint" id="h-cap">CAP di cinque cifre. <span id="h-prov">La provincia è la sigla di due lettere, per esempio FC.</span></div>
         </div>
 
         <div class="blocco">
           <h3><span class="nr">4</span> · I tuoi dati</h3>
-          <div class="g2">
-            <div class="campo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" maxlength="80" required></div>
-            <div class="campo"><label for="o-az">Azienda o attività <small>(facoltativa)</small></label><input class="in" id="o-az" name="azienda" autocomplete="organization" maxlength="80"></div>
+          <div class="g2 g-nome">
+            <div class="campo largo"><label for="o-nome">Nome e cognome</label><input class="in" id="o-nome" name="nome" autocomplete="name" autocapitalize="words" spellcheck="false" enterkeyhint="next" maxlength="80" required></div>
             <div class="campo"><label for="o-email">Email</label><input class="in" id="o-email" name="email" type="email" autocomplete="email" maxlength="100" required></div>
             <div class="campo"><label for="o-tel">Telefono</label><input class="in" id="o-tel" name="telefono" type="tel" autocomplete="tel" maxlength="30" required></div>
           </div>
@@ -56,30 +56,30 @@
           <h3><span class="nr">5</span> · Dati per la fattura</h3>
           <div class="hint" style="margin:0 0 4px">Online il servizio HUB-card è riservato a professionisti e imprese con partita IVA.</div>
           <div class="campo"><label for="o-rag">Ragione sociale</label><input class="in" id="o-rag" name="fatt_ragione" autocomplete="organization" maxlength="100" required></div>
-          <div class="g2">
+          <div>
             <div class="campo"><label for="o-piva">Partita IVA</label><input class="in" id="o-piva" name="fatt_piva" autocomplete="off" autocapitalize="characters" maxlength="20" required aria-describedby="h-piva" style="text-transform:uppercase"><div class="hint" id="h-piva">11 cifre. Impresa di un altro paese UE: codice del paese e numero, per esempio DE123456789.</div></div>
-            <div class="campo"><label for="o-cf">Codice fiscale <small>(se diverso)</small></label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" style="text-transform:uppercase"></div>
           </div>
           <label class="cons solo-std" style="margin-top:14px"><input type="checkbox" id="o-sede-uguale" checked><span>La sede legale è la stessa dell’indirizzo di spedizione.</span></label>
           <div class="nascosto" id="c-sede">
-            <div class="campo"><label for="o-fvia">Sede legale: via e numero civico</label><input class="in" id="o-fvia" name="fatt_via" autocomplete="billing street-address" maxlength="120"></div>
+            <div class="campo"><label for="o-fvia">Sede legale: via e numero civico</label><input class="in" id="o-fvia" name="fatt_via" autocomplete="billing address-line1" enterkeyhint="next" maxlength="120"></div>
             <div class="g3">
-              <div class="campo"><label for="o-fcap">CAP</label><input class="in" id="o-fcap" name="fatt_cap" inputmode="numeric" autocomplete="billing postal-code" maxlength="5"></div>
               <div class="campo"><label for="o-fcitta">Città</label><input class="in" id="o-fcitta" name="fatt_citta" autocomplete="billing address-level2" maxlength="80"></div>
-              <div class="campo"><label for="o-fprov">Provincia</label><input class="in" id="o-fprov" name="fatt_prov" maxlength="2" autocapitalize="characters" style="text-transform:uppercase"></div>
+              <div class="campo"><label for="o-fcap">CAP</label><input class="in" id="o-fcap" name="fatt_cap" inputmode="numeric" autocomplete="billing postal-code" maxlength="5"></div>
+              <div class="campo"><label for="o-fprov">Provincia</label><input class="in" id="o-fprov" name="fatt_prov" maxlength="2" autocomplete="billing address-level1" autocorrect="off" spellcheck="false" autocapitalize="characters" style="text-transform:uppercase"></div>
             </div>
           </div>
           <div class="g2" style="margin-top:4px">
             <div class="campo"><label for="o-sdi">Codice destinatario SDI</label><input class="in" id="o-sdi" name="fatt_sdi" autocomplete="off" autocapitalize="characters" maxlength="7" style="text-transform:uppercase" aria-describedby="h-sdi"></div>
-            <div class="campo"><label for="o-pec">oppure PEC</label><input class="in" id="o-pec" name="fatt_pec" type="email" autocomplete="off" maxlength="120" aria-describedby="h-sdi"></div>
+            <div class="campo"><label for="o-pec">oppure PEC</label><input class="in" id="o-pec" name="fatt_pec" type="email" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="120" aria-describedby="h-sdi"></div>
           </div>
           <div class="hint" id="h-sdi">Per la fattura elettronica basta uno dei due. Il codice SDI ha 7 caratteri, lettere e cifre.</div>
         </div>
 
-        <div class="blocco">
-          <h3><span class="nr">6</span> · Note <small style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--mut)">(facoltative)</small></h3>
-          <div class="campo" style="margin-top:8px"><label for="o-note" class="nascosto">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" aria-label="Note" placeholder="Tempi di consegna, richieste particolari o altro che vuoi dirci"></textarea></div>
-        </div>
+        <details class="blocco altri">
+          <summary>Codice fiscale diverso o note <small>(facoltativi)</small></summary>
+          <div class="campo"><label for="o-cf">Codice fiscale, se diverso dalla partita IVA</label><input class="in" id="o-cf" name="fatt_cf" maxlength="20" autocapitalize="characters" autocorrect="off" spellcheck="false" style="text-transform:uppercase"></div>
+          <div class="campo"><label for="o-note">Note</label><textarea class="in" id="o-note" name="note" rows="3" maxlength="1000" placeholder="Tempi di consegna o altro che vuoi dirci"></textarea></div>
+        </details>
       </div>
 
       <aside class="riep" aria-labelledby="riep-t">
@@ -102,7 +102,6 @@
         <p class="paga" id="o-paga">Pagamento anticipato: appena invii l’ordine trovi il pulsante per pagare online con carta, Apple Pay, Satispay o Klarna. Spediamo entro 5 giorni lavorativi dal pagamento.</p>
       </aside>
     </form>
-    <button type="button" class="chiudi-ord" data-chiudi-ordine>✕ Chiudi</button>
     </div>
 
     <div class="conferma nascosto" id="conferma" tabindex="-1">

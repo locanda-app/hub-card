@@ -46,8 +46,18 @@ def scopa(c):
         out+=f'{sel}{{{scopa(corpo_)}}}\n' if sel.startswith('@') else ','.join('#ordine '+x.strip() for x in sel.split(','))+f'{{{corpo_}}}\n'
         i=k
     return out
+ORD='''body.ordina>*:not(#ordine):not(.e-top):not(footer){display:none!important}
+body.ordina .e-top{position:static}
+body.ordina .e-top nav,body.ordina .e-top .w>a:not(.lg){display:none!important}
+body.ordina #ordine{padding-top:20px}
+#ordine .indietro{border:0;background:none;padding:0;margin:0 0 10px;min-height:44px;font:700 15px var(--sans);color:var(--ink);cursor:pointer}
+#ordine .largo{grid-column:1/-1}
+#ordine .altri summary{cursor:pointer;font-weight:700;font-size:15px;min-height:28px}
+#ordine .altri summary small{font-weight:500;color:var(--mut)}
+@media(min-width:960px){body.ordina #ordine .riep{top:24px}}
+'''
 var=re.search(r'^:root\{(.*)\}$',T,re.M).group(1)
-css='#ordine.nascosto{display:none}\n#ordine{'+var+';--font:var(--serif);--testo:var(--sans);scroll-margin-top:96px;padding:56px 0 72px}\n@media(max-width:760px){#ordine{padding:40px 0 56px}}\n#ordine h2{font-size:clamp(36px,6vw,56px)}\n#ordine .intro{margin-top:12px;color:var(--mut)}\n#ordine .chiudi-ord{margin-top:18px;border:0;background:none;font:700 15px var(--sans);color:var(--ink);min-height:44px;cursor:pointer;text-decoration:underline}\n.barra.via-b{display:none}\n#ordine .blocco h3,#ordine .riep h3{font-family:var(--sans);line-height:1.4}\n#ordine .b{font-family:var(--sans)}\n#ordine:has(#conferma:not(.nascosto)) .chiudi-ord,#ordine:has(#conferma:not(.nascosto)) .intro{display:none}\n.legali a,.dati a{color:inherit}\n'+scopa(base+'\n'+css)
+css='#ordine.nascosto{display:none}\n#ordine{'+var+';--font:var(--serif);--testo:var(--sans);scroll-margin-top:96px;padding:56px 0 72px}\n@media(max-width:760px){#ordine{padding:40px 0 56px}}\n#ordine h2{font-size:clamp(36px,6vw,56px)}\n#ordine .intro{margin-top:12px;color:var(--mut)}\n#ordine .chiudi-ord{margin-top:18px;border:0;background:none;font:700 15px var(--sans);color:var(--ink);min-height:44px;cursor:pointer;text-decoration:underline}\n.barra.via-b{display:none}\n'+ORD+'#ordine .blocco h3,#ordine .riep h3{font-family:var(--sans);line-height:1.4}\n#ordine .b{font-family:var(--sans)}\n#ordine:has(#conferma:not(.nascosto)) .chiudi-ord,#ordine:has(#conferma:not(.nascosto)) .intro{display:none}\n.legali a,.dati a{color:inherit}\n'+scopa(base+'\n'+css)+'#ordine .cons input{width:24px;height:24px}\n#ordine .campo label{font-size:14px}\n@media(max-width:559px){#ordine .blocco{padding:18px 16px}#ordine .g3{grid-template-columns:1fr 1fr}#ordine .g3 .campo:first-child{grid-column:1/-1}}\n@media(min-width:560px){#ordine .g3{grid-template-columns:1fr 110px 110px}}\n'
 form=(Q/'ordine-home.html').read_text(encoding='utf-8');scr=(Q/'script-home.html').read_text(encoding='utf-8')
 testa=re.search(r'<!doctype html>.*?<link href="/assets/fonts.css" rel="stylesheet">',(Q/'testa.html').read_text(encoding='utf-8'),re.S).group(0)
 faq=[(html.unescape(a),html.unescape(b)) for a,b in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',corpo)]
