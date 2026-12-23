@@ -5,5 +5,8 @@
 # I sorgenti della pagina non si pubblicano
 /src/*    /    404!
 /README.md    /    404!
-# Tutto il resto (configuratore /crea, tessere /c/, condizioni, privacy…) arriva da hubff.cloud senza cambiare indirizzo
+# Il configuratore sta su hubff.cloud: li' il modulo riceve logo, foto e PDF (su questo sito i moduli Netlify non sono attivi)
+/crea    https://hubff.cloud/crea/    301!
+/crea/    https://hubff.cloud/crea/    301!
+# Tutto il resto (file del configuratore, tessere /c/, condizioni, privacy…) arriva da hubff.cloud senza cambiare indirizzo
 /*    https://hubff.cloud/:splat    200

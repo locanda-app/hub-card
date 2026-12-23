@@ -20,10 +20,10 @@ corpo=S[S.index('<header class="e-top">'):S.rindex('</body>')]
 corpo=sub(corpo,'<a href="#" class="lg">','<a href="/" class="lg" aria-label="HUB-card, inizio">')
 corpo=corpo.replace('href="#ordina">Scegli Standard','href="?livello=standard#ordine" data-livello="standard">Scegli Standard')
 corpo=corpo.replace('href="#ordina">Scegli Solo Wallet','href="?livello=wallet#ordine" data-livello="wallet">Scegli Solo Wallet')
-corpo=corpo.replace('href="#ordina">Scegli Personalizzata','href="/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata')
-corpo=corpo.replace('href="#ordina">Scegli Pro','href="/crea/?livello=pro" data-crea="pro">Scegli Pro')
-corpo=sub(corpo,'href="#ordina">Scegli la Pro','href="/crea/?livello=pro" data-crea="pro">Scegli la Pro')
-corpo=sub(corpo,'href="#">Prepara la tua Pro','href="/crea/?livello=pro" data-crea="pro">Prepara la tua Pro')
+corpo=corpo.replace('href="#ordina">Scegli Personalizzata','href="https://hubff.cloud/crea/?livello=personalizzata" data-crea="personalizzata">Scegli Personalizzata')
+corpo=corpo.replace('href="#ordina">Scegli Pro','href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli Pro')
+corpo=sub(corpo,'href="#ordina">Scegli la Pro','href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Scegli la Pro')
+corpo=sub(corpo,'href="#">Prepara la tua Pro','href="https://hubff.cloud/crea/?livello=pro" data-crea="pro">Prepara la tua Pro')
 corpo=sub(corpo,'href="#">Ordina la Standard','href="?livello=standard#ordine" data-livello="standard">Ordina la Standard')
 corpo=sub(corpo,'href="#">Ordina Solo Wallet','href="?livello=wallet#ordine" data-livello="wallet">Ordina Solo Wallet')
 for n,u in(('Privacy','privacy'),('Cookie','cookie'),('Condizioni del servizio','condizioni')):corpo=sub(corpo,f'<a href="#">{n}',f'<a href="/{u}/">{n}')
@@ -52,8 +52,8 @@ form=(Q/'ordine-home.html').read_text(encoding='utf-8');scr=(Q/'script-home.html
 testa=re.search(r'<!doctype html>.*?<link href="/assets/fonts.css" rel="stylesheet">',(Q/'testa.html').read_text(encoding='utf-8'),re.S).group(0)
 faq=[(html.unescape(a),html.unescape(b)) for a,b in re.findall(r'<details><summary>(.*?)</summary><p>(.*?)</p></details>',corpo)]
 assert len(faq)==6
-def off(n,p,u):return{"@type":"Offer","name":n,"price":p,"priceCurrency":"EUR","url":"https://hub-card.it/"+u,"availability":"https://schema.org/InStock","eligibleCustomerType":"https://schema.org/Business","priceSpecification":{"@type":"UnitPriceSpecification","price":p,"priceCurrency":"EUR","valueAddedTaxIncluded":False}}
-ld=[{"@context":"https://schema.org","@type":"Product","name":"HUB-card","description":"Biglietto da visita NFC: avvicini la tessera al telefono e si apre la tua pagina con contatti, listino e «Salva in rubrica». Senza app. Da 49 € IVA esclusa.","image":"https://hub-card.it/assets/og-hub-card.jpg","brand":{"@type":"Brand","name":"HUB by Fan Fidelity"},"category":"Biglietto da visita NFC","offers":[off("Solo Wallet","19.90","?livello=wallet#ordine"),off("HUB-card Standard","49.00","?livello=standard#ordine"),off("HUB-card Personalizzata","99.00","crea/?livello=personalizzata"),off("HUB-card Pro","149.00","crea/?livello=pro")]},
+def off(n,p,u):return{"@type":"Offer","name":n,"price":p,"priceCurrency":"EUR","url":u if u.startswith("http") else "https://hub-card.it/"+u,"availability":"https://schema.org/InStock","eligibleCustomerType":"https://schema.org/Business","priceSpecification":{"@type":"UnitPriceSpecification","price":p,"priceCurrency":"EUR","valueAddedTaxIncluded":False}}
+ld=[{"@context":"https://schema.org","@type":"Product","name":"HUB-card","description":"Biglietto da visita NFC: avvicini la tessera al telefono e si apre la tua pagina con contatti, listino e «Salva in rubrica». Senza app. Da 49 € IVA esclusa.","image":"https://hub-card.it/assets/og-hub-card.jpg","brand":{"@type":"Brand","name":"HUB by Fan Fidelity"},"category":"Biglietto da visita NFC","offers":[off("Solo Wallet","19.90","?livello=wallet#ordine"),off("HUB-card Standard","49.00","?livello=standard#ordine"),off("HUB-card Personalizzata","99.00","https://hubff.cloud/crea/?livello=personalizzata"),off("HUB-card Pro","149.00","https://hubff.cloud/crea/?livello=pro")]},
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in faq]},
 {"@context":"https://schema.org","@type":"Organization","name":"HUB by Fan Fidelity","legalName":"Locanda S.r.l.","url":"https://hub-card.it/","logo":"https://hub-card.it/assets/hub-logo.svg","email":"info@hub-card.it","vatID":"IT05885710482","address":{"@type":"PostalAddress","streetAddress":"Via delle Cantine 27","postalCode":"50041","addressLocality":"Calenzano","addressRegion":"FI","addressCountry":"IT"}}]
 i=corpo.index('<footer>')
